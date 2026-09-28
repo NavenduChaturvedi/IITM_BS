@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gold Review</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <!--
-  CHECKPOINT A gold review (docs/EVAL.md). Static, no server, nothing uploaded.
-  Load the sample file made by scripts/sample_review.py (data/review/sample_<date>.jsonl).
-  The sample is NOT in this repo (repo is public, content is private_reference_only):
-  copy it to your phone privately, then pick it with "Load sample".
+  Gold review (CHECKPOINT D in docs/DATASET_SPEC.md; CHECKPOINT A in docs/EVAL.md). Static, no server, nothing uploaded.
+  KaTeX is vendored in scripts/vendor/katex (works offline).
+  Ways to load items: "Load sample" (pick a .jsonl), ?src=<relative path to .jsonl>, or items embedded by
+  scripts/build_review.py (a single self-contained HTML for the phone). ?demo shows three made-up items.
   Progress is kept in this browser; "Export CSV" downloads gold_<date>.csv -> put it in data/review/.
-  Open with ?demo to try it on three made-up items.
 -->
 <style>
 :root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--acc:#1d4ed8}
@@ -27,7 +26,7 @@ h1{font-size:18px;margin:0}
 .bar>i{display:block;height:100%;background:var(--acc);width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;overflow-x:auto}
 .meta{color:var(--mute);font-size:14px}
-.stem{white-space:pre-wrap;word-wrap:break-word}
+.stem{word-wrap:break-word}
 ol.opts{padding-left:0;list-style:none;margin:12px 0 0}
 ol.opts li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
 ol.opts li.c{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
@@ -43,7 +42,11 @@ button.sel{outline:3px solid var(--acc)}
 textarea{width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .nav{display:flex;gap:8px;margin-top:12px}.nav button{flex:1}
 input[type=file]{display:none}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+table{border-collapse:collapse;width:100%}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto;font-size:14px;white-space:pre}
+table.md{margin:8px 0;font-size:15px}.para{white-space:pre-wrap;margin:4px 0}
+.shared{background:var(--bg)}
+ol.opts .para{display:inline;margin:0}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
 </style>
 </head>
 <body>
@@ -58,6 +61,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 <div class="bar"><i id="prog"></i></div>
 <div id="view"><div class="card">Load <code>data/review/sample_&lt;date&gt;.jsonl</code> to start (or open this page with <code>?demo</code>).</div></div>
 </main>
+<script id="embedded" type="application/json"></script>
 <script>
 const $ = s => document.querySelector(s);
 let items = [], key = "", marks = {}, i = 0;
@@ -77,6 +81,20 @@ const DEMO = [
 ];
 
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function md(src){
+  const parts=String(src??"").split(/```(?:\w+)?\n?/);
+  return parts.map((p,k)=>{
+    if(k%2) return `<pre class="code">${esc(p.replace(/\n$/,""))}</pre>`;
+    return p.split(/\n\n+/).map(block=>{
+      const lines=block.trim().split("\n");
+      if(lines.length>=2 && /^\|.*\|$/.test(lines[0]) && /^\|[-:| ]+\|$/.test(lines[1])){
+        const row=(l,t)=>"<tr>"+l.slice(1,-1).split("|").map(c=>`<${t}>${esc(c.trim())}</${t}>`).join("")+"</tr>";
+        return `<table class="md">${row(lines[0],"th")}${lines.slice(2).map(l=>row(l,"td")).join("")}</table>`;
+      }
+      return `<div class="para">${esc(block)}</div>`;
+    }).join("");
+  }).join("");
+}
 function math(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); }
 function ansText(q){
   const a=q.answer||{};
@@ -86,7 +104,10 @@ function ansText(q){
   return a.type||"none";
 }
 function save(){ try{localStorage.setItem(key,JSON.stringify({marks,i}))}catch(e){} }
+let parents={};
 function load(name, list){
+  parents=Object.fromEntries(list.filter(q=>q.kind==="comprehension_parent").map(q=>[q.id,q]));
+  list=list.filter(q=>q.kind!=="comprehension_parent");
   items=list; key="gold:"+name+":"+list.length; marks={}; i=0;
   try{const s=JSON.parse(localStorage.getItem(key)||"null"); if(s){marks=s.marks||{}; i=Math.min(s.i||0,items.length)}}catch(e){}
   render();
@@ -106,12 +127,13 @@ function render(){
   $("#prog").style.width = items.length ? (100*items.filter(q=>done(marks[q.id])).length/items.length)+"%" : "0";
   if(i>=items.length) return summary();
   const q=items[i], m=marks[q.id]||(marks[q.id]={});
-  const opts=(q.options||[]).map(o=>`<li class="${o.is_correct?"c":""}"><b>${esc(o.id)}.</b> ${esc(o.text_md)}</li>`).join("");
+  const opts=(q.options||[]).map(o=>`<li class="${o.is_correct?"c":""}"><b>${esc(o.id)}.</b> ${md(o.text_md)}</li>`).join("");
   const src=q.source||{};
   const step=(label,field,choices)=>`<div class="q">${label}</div><div class="btns ${choices.length===2?"two":""}">`+
     choices.map(([v,t,c])=>`<button class="${c} ${m[field]===v?"sel":""}" data-f="${field}" data-v="${v}">${t}</button>`).join("")+`</div>`;
   let html=`<div class="card"><div class="meta">${i+1} / ${items.length} · ${esc(q.kind)} · ${esc(src.type)}${src.page?" p."+src.page:""}${q.marks!=null?" · "+q.marks+" marks":""}</div>
-    <div class="stem" style="margin-top:8px">${esc(q.stem_md)}</div>${opts?`<ol class="opts">${opts}</ol>`:""}
+    ${q.parent_id&&parents[q.parent_id]?`<div class="card shared"><div class="meta">Shared stem</div>${md(parents[q.parent_id].stem_md)}</div>`:""}
+    <div class="stem" style="margin-top:8px">${md(q.stem_md)}</div>${opts?`<ol class="opts">${opts}</ol>`:""}
     ${(q.stem_images||[]).length?`<div class="meta">+ ${q.stem_images.length} image(s) not shown</div>`:""}</div>
     <div class="card"><dl>
       <dt>Topic</dt><dd>${esc((q.topic_ids||[]).join(", "))}${q.week?` (wk ${q.week})`:""}</dd>
@@ -119,6 +141,10 @@ function render(){
       <dt>Answer</dt><dd>${esc(ansText(q))} <span class="meta">(${esc(q.answer_source)}/${esc(q.answer_verified)})</span></dd>
       <dt>Confidence</dt><dd>${q.confidence??"—"}</dd>
       ${q.tagger_rationale?`<dt>Why</dt><dd>${esc(q.tagger_rationale)}</dd>`:""}
+      ${q.sub_topic?`<dt>Sub-topic</dt><dd>${esc(q.sub_topic)} <span class="meta">(${esc(q.syllabus_confidence||"")})</span></dd>`:""}
+      ${q.difficulty?`<dt>Difficulty</dt><dd>${esc(q.difficulty)}${q.trap?` · trap: ${esc(q.trap)}`:""}</dd>`:""}
+      ${q.hint_md?`<dt>Hint</dt><dd>${md(q.hint_md)}</dd>`:""}
+      ${q.explanation_md?`<dt>Explanation</dt><dd>${md(q.explanation_md)}</dd>`:""}
     </dl></div>`;
   html+=step("1. Topic","topic",[["ok","Topic OK","g"],["fix","Fix topic","y"],["broken","Broken","r"]]);
   if(m.topic && m.topic!=="broken"){
@@ -138,6 +164,7 @@ function stats(){
   const ms=items.map(q=>marks[q.id]||{}), n=ms.length||1, pct=x=>Math.round(100*x/n)+"%";
   const official=items.map((q,k)=>[q,ms[k]]).filter(([q,m])=>q.answer_source==="official_key" && m.answer);
   return [
+    ["acceptable (topic OK + answer OK, not broken)", pct(ms.filter(m=>m.topic==="ok"&&m.answer==="ok").length), "≥ 90% (CHECKPOINT D)"],
     ["topic correct", pct(ms.filter(m=>m.topic==="ok").length), "≥ 90%"],
     ["methods correct", pct(ms.filter(m=>m.methods==="ok").length), "≥ 80%"],
     ["answer OK (official key)", official.length? Math.round(100*official.filter(([,m])=>m.answer==="ok").length/official.length)+"%" : "n/a", "≥ 95%"],
@@ -160,7 +187,12 @@ $("#export").onclick=()=>{
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download=`gold_${new Date().toISOString().slice(0,10)}.csv`; a.click();
 };
-window.addEventListener("load",()=>{ if(new URLSearchParams(location.search).has("demo")) load("demo",DEMO); });
+window.addEventListener("load",async()=>{
+  const qs=new URLSearchParams(location.search), emb=document.getElementById("embedded");
+  if(emb && emb.textContent.trim()) return load(emb.dataset.name||"embedded", JSON.parse(emb.textContent));
+  if(qs.has("src")){ try{ const r=await fetch(qs.get("src")); return load(qs.get("src"), parse(await r.text())); }catch(e){ $("#view").innerHTML=`<div class="card r">Could not fetch ${esc(qs.get("src"))}: ${esc(e.message)}</div>`; return; } }
+  if(qs.has("demo")) load("demo",DEMO);
+});
 </script>
 </body>
 </html>

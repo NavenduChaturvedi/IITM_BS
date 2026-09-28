@@ -176,8 +176,10 @@
         "official",
         "computed_match",
         "independent_solve_match",
-        "manual"
-      ]
+        "manual",
+        "not_applicable"
+      ],
+      "description": "not_applicable only for comprehension_parent items (they carry no answer)."
     },
     "marks": {
       "type": [
@@ -335,6 +337,35 @@
     },
     "created_at": {
       "type": "string"
+    },
+    "syllabus_confidence": {
+      "enum": [
+        "official",
+        "inferred",
+        null
+      ],
+      "description": "official = sub-topic named in the official week text; inferred = standard content under an official week title."
+    },
+    "sub_topic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Concrete sub-topic within the week (DATASET_SPEC step 1)."
+    },
+    "trap": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the deliberate trap, if any (QUESTION_STYLES rule 2)."
+    },
+    "archetype": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Generator archetype id (template); used for variant limits and near-duplicate checks."
     }
   },
   "additionalProperties": false

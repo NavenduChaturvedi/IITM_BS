@@ -1,0 +1,129 @@
+"""D2 acceptance: the harness generates and verifies 5 sample questions end to end."""
+import json
+import random
+
+import numpy as np
+import pytest
+
+from scripts.gen import unit
+from scripts.gen.demo import w01
+from scripts.verify import dedupe, originality, runners
+from scripts.verify.common import load_jsonl, write_jsonl
+
+
+@pytest.fixture
+def sandbox(tmp_path, monkeypatch):
+    monkeypatch.setattr(unit, "UNITS", tmp_path / "units")
+    monkeypatch.setattr(unit, "QUESTIONS", tmp_path / "questions")
+    monkeypatch.setattr(unit, "REVIEW", tmp_path / "review")
+    monkeypatch.setattr(unit, "Corpus", lambda: originality.Corpus(raw=tmp_path / "raw", cache=None))
+    return tmp_path
+
+
+def independent_solve(v: dict):
+    """Stand-in for the blind pass in tests: solves from the stem/options with different code paths."""
+    import re
+    import sympy as sp
+
+    s = v["stem_md"]
+    if "det" in s:
+        rows = re.search(r"pmatrix\}(.*)\\end", s).group(1).split(r"\\")
+        A = np.array([[float(x) for x in r.split("&")] for r in rows])
+        d = round(np.linalg.det(A))
+        return [o["id"] for o in v["options"] if o["text_md"] == f"${d}$"]
+    if "rank" in s:
+        rows = re.search(r"pmatrix\}(.*)\\end", s).group(1).split(r"\\")
+        return int(sp.Matrix([[int(x) for x in r.split("&")] for r in rows]).rank())
+    if "SELECT" in s:
+        cut = int(re.search(r">= (\d+)", s).group(1))
+        rows = re.findall(r"\| (\d+) \| (\w+) \| (\d+) \|", s)
+        return len({d for _, d, m in rows if int(m) >= cut})
+    if "python" in s:
+        code = s.split("```python\n")[1].split("```")[0]
+        return int(runners.run_python(code)[1])
+    if "Select all" in s:
+        return [o["id"] for o in v["options"] if any(k in o["text_md"] for k in (r"\frac{\sin{\left(x \right)}}{x}", r"\left(x + 1\right)", r"x \sin"))]
+    return None
+
+
+def test_demo_end_to_end(sandbox):
+    assert unit.build("demo", 1) == 0
+    p = unit.paths("demo", 1)
+    blind = load_jsonl(p["blind"])
+    assert len(blind) == 5 and all("answer" not in b for b in blind)
+    write_jsonl(p["resolve"], [{"id": b["id"], "answer": independent_solve(b)} for b in blind])
+    assert unit.finalize("demo", 1) == 0
+    out = load_jsonl(sandbox / "questions" / "demo.jsonl")
+    assert len(out) == 5
+    assert all(q["answer_verified"] == "computed_match" and q["license_status"] == "publishable" for q in out)
+
+
+def test_blind_disagreement_blocks_unit(sandbox):
+    unit.build("demo", 1)
+    p = unit.paths("demo", 1)
+    blind = load_jsonl(p["blind"])
+    write_jsonl(p["resolve"], [{"id": b["id"], "answer": 999} for b in blind])
+    assert unit.finalize("demo", 1) == 1
+    assert not (sandbox / "questions" / "demo.jsonl").exists()
+
+
+def test_originality_rejects_copied_text(tmp_path):
+    raw = tmp_path / "raw" / "maths-2"
+    raw.mkdir(parents=True)
+    src = "Let A be a three by three matrix with determinant 7. Find the determinant of 2A transpose times A inverse."
+    (raw / "paper.txt").write_text("header text " + src + " footer text")
+    c = originality.Corpus(raw=tmp_path / "raw", cache=None)
+    copied = {"stem_md": src}
+    fresh = {"stem_md": "A square matrix M of order four satisfies M squared equals M; list possible eigenvalues."}
+    assert not c.check(copied)["ok"]
+    assert c.check(fresh)["ok"] and c.check(fresh)["corpus_files"] == 1
+
+
+def test_originality_numeric_signature(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "p.txt").write_text("Q5. Solve the system with coefficients 3 7 11 and constant 19 for the unknown vector x.")
+    c = originality.Corpus(raw=raw, cache=None)
+    reworded = {"stem_md": "Q9. Solve the system with coefficients 3 7 11 and constant 19 for the unknown vector y please."}
+    assert not c.check(reworded)["ok"]
+
+
+def test_dedupe_rules():
+    a = {"id": "a", "stem_md": "Find the rank of $A$ where the entries are 1, 2, 3."}
+    b = {"id": "b", "stem_md": "Find the rank of $A$ where the entries are 1, 2, 3."}
+    c = {"id": "c", "stem_md": "Find the rank of $A$ where the entries are 4, 5, 6."}
+    d = dedupe.find_duplicates([b, c], [a])
+    assert "b" in d and "c" not in d
+
+
+def test_sql_and_python_runners():
+    assert runners.run_sql("CREATE TABLE t(x INT); INSERT INTO t VALUES(1),(2);", "SELECT SUM(x) FROM t") == [(3,)]
+    assert runners.same_result([(1,), (2,)], [(2,), (1,)])
+    assert runners.run_python("print(2**10)")[1].strip() == "1024"
+    assert runners.run_python("while True: pass", timeout=1)[2] == "timeout"
+
+
+def test_katex_vendored_parser():
+    ok = {"id": "k1", "stem_md": r"$\det\begin{pmatrix}1&2\\3&4\end{pmatrix}$"}
+    bad = {"id": "k2", "stem_md": r"$\frac{1}{$"}
+    r = runners.katex_check([ok, bad])
+    assert r["k1"]["errors"] == [] and r["k1"]["blocks"] == 1
+    assert r["k2"]["errors"]
+
+
+def test_build_review_is_self_contained(tmp_path, monkeypatch):
+    import scripts.build_review as br
+
+    qdir = tmp_path / "data" / "questions"
+    qdir.mkdir(parents=True)
+    unit_items = w01.generate(random.Random(1))
+    write_jsonl(qdir / "demo.jsonl", unit_items)
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "review.html").write_text((br.ROOT / "scripts" / "review.html").read_text())
+    monkeypatch.setattr(br, "ROOT", tmp_path)
+    out = br.build("demo", 3, 1, tmp_path / "out")
+    html = out.read_text()
+    assert 'src="vendor' not in html and 'href="vendor' not in html and "cdn.jsdelivr" not in html
+    assert "data:font/woff2;base64," in html
+    embedded = html.split('type="application/json"', 1)[1].split(">", 1)[1].split("</script>", 1)[0]
+    assert len(json.loads(embedded.replace("<\\/", "</"))) == 3
