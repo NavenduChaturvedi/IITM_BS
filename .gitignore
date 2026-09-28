@@ -1,0 +1,8 @@
+data/interim/
+*.env
+.env*
+node_modules/
+__pycache__/
+.pytest_cache/
+# Repo is PUBLIC (checked 2026-09-28). Keep private source material out until NV decides (DECISIONS D5).
+data/raw/
