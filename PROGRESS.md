@@ -8,7 +8,8 @@
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
 | D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
-| App | Engine, SQL dojo, deploy | WAITING for D4 | |
+| A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
+| A2-A5 | Accounts/sync, deploy, explain, contributions | A3 deploy WAITING for NV (connect repo to Vercel, root dir `app`) | CHECKPOINT |
 
 ## Dataset counts (update every unit)
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
@@ -30,6 +31,20 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / A1 static practice engine
+- **Did:**
+  - Re-planned the app as A1-A5 (PLAN.md, D37). NV declined adding papers for other courses (D36).
+  - `scripts/export_app_data.py` -> app/public/data (publishable only; test keeps it in sync and checks no private items).
+  - app/ (Vite + React + TS): course -> week -> question player; mcq, msq, nat (tolerance, fractions), comprehension groups, SQL graded in the browser with sql.js (lazy-loaded); Markdown + KaTeX; hint, solution, trap; per-device progress; light/dark.
+  - Bugs caught by the phone sweep and fixed: grid children widening the page (code blocks/tables), long inline math and option labels overflowing on phones (now scroll in their own box), question position not reset when switching course.
+- **Evidence:**
+```
+$ cd app && npx vitest run                 -> Test Files 1 passed, Tests 8 passed (every exported key grades correct, no KaTeX errors, units cover every item)
+$ npm run build && npx playwright test     -> 7 passed (mcq/msq/nat/comprehension/sql in a Pixel 7 viewport; all 885 questions fit the phone width)
+$ python -m pytest -q                      -> 42 passed
+```
+- **Next:** CHECKPOINT A3: NV connects the repo to Vercel (root dir `app`, framework Vite) to use it on the phone. A2 (Supabase accounts/sync, private Python pack) needs NV to create a Supabase project.
+
 ### 2026-09-28 (cont.) / D4 merge + readiness report
 - **Did:**
   - `scripts/build_index.py` merges all question files into `data/index.json` and writes `docs/READINESS.md`: per-course counts, answer provenance, format/difficulty mix, topic coverage with gaps and thin topics, publish check, originality evidence. Exits 1 if the publish check fails; test added.
