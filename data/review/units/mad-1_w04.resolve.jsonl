@@ -1,0 +1,15 @@
+{"id": "db47c4b385d86ba3", "answer": 4, "note": "Titles containing 'u' (case-insensitive LIKE): Blue Umbrella, Rusty, Malgudi Days, Guide = 4; verified by running the exact code."}
+{"id": "1de2a93208ac59c9", "answer": 1220, "note": "price>200: Rusty 350 + Malgudi Days 400 + Guide 210 + Notes 260 = 1220; verified by running the exact code."}
+{"id": "5af4fd7af6e6429e", "answer": 2, "note": "Distinct authors with a book year>1950: Ruskin(Malgudi Days,Swami) and Narayan(Guide) = 2; verified by running the exact code."}
+{"id": "0e8169f4b64fee40", "answer": 2, "note": "Books with year<1960: Malgudi Days(1947), Swami(1945) = 2; verified by running the exact code."}
+{"id": "bf907c81f9f5b15d", "answer": 2, "note": "Ruskin (a1) authored Blue Umbrella and Guide = 2 books; verified by running the exact code."}
+{"id": "952fbab10c800376", "answer": 6, "note": "6 initial books, +1 (Draft) -1 (delete Rusty) = 6; verified by running the exact code."}
+{"id": "07e7f42f0246b88d", "answer": 6, "note": "Added Draft but rolled back before commit, so it's discarded; original 6 books remain; verified by running the exact code."}
+{"id": "62fcf57afa490ca0", "answer": ["c"], "note": "Book.query.get(3) is the Flask-SQLAlchemy equivalent of SELECT * FROM book WHERE id = 3 (primary-key lookup)."}
+{"id": "36f61b4f7c4efa35", "answer": ["a"], "note": "Deleting a row requires fetching the object then db.session.delete(obj) followed by commit; only option a does this correctly."}
+{"id": "d6117cc43e435470", "answer": ["a", "c", "d"], "note": "Verified by executing each add+commit: new unique name (a) succeeds, duplicate name 'Ruskin' (b) raises IntegrityError (unique constraint), a Book with no price (c) succeeds since price is nullable, and author_id=None (d) succeeds since author_id is nullable (no NOT NULL constraint)."}
+{"id": "dc2f71d3a37b021c", "answer": ["a"], "note": "P is true: backref adds the reverse attribute for bidirectional navigation. Q is false: db.session.add() only stages the object in the session; db.session.commit() is needed to persist it."}
+{"id": "838cb64554800df4", "answer": ["a"], "note": "P is true: ForeignKey('author.id') targets the id column of the author table. Q is false: db.create_all() only creates tables that don't already exist; it does not drop/recreate existing ones (that's drop_all + create_all)."}
+{"id": "4ba64e316f0730ca", "answer": 3, "note": "price>=250: Malgudi Days(310), Swami(350), Notes(300) = 3; verified by running the exact code."}
+{"id": "165bbb51a892a96f", "answer": 3, "note": "Narayan (a2) authored Rusty, Malgudi Days, Swami = 3 books; verified by running the exact code."}
+{"id": "0d67d6b950a1ff0c", "answer": 0, "note": "Every author (Ruskin: Guide; Narayan: 3 books; Desai: Blue Umbrella) has at least one book, so authors with no books = 0; verified by running the exact code."}

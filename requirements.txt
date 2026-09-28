@@ -7,3 +7,4 @@ pytest
 flask
 beautifulsoup4
 soupsieve
+flask-sqlalchemy

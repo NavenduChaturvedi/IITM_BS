@@ -1,0 +1,15 @@
+{"id": "7aa009a6e1698a58", "answer": ["c"], "note": "Filter keeps stock>0 items (ink=3, pad=1); pen excluded; else clause only fires on zero iterations, so output is ink;pad;"}
+{"id": "3d8b0ee4e94c01f1", "answer": ["c"], "note": "n>=40 for [35,72,40,18,90] keeps 72,40,90 -> '72 40 90 '"}
+{"id": "1d6436e62597d315", "answer": 4, "note": "v>20 & odd loop.index (1..8): idx1(65),idx3(29),idx5(64),idx7(34) qualify = 4 li's"}
+{"id": "c090761c9c332582", "answer": 2, "note": "v>30 & odd loop.index for [46,66,70,68]: idx1(46), idx3(70) qualify = 2 li's"}
+{"id": "b5124d1b4556f424", "answer": 7, "note": "i=0: all 5 j give i*j=0 (5 stars); i=1: j=0,3 give multiples of 3 (2 stars); total 7"}
+{"id": "8e850867d282a6e6", "answer": 4, "note": "i=0: j=0,2 even sum (2 stars); i=1: j=1,3 even sum (2 stars); total 4"}
+{"id": "71e02e8b3ba7a727", "answer": ["c"], "note": "|safe disables autoescaping, so the raw script tag is emitted unescaped"}
+{"id": "2d24445bed70b224", "answer": ["d"], "note": "No |safe filter and autoescape is on, so <i>ok</i> is HTML-entity escaped"}
+{"id": "12dba58b319c02ae", "answer": ["d"], "note": "Only content block overridden ('Hi'); text outside blocks in a child extends template is discarded; footer stays '(c) Shop' -> 'Hi | (c) Shop'"}
+{"id": "8c1f1f9bc03e96fc", "answer": ["b"], "note": "content block overridden to '3 items'; title change (super()+' - Cart') doesn't affect body; footer unchanged -> '3 items | (c) Shop'"}
+{"id": "b899a1e084a8f516", "answer": ["b"], "note": "CSS presentation rules belong to the View layer"}
+{"id": "40904b25afcc8fac", "answer": ["d"], "note": "P is false (SQL belongs in Model, not View); Q is false (default template folder is 'templates', not 'static')"}
+{"id": "3958b83de86cb96f", "answer": 3, "note": "score>=40: Chitra(47), Dev(92), Asha(81) pass; Bilal(28) and Esha(39) fail -> 3 'pass' li's"}
+{"id": "aa0de8ac8d211a80", "answer": ["b"], "note": "'mad i'.upper() = 'MAD I'"}
+{"id": "4e312ea41525c54c", "answer": ["b"], "note": "5 students total; 3 have score>=40 (Chitra, Dev, Asha) via selectattr('score','ge',cutoff) -> '5 students, 3 passed'"}

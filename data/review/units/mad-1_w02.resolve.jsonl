@@ -1,0 +1,15 @@
+{"id": "6d13a111b485d44d", "answer": 2, "note": "Each article has exactly one <p> descendant (p.lead and the plain p), so 'article p' matches 2 elements."}
+{"id": "de8287364fa93e37", "answer": ["a"], "note": "Specificities: #main p(1,0,1), body div p(0,0,3), div.card p(0,1,2), p.note(0,1,1); the id in #main p wins."}
+{"id": "f68ac757df3da0a4", "answer": ["c"], "note": "div#main > ul li:first-child has 1 id (#main), 1 class-level selector (:first-child pseudo-class), and 3 elements (div, ul, li) = (1,1,3)."}
+{"id": "15f983641ed880a2", "answer": 230, "note": "content-box: border-box width = width + 2*padding + 2*border = 200 + 24 + 6 = 230px."}
+{"id": "ba571f9682593ac4", "answer": 400, "note": "border-box: the specified width already includes padding and border, so the border box is exactly 400px wide."}
+{"id": "4ae0532d4400d5f1", "answer": 252, "note": "content-box total width including margins = width + 2*padding + 2*border + 2*margin = 200+30+2+20 = 252px."}
+{"id": "6f8f423d794a3dbe", "answer": ["b", "c"], "note": "<div> and <h2> are block-level by default; <span> and <strong> are inline by default."}
+{"id": "060e974a5d97c034", "answer": 3, "note": "Three <input> elements: type=text, type=password, type=checkbox (the two <button> elements are not <input>)."}
+{"id": "27f6e3a447d1768b", "answer": ["b"], "note": "P is false: inline style attributes outrank any stylesheet selector (short of !important). Q is true: the universal selector * has specificity (0,0,0)."}
+{"id": "e04de1e210fc5269", "answer": ["c"], "note": "Both true: equal-specificity rules resolve by source order (later wins), and ids should be unique while classes may repeat."}
+{"id": "03ee2f98d50e4e86", "answer": 2, "note": "li.veg matches the two <li> elements carrying class veg: 'item veg' (Idli) and 'item veg hot' (Upma)."}
+{"id": "579bc54f9a16d59a", "answer": 2, "note": "div > p matches the direct <p> children of #main: p.note and the trailing plain <p>Call us</p> (the p inside <li> etc. don't count, and p.lead-style nesting inside ul doesn't apply here)."}
+{"id": "20e0dff24df799b7", "answer": ["b"], "note": "h1.title is (0,1,1) and #main .title is (1,1,0); the id-bearing selector #main .title wins regardless of source order, so blue."}
+{"id": "3423e7aa77104660", "answer": 2, "note": "Both <button> elements carry class 'btn' (one as 'btn primary', one as just 'btn'), so .btn matches 2 elements"}
+{"id": "f16664c960c0a386", "answer": ["d"], "note": "Specificity: .btn.primary=(0,2,0), form button=(0,0,2), button.btn=(0,1,1), #signup .btn=(1,1,0); the ID in #signup .btn gives it the highest specificity, so it wins."}
