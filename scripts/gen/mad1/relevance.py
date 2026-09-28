@@ -18,7 +18,7 @@ EXAM = {
     # W7-W8
     "session", "lru", "eff-time", "js-output", "event-order", "dom-count", "fetch", "comp-js",
     # W9
-    "xss", "csrf", "sqli", "hashing", "comp-sec",
+    "xss", "csrf", "sqli", "hashing", "comp-sec", "brute-count", "brute-time", "defence", "authn-authz",
 }
 PERIPHERAL = {"count-elements", "url-host", "throughput"}
 

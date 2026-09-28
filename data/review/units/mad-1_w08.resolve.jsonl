@@ -1,0 +1,15 @@
+{"id": "95b790a23acb78f3", "answer": ["d"], "note": "\"5\"*\"2\" coerces to 10 (multiplication forces numeric), then 10+1=11 (numeric, since left operand is number)."}
+{"id": "4ffe259654d1b57b", "answer": ["d"], "note": "[...\"abc\"] = ['a','b','c'], reversed -> 'cba', plus [1,2].length=2 -> \"cba2\"."}
+{"id": "6248ef7c3494bd8b", "answer": ["c"], "note": "filter odd -> [1,3,5]; map square -> [1,9,25]; sum = 35."}
+{"id": "0f88c5546485bb0b", "answer": ["c"], "note": "var is function-scoped, not block-scoped, so i survives the loop; after loop i=3."}
+{"id": "ad1c0cb1ac9013de", "answer": ["c"], "note": "Sync logs 'a','d' first; then timers fire in delay order (0ms before 10ms) -> 'c' then 'b'. Order: a d c b."}
+{"id": "255f2baef4f03430", "answer": ["b"], "note": "f() logs 'x' synchronously, hits await, returns control; 'z' logs synchronously; then microtask resumes f and logs 'y'. Order: x z y."}
+{"id": "426a95947e2e4871", "answer": 222, "note": "filter>=5 -> [6,5]; map*2 -> [12,10]; length=2, sum=22; 2*100+22=222."}
+{"id": "3016977e10d209b1", "answer": 570, "note": "filter>=5 -> [5,7,7,8,8]; map*2 -> [10,14,14,16,16]; length=5, sum=70; 5*100+70=570."}
+{"id": "0fdfe985abf334f0", "answer": 4, "note": "'#todo > li' matches direct li children only; all 4 li elements (3 task + 1 note) are direct children."}
+{"id": "b7da0784d3e5c214", "answer": ["b"], "note": "Correct JSON POST needs Content-Type: application/json header and JSON.stringify'd body; matches option b exactly."}
+{"id": "1f460742cc32828b", "answer": ["b"], "note": "P is false: const prevents reassignment, not mutation, so push() works fine on a const array. Q is true: fetch always returns a Promise."}
+{"id": "e8bd9af6f95f2987", "answer": ["c"], "note": "P is true: === is strict equality, no coercion. Q is true: textContent updates the DOM directly without a full page reload."}
+{"id": "8f0392b36b223540", "answer": 2, "note": "filter q>0 keeps items {p:40,q:2} and {p:15,q:4} (q:0 dropped); lines.length=2."}
+{"id": "f03980aac4902e87", "answer": 140, "note": "total = 40*2 + 15*4 = 80+60 = 140."}
+{"id": "c76fbeec911a4549", "answer": ["a"], "note": "total=140 > 100, so ternary evaluates to \"free\", the last value logged."}
