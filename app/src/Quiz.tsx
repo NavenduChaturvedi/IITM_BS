@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gradeResponse, isEmpty } from "./answer";
-import { Icon, MapDrawer, TopBar, type Cell } from "./Chrome";
+import { Icon, MapDrawer, MapGrid, PageHead, Shortcuts, TopBar, type Cell } from "./Chrome";
 import { toUnits } from "./grade";
-import { fmtTime, seededShuffle, useElapsed, useJson, useStore } from "./hooks";
+import { fmtTime, seededShuffle, useElapsed, useJson, useKeys, useStore, useWide } from "./hooks";
 import { Md } from "./Md";
 import { Question } from "./Question";
 import { store, streak } from "./store";
@@ -36,6 +36,7 @@ export function Quiz({ course, scope, n, seed }: { course: Course; scope: number
   const enteredAt = useRef(Date.now());
   const [endedAt, setEndedAt] = useState<number | null>(null);
   const elapsed = useElapsed(started.current, endedAt);
+  const wide = useWide();
 
   useEffect(() => { started.current = Date.now(); enteredAt.current = Date.now(); }, [items]);
 
@@ -52,6 +53,8 @@ export function Quiz({ course, scope, n, seed }: { course: Course; scope: number
     setI(to);
     setVisited((v) => new Set(v).add(to));
   }
+
+  useKeys({ ArrowRight: () => go(i + 1), ArrowLeft: () => go(i - 1), m: () => !wide && setMapOpen(true) }, !results);
 
   const answered = (u: Unit) => u.items.every((q) => !isEmpty(q, responses[q.id] ?? emptyResponse()));
   const unanswered = qs.filter((q) => isEmpty(q, responses[q.id] ?? emptyResponse())).length;
@@ -71,18 +74,18 @@ export function Quiz({ course, scope, n, seed }: { course: Course; scope: number
     window.scrollTo(0, 0);
   }
 
-  const crumbs = [{ href: `#/c/${course.id}`, label: course.name }];
   const scopeLabel = scope === "all" ? "All weeks" : `Week ${scope}`;
+  const crumbs = [{ href: `#/c/${course.id}`, label: course.name }, { href: location.hash, label: results ? "Quiz results" : "Timed quiz" }];
   if (error) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><p className="error">{error}</p></main></>;
   if (!items) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><div className="skeleton" /></main></>;
 
   const doneCount = results ? qs.filter((q) => results[q.id]).length : qs.length - unanswered;
-  const session = { title: results ? "Quiz results" : "Timed quiz", pct: qs.length ? (100 * doneCount) / qs.length : 0, done: doneCount, total: qs.length, elapsed, tags: [scopeLabel, `${qs.length} questions`] };
+  const session = { pct: qs.length ? (100 * doneCount) / qs.length : 0, done: doneCount, total: qs.length, elapsed };
 
   if (results) {
     return (
       <>
-        <TopBar crumbs={crumbs} streak={streak(s.days)} session={{ ...session, title: "Quiz results" }} />
+        <TopBar crumbs={crumbs} streak={streak(s.days)} session={{ ...session, doneLabel: "correct" }} />
         <Results course={course} units={units} responses={responses} results={results} times={times} total={endedAt! - started.current}
           again={`#/c/${course.id}/quiz/${scope}/${n}/${(seed * 7 + 13) % 1_000_003}`} flags={s.flags} />
       </>
@@ -95,35 +98,55 @@ export function Quiz({ course, scope, n, seed }: { course: Course; scope: number
   }));
   return (
     <>
-      <TopBar crumbs={crumbs} streak={streak(s.days)} session={{ ...session, title: "Timed quiz", done: qs.length - unanswered }} />
-      <main className="page">
-        <div className="toolbar">
-          <span className="muted small counter">Question {i + 1} of {units.length}</span>
-          <span className="grow" />
-          <button className="btn ghost small" onClick={() => setMapOpen(true)} data-testid="open-map">{Icon.grid} Map</button>
-          <button className="btn primary small" onClick={submit} disabled={grading} data-testid="submit">{grading ? "Grading…" : "Submit"}</button>
+      <TopBar crumbs={crumbs} streak={streak(s.days)} session={{ ...session, done: qs.length - unanswered, doneLabel: "answered" }} />
+      <main className="page wide">
+        <PageHead title="Timed quiz" sub={`${course.name} · ${scopeLabel} · ${qs.length} questions · no feedback until you submit`} />
+        <div className="layout">
+          <div className="main-col">
+            <div className="toolbar">
+              <span className="muted small counter">Question {i + 1} of {units.length}</span>
+              <span className="grow" />
+              {!wide && <button className="btn outline small" onClick={() => setMapOpen(true)} data-testid="open-map">{Icon.grid} Map</button>}
+              {!wide && <button className="btn primary small" onClick={submit} disabled={grading} data-testid="submit">{grading ? "Grading…" : "Submit"}</button>}
+            </div>
+            {unit && (
+              <article className="unit" key={unit.items[0].id} tabIndex={-1} ref={focusOnMount} aria-label="Question">
+                {unit.parent && <Md src={unit.parent.stem_md} className="shared panel" />}
+                {unit.items.map((q, k) => (
+                  <Question key={q.id} q={q} mode="quiz" label={unit.parent ? `Part ${k + 1}` : null} flagged={!!s.flags[q.id]} onFlag={() => store.toggleFlag(q.id)}
+                    keys={unit.items.length === 1} response={responses[q.id]} onResponse={(r) => setResponses((m) => ({ ...m, [q.id]: r }))} />
+                ))}
+              </article>
+            )}
+            <nav className="pager">
+              <button className="btn outline" disabled={i === 0} onClick={() => go(i - 1)}>← Previous</button>
+              {i < units.length - 1
+                ? <button className="btn primary" onClick={() => go(i + 1)} data-testid="next">Next →</button>
+                : <button className="btn primary" onClick={submit} disabled={grading}>Finish</button>}
+            </nav>
+          </div>
+          {wide && (
+            <aside className="side" aria-label="Quiz">
+              <div className="panel side-card">
+                <div className="side-stats">
+                  <div><span className="stat-n mono">{fmtTime(elapsed)}</span><span className="muted small">elapsed</span></div>
+                  <div><span className="stat-n">{qs.length - unanswered}<span className="muted">/{qs.length}</span></span><span className="muted small">answered</span></div>
+                </div>
+                <button className="btn primary block" onClick={submit} disabled={grading} data-testid="submit">{grading ? "Grading…" : "Submit quiz"}</button>
+                <MapGrid cells={cells} onJump={go} compact legend={QLEGEND} />
+                <Shortcuts quiz />
+              </div>
+            </aside>
+          )}
         </div>
-        {unit && (
-          <article className="unit" key={unit.items[0].id}>
-            {unit.parent && <Md src={unit.parent.stem_md} className="shared glass-card" />}
-            {unit.items.map((q, k) => (
-              <Question key={q.id} q={q} mode="quiz" label={unit.parent ? `Part ${k + 1}` : null} flagged={!!s.flags[q.id]} onFlag={() => store.toggleFlag(q.id)}
-                response={responses[q.id]} onResponse={(r) => setResponses((m) => ({ ...m, [q.id]: r }))} />
-            ))}
-          </article>
-        )}
-        <nav className="pager">
-          <button className="btn ghost" disabled={i === 0} onClick={() => go(i - 1)}>← Previous</button>
-          {i < units.length - 1
-            ? <button className="btn primary" onClick={() => go(i + 1)} data-testid="next">Next →</button>
-            : <button className="btn primary" onClick={submit} disabled={grading}>Finish</button>}
-        </nav>
       </main>
       <MapDrawer open={mapOpen} onClose={() => setMapOpen(false)} cells={cells} onJump={go}
-        legend={[["unvisited", "Not seen"], ["seen", "Seen"], ["answered", "Answered"], ["flagged", "Bookmarked"]]} />
+        legend={QLEGEND} />
     </>
   );
 }
+
+const QLEGEND: [Cell["status"] | "flagged", string][] = [["unvisited", "Not seen"], ["seen", "Seen"], ["answered", "Answered"], ["flagged", "Bookmarked"]];
 
 type Review = "all" | "incorrect" | "flagged";
 
@@ -152,19 +175,21 @@ function Results({ course, units, responses, results, times, total, again, flags
 
   return (
     <main className="page results">
-      <section className="glass-card summary" data-testid="results">
+      <PageHead title="Quiz results" sub={`${course.name} · ${units.length} screens, ${qs.length} questions`} />
+      <section className="panel summary" data-testid="results">
         <Ring pct={pct} />
         <div className="summary-stats">
           <p className="big">{right} <span className="muted">of {qs.length} correct</span></p>
           <p className="muted">{Icon.clock} {fmtTime(total)} total · {fmtTime(total / Math.max(1, units.length))} per question</p>
           <div className="actions">
             <a className="btn primary" href={again}>New quiz</a>
-            <a className="btn ghost" href={`#/c/${course.id}`}>Back to course</a>
+            <a className="btn outline" href={`#/c/${course.id}`}>Back to course</a>
           </div>
         </div>
       </section>
 
-      <section className="glass-card">
+      <div className="dash">
+      <section className="panel">
         <h2>Accuracy by topic</h2>
         <ul className="topics">
           {byTopic.map(([t, e]) => {
@@ -180,7 +205,7 @@ function Results({ course, units, responses, results, times, total, again, flags
         </ul>
       </section>
 
-      <section className="glass-card">
+      <section className="panel">
         <h2>Time per question</h2>
         <ul className="times">
           {units.map((u, k) => {
@@ -195,13 +220,14 @@ function Results({ course, units, responses, results, times, total, again, flags
           })}
         </ul>
       </section>
+      </div>
 
       <section>
         <div className="toolbar">
           <h2 className="grow">Review</h2>
-          <div className="tabs" role="tablist" aria-label="Review filter">
+          <div className="seg" role="tablist" aria-label="Review filter">
             {([["incorrect", "Incorrect only"], ["all", "All"], ["flagged", "Bookmarked"]] as [Review, string][]).map(([f, l]) => (
-              <button key={f} role="tab" aria-selected={review === f} className={`tab ${review === f ? "on" : ""}`} onClick={() => setReview(f)}>{l}</button>
+              <button key={f} role="tab" aria-selected={review === f} className={review === f ? "on" : ""} onClick={() => setReview(f)}>{l}</button>
             ))}
           </div>
         </div>
@@ -209,7 +235,7 @@ function Results({ course, units, responses, results, times, total, again, flags
         {shown.map(({ u, k }) => (
           <article className="unit review" key={u.items[0].id}>
             <p className="muted small">Question {k + 1}</p>
-            {u.parent && <Md src={u.parent.stem_md} className="shared glass-card" />}
+            {u.parent && <Md src={u.parent.stem_md} className="shared panel" />}
             {u.items.map((q, j) => (
               <Question key={q.id} q={q} mode="review" label={u.parent ? `Part ${j + 1}` : null} flagged={!!flags[q.id]} onFlag={() => store.toggleFlag(q.id)}
                 response={responses[q.id]} correct={results[q.id]} />
@@ -230,4 +256,9 @@ function Ring({ pct }: { pct: number }) {
       <text x="50" y="56" textAnchor="middle" className="ring-text">{pct}%</text>
     </svg>
   );
+}
+
+/** Move keyboard focus to a newly shown question, so Enter checks it instead of re-pressing the Next button. */
+function focusOnMount(el: HTMLElement | null) {
+  if (el && document.activeElement?.closest?.(".pager, .cells, .side")) el.focus({ preventScroll: true });
 }

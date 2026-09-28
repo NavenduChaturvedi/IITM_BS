@@ -84,3 +84,42 @@ export function seededShuffle<T>(arr: T[], seed: number): T[] {
   }
   return out;
 }
+
+/** True on screens wide enough for the two-column layout (PC / laptop / landscape tablet). */
+export function useWide(query = "(min-width: 1024px)"): boolean {
+  const get = () => typeof matchMedia === "function" && matchMedia(query).matches;
+  const [wide, setWide] = useState(get);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const m = matchMedia(query);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [query]);
+  return wide;
+}
+
+/** Ignore shortcuts while typing in a field. */
+export const typing = (e: KeyboardEvent) => {
+  const t = e.target as HTMLElement | null;
+  return !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) && (t as HTMLInputElement).type !== "radio" && (t as HTMLInputElement).type !== "checkbox";
+};
+
+/** Global keyboard shortcuts (skipped while typing or when a modifier key is held). */
+export function useKeys(map: Record<string, () => void>, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || typing(e)) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if ((e.key === "Enter" || e.key === " ") && (tag === "BUTTON" || tag === "A" || tag === "SUMMARY")) return; // native activation
+      const f = map[e.key] ?? map[e.key.toLowerCase()];
+      if (f) {
+        e.preventDefault();
+        f();
+      }
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  });
+}

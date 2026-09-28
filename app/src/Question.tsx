@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { gradeResponse, isEmpty, LETTERS, runQuery } from "./answer";
+import { useKeys } from "./hooks";
 import { Md } from "./Md";
 import type { QueryResult } from "./sql";
 import { emptyResponse, type Item, type Response } from "./types";
@@ -20,11 +21,13 @@ type Props = {
   onResponse?: (r: Response) => void;
   /** review: result of grading */
   correct?: boolean;
+  /** this card owns the keyboard shortcuts (only one card per screen should) */
+  keys?: boolean;
 };
 
 const KIND_LABEL: Record<string, string> = { mcq: "single choice", msq: "select all that apply", nat: "numeric answer", sql: "write a query" };
 
-export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefore, response, onResponse, correct }: Props) {
+export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefore, response, onResponse, correct, keys }: Props) {
   const [own, setOwn] = useState<Response>(emptyResponse);
   const r = mode === "practice" ? own : (response ?? emptyResponse());
   const setR = (next: Response) => (mode === "practice" ? setOwn(next) : onResponse?.(next));
@@ -39,6 +42,20 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
   const showSolution = mode === "review" || verdict === "right" || reveal;
   const locked = mode === "review" || (mode === "practice" && showSolution);
   const key = q.answer.type === "options" ? new Set(q.answer.option_ids) : null;
+
+  const pick = (i: number) => {
+    const o = q.options?.[i];
+    if (!o) return;
+    const on = r.sel.includes(o.id);
+    edit({ ...r, sel: q.kind === "msq" ? (on ? r.sel.filter((x) => x !== o.id) : [...r.sel, o.id]) : [o.id] });
+  };
+  const km: Record<string, () => void> = { f: onFlag };
+  if (q.options && !locked) q.options.forEach((_, i) => { km[LETTERS[i].toLowerCase()] = () => pick(i); km[String(i + 1)] = () => pick(i); });
+  if (mode === "practice" && !locked) {
+    km.Enter = () => { if (!isEmpty(q, r) && !busy) check(); };
+    if (q.hint_md) km.h = () => setHint((h) => !h);
+  }
+  useKeys(km, !!keys && mode !== "review");
 
   function edit(next: Response) {
     if (locked) return;
@@ -67,10 +84,10 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
   return (
     <div className={`qcard ${shownVerdict ?? ""}`} data-testid={`q-${q.kind}`} data-qid={q.id}>
       <div className="qhead">
-        {label && <span className="pill strong">{label}</span>}
-        <span className={`pill diff-${q.difficulty}`}>{q.difficulty}</span>
-        <span className="pill">{KIND_LABEL[q.kind] ?? q.kind}</span>
-        {solvedBefore && mode === "practice" && <span className="pill ok">solved before</span>}
+        {label && <span className="part">{label}</span>}
+        <span className={`status ${q.difficulty === "easy" ? "sage" : q.difficulty === "hard" ? "coral" : "amber"}`}><i />{q.difficulty}</span>
+        <span className="status neutral">{KIND_LABEL[q.kind] ?? q.kind}</span>
+        {solvedBefore && mode === "practice" && <span className="status sage"><i />solved before</span>}
         <button className={`flag ${flagged ? "on" : ""}`} onClick={onFlag} aria-pressed={flagged} aria-label={flagged ? "Remove bookmark" : "Bookmark question"} title="Bookmark">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={flagged ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
         </button>
@@ -85,7 +102,7 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
             return (
               <label key={o.id} className={`option ${on ? "on" : ""} ${mark} ${locked ? "locked" : ""}`}>
                 <input className="sr" type={q.kind === "msq" ? "checkbox" : "radio"} name={`${mode}-${q.id}`} checked={on} disabled={locked}
-                  onChange={() => edit({ ...r, sel: q.kind === "msq" ? (on ? r.sel.filter((s) => s !== o.id) : [...r.sel, o.id]) : [o.id] })} />
+                  onChange={() => pick(i)} />
                 <span className={`letter ${q.kind === "msq" ? "square" : ""}`} aria-hidden="true">{LETTERS[i]}</span>
                 <Md src={o.text_md} className="opt-text" />
               </label>
@@ -103,7 +120,7 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
         <>
           <textarea className="field sql" rows={5} spellCheck={false} placeholder="SELECT …" value={r.text} disabled={locked} aria-label="SQL query"
             onChange={(e) => edit({ ...r, text: e.target.value })} />
-          {!locked && <button className="btn ghost small" onClick={runSql} disabled={isEmpty(q, r)}>Run query</button>}
+          {!locked && <button className="btn outline small" onClick={runSql} disabled={isEmpty(q, r)}>Run query</button>}
           {sqlOut && <SqlTable out={sqlOut} />}
         </>
       )}
@@ -111,8 +128,8 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
       {mode === "practice" && (
         <div className="actions">
           {!locked && <button className="btn primary" onClick={check} disabled={isEmpty(q, r) || busy} data-testid="check">{busy ? "Checking…" : "Check"}</button>}
-          {q.hint_md && !locked && <button className="btn ghost" onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Hint"}</button>}
-          {verdict === "wrong" && !reveal && <button className="btn ghost" onClick={() => setReveal(true)} data-testid="reveal">Show solution</button>}
+          {q.hint_md && !locked && <button className="btn outline" onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Hint"}</button>}
+          {verdict === "wrong" && !reveal && <button className="btn outline" onClick={() => setReveal(true)} data-testid="reveal">Show solution</button>}
         </div>
       )}
       {hint && q.hint_md && !locked && <Md src={q.hint_md} className="hint" />}

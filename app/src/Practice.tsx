@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Icon, MapDrawer, TopBar, type Cell } from "./Chrome";
+import { Icon, MapDrawer, MapGrid, PageHead, Shortcuts, TopBar, type Cell } from "./Chrome";
 import { toUnits } from "./grade";
-import { useElapsed, useJson, useStore } from "./hooks";
+import { fmtTime, useElapsed, useJson, useKeys, useStore, useWide } from "./hooks";
 import { Md } from "./Md";
 import { Question } from "./Question";
 import { store, streak, type State } from "./store";
 import type { Course, Item, Unit } from "./types";
 
 type Filter = "all" | "unsolved" | "incorrect" | "flagged";
+const LEGEND: [Cell["status"] | "flagged", string][] = [["unvisited", "Not seen"], ["seen", "Seen"], ["right", "Solved"], ["wrong", "Incorrect"], ["flagged", "Bookmarked"]];
 const FILTERS: [Filter, string][] = [["all", "All"], ["unsolved", "Unsolved"], ["incorrect", "Incorrect"], ["flagged", "Bookmarked"]];
 
 function matches(u: Unit, f: Filter, s: State) {
@@ -36,6 +37,7 @@ export function Practice({ course, week }: { course: Course; week: number | "all
   const started = useRef(Date.now()).current;
   const shownAt = useRef(Date.now());
   const elapsed = useElapsed(started);
+  const wide = useWide();
 
   useEffect(() => {
     if (items) setList(units.map((u, k) => (matches(u, filter, store.get()) ? k : -1)).filter((k) => k >= 0));
@@ -49,8 +51,11 @@ export function Practice({ course, week }: { course: Course; week: number | "all
     setSeen((prev) => (prev.has(cur) ? prev : new Set(prev).add(cur)));
   }, [cur]);
 
+  const last = (list?.length ?? 1) - 1;
+  useKeys({ ArrowRight: () => setI((k) => Math.min(k + 1, last)), ArrowLeft: () => setI((k) => Math.max(k - 1, 0)), m: () => !wide && setMapOpen(true) });
+
   const weekTitle = week === "all" ? "All weeks" : `Week ${week}`;
-  const crumbs = [{ href: `#/c/${course.id}`, label: course.name }];
+  const crumbs = [{ href: `#/c/${course.id}`, label: course.name }, { href: location.hash, label: weekTitle }];
   if (error) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><p className="error">{error}</p></main></>;
 
   const total = units.reduce((n, u) => n + u.items.length, 0);
@@ -64,43 +69,66 @@ export function Practice({ course, week }: { course: Course; week: number | "all
   return (
     <>
       <TopBar crumbs={crumbs} streak={streak(s.days)}
-        session={{ title: weekTitle, pct: total ? (100 * done) / total : 0, done, total, elapsed, tags: subtitle ? [subtitle] : ["practice"] }} />
-      <main className="page">
-        <div className="toolbar">
-          <div className="tabs" role="tablist" aria-label="Filter questions">
-            {FILTERS.map(([f, label]) => (
-              <button key={f} role="tab" aria-selected={filter === f} className={`tab ${filter === f ? "on" : ""}`} onClick={() => setFilter(f)}>{label}</button>
-            ))}
+        session={{ pct: total ? (100 * done) / total : 0, done, total, elapsed }} />
+      <main className="page wide">
+        <PageHead title={weekTitle} sub={subtitle ?? `${course.name} · every week, in order`} />
+        <div className="layout">
+          <div className="main-col">
+            <div className="toolbar">
+              <div className="seg" role="tablist" aria-label="Filter questions">
+                {FILTERS.map(([f, label]) => (
+                  <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{label}</button>
+                ))}
+              </div>
+              {!wide && <button className="btn outline small" onClick={() => setMapOpen(true)} disabled={!list?.length} data-testid="open-map">{Icon.grid} Map</button>}
+            </div>
+            {!items || !list ? (
+              <div className="skeleton" aria-busy="true" />
+            ) : !unit ? (
+              <div className="empty panel">
+                <p>{filter === "all" ? "No questions here." : `Nothing in “${FILTERS.find((f) => f[0] === filter)![1]}”.`}</p>
+                {filter !== "all" && <button className="btn outline" onClick={() => setFilter("all")}>Show all</button>}
+              </div>
+            ) : (
+              <>
+                <p className="muted small counter">Question {Math.min(i, list.length - 1) + 1} of {list.length}</p>
+                <article className="unit" key={unit.items[0].id} tabIndex={-1} ref={focusOnMount} aria-label="Question">
+                  {unit.parent && <Md src={unit.parent.stem_md} className="shared panel" />}
+                  {unit.items.map((q, k) => (
+                    <Question key={q.id} q={q} mode="practice" label={unit.parent ? `Part ${k + 1}` : null} solvedBefore={!!s.attempts[q.id]?.correct}
+                      flagged={!!s.flags[q.id]} onFlag={() => store.toggleFlag(q.id)} keys={unit.items.length === 1}
+                      onGraded={(ok) => { store.record(q.id, ok, Date.now() - shownAt.current); shownAt.current = Date.now(); }} />
+                  ))}
+                </article>
+                <nav className="pager">
+                  <button className="btn outline" disabled={i === 0} onClick={() => setI(i - 1)}>← Previous</button>
+                  <button className="btn primary" disabled={i >= list.length - 1} onClick={() => setI(i + 1)} data-testid="next">Next →</button>
+                </nav>
+              </>
+            )}
           </div>
-          <button className="btn ghost small" onClick={() => setMapOpen(true)} disabled={!list?.length} data-testid="open-map">{Icon.grid} Map</button>
+          {wide && (
+            <aside className="side" aria-label="Session">
+              <div className="panel side-card">
+                <div className="side-stats">
+                  <div><span className="stat-n">{total ? Math.round((100 * done) / total) : 0}%</span><span className="muted small">complete</span></div>
+                  <div><span className="stat-n">{done}<span className="muted">/{total}</span></span><span className="muted small">solved</span></div>
+                  <div><span className="stat-n mono">{fmtTime(elapsed)}</span><span className="muted small">this session</span></div>
+                </div>
+                <MapGrid cells={cells} onJump={setI} compact legend={LEGEND} />
+                <Shortcuts />
+              </div>
+            </aside>
+          )}
         </div>
-        {!items || !list ? (
-          <div className="skeleton" aria-busy="true" />
-        ) : !unit ? (
-          <div className="empty glass-card">
-            <p>{filter === "all" ? "No questions here." : `Nothing in “${FILTERS.find((f) => f[0] === filter)![1]}”.`}</p>
-            {filter !== "all" && <button className="btn ghost" onClick={() => setFilter("all")}>Show all</button>}
-          </div>
-        ) : (
-          <>
-            <p className="muted small counter">Question {Math.min(i, list.length - 1) + 1} of {list.length}</p>
-            <article className="unit" key={unit.items[0].id}>
-              {unit.parent && <Md src={unit.parent.stem_md} className="shared glass-card" />}
-              {unit.items.map((q, k) => (
-                <Question key={q.id} q={q} mode="practice" label={unit.parent ? `Part ${k + 1}` : null} solvedBefore={!!s.attempts[q.id]?.correct}
-                  flagged={!!s.flags[q.id]} onFlag={() => store.toggleFlag(q.id)}
-                  onGraded={(ok) => { store.record(q.id, ok, Date.now() - shownAt.current); shownAt.current = Date.now(); }} />
-              ))}
-            </article>
-            <nav className="pager">
-              <button className="btn ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Previous</button>
-              <button className="btn primary" disabled={i >= list.length - 1} onClick={() => setI(i + 1)} data-testid="next">Next →</button>
-            </nav>
-          </>
-        )}
       </main>
       <MapDrawer open={mapOpen} onClose={() => setMapOpen(false)} cells={cells} onJump={setI}
-        legend={[["unvisited", "Not seen"], ["seen", "Seen"], ["right", "Solved"], ["wrong", "Incorrect"], ["flagged", "Bookmarked"]]} />
+        legend={LEGEND} />
     </>
   );
+}
+
+/** Move keyboard focus to a newly shown question, so Enter checks it instead of re-pressing the Next button. */
+function focusOnMount(el: HTMLElement | null) {
+  if (el && document.activeElement?.closest?.(".pager, .cells, .side")) el.focus({ preventScroll: true });
 }

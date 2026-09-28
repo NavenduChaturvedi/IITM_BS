@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Icon, TopBar } from "./Chrome";
+import type React from "react";
+import { Icon, PageHead, Sidebar, TopBar, type NavCourse } from "./Chrome";
 import { useJson, useRoute, useStore } from "./hooks";
 import { Practice } from "./Practice";
 import { Quiz } from "./Quiz";
@@ -28,39 +29,68 @@ export default function App() {
       </>
     );
   }
+  let page: React.ReactNode;
   switch (route.page) {
     case "home":
-      return <Home courses={courses} s={s} />;
+      page = <Home courses={courses} s={s} />;
+      break;
     case "course":
-      return <CourseView course={course!} s={s} />;
+      page = <CourseView course={course!} s={s} />;
+      break;
     case "practice":
-      return <Practice key={`${route.course}/${route.week}`} course={course!} week={route.week} />;
+      page = <Practice key={`${route.course}/${route.week}`} course={course!} week={route.week} />;
+      break;
     case "quiz":
-      return <Quiz key={location.hash} course={course!} scope={route.scope} n={route.n} seed={route.seed} />;
+      page = <Quiz key={location.hash} course={course!} scope={route.scope} n={route.n} seed={route.seed} />;
+      break;
   }
+  return <Shell courses={courses} active={course?.id ?? null} s={s}>{page}</Shell>;
+}
+
+function Shell({ courses, active, s, children }: { courses: Course[]; active: string | null; s: State; children: React.ReactNode }) {
+  const nav: NavCourse[] = courses.map((c) => ({ id: c.id, name: SHORT[c.id] ?? c.name, full: c.name, count: c.count, done: solvedIn(c.id, s) }));
+  return (
+    <div className="app">
+      <Sidebar courses={nav} active={active} />
+      <div className="app-main">{children}</div>
+    </div>
+  );
+}
+
+/** The names students actually use for these courses (full name shown on hover). */
+const SHORT: Record<string, string> = { dbms: "DBMS", "mad-1": "MAD I", "maths-2": "Maths II", pdsa: "PDSA", "stats-2": "Stats II", python: "Python" };
+
+/** Solved count per course, from the ids in the course file once it has been loaded this session. */
+const courseIds = new Map<string, Set<string>>();
+function solvedIn(course: string, s: State) {
+  const ids = courseIds.get(course);
+  return ids ? [...ids].filter((id) => s.attempts[id]?.correct).length : 0;
 }
 
 function useCourseItems(id: string) {
-  return useJson<Item[]>(`./data/${id}.json`).data;
+  const items = useJson<Item[]>(`./data/${id}.json`).data;
+  if (items && !courseIds.has(id)) courseIds.set(id, new Set(items.filter((q) => q.kind !== "comprehension_parent").map((q) => q.id)));
+  return items;
 }
 
 function Home({ courses, s }: { courses: Course[]; s: State }) {
   const attempts = Object.values(s.attempts);
   const solved = attempts.filter((a) => a.correct).length;
   const firstTry = attempts.filter((a) => a.correct && a.wrong === 0).length;
+  const toRetry = attempts.filter((a) => !a.correct && a.wrong > 0).length;
+  const total = courses.reduce((n, c) => n + c.count, 0);
   return (
     <>
       <TopBar crumbs={[]} streak={streak(s.days)} />
       <main className="page">
-        <section className="hero">
-          <h1>Practise what shows up in the exam.</h1>
-          <p className="muted">Original questions for the IIT Madras BS, 15 per week, every answer computed and independently re-solved.</p>
-          <div className="stats">
-            <div className="stat glass-card"><span className="stat-n">{solved}</span><span className="muted small">solved</span></div>
-            <div className="stat glass-card"><span className="stat-n">{attempts.length ? Math.round((100 * firstTry) / attempts.length) : 0}%</span><span className="muted small">first-try accuracy</span></div>
-            <div className="stat glass-card"><span className="stat-n">{streak(s.days)}</span><span className="muted small">day streak</span></div>
-          </div>
-        </section>
+        <PageHead title="Practise what shows up in the exam" sub={`${total} original questions across ${courses.length} courses. Every answer computed and independently re-solved.`} />
+        <div className="stats-row">
+          <div className="stat-cell"><span className="sv">{solved}</span><span className="sk">Solved</span><span className="sd">of {total}</span></div>
+          <div className="stat-cell"><span className="sv">{attempts.length ? Math.round((100 * firstTry) / attempts.length) : 0}%</span><span className="sk">First-try accuracy</span><span className="sd">{attempts.length} attempted</span></div>
+          <div className="stat-cell"><span className={`sv ${toRetry ? "bad" : ""}`}>{toRetry}</span><span className="sk">To retry</span><span className="sd">answered wrong, not yet solved</span></div>
+          <div className="stat-cell"><span className="sv">{streak(s.days)}</span><span className="sk">Day streak</span><span className="sd">days in a row</span></div>
+        </div>
+        <div className="section-h"><h2>Courses</h2></div>
         <ul className="cards">
           {courses.map((c) => <CourseCard key={c.id} c={c} s={s} />)}
         </ul>
@@ -72,18 +102,31 @@ function Home({ courses, s }: { courses: Course[]; s: State }) {
 function CourseCard({ c, s }: { c: Course; s: State }) {
   const items = useCourseItems(c.id);
   const done = items ? items.filter((q) => s.attempts[q.id]?.correct).length : 0;
+  const pct = Math.round((100 * done) / c.count);
   return (
     <li>
-      <a className="card glass-card lift" href={`#/c/${c.id}`} data-testid={`course-${c.id}`}>
+      <a className="card lift" href={`#/c/${c.id}`} data-testid={`course-${c.id}`}>
         <span className="card-top">
-          <span className="card-title">{c.name}</span>
-          <span className="pill">{c.level}</span>
+          <span className={`status ${c.level === "diploma" ? "neutral" : "amber"}`}><i />{c.level}</span>
+          <Ring pct={pct} size={44} />
         </span>
-        <span className="muted small">{c.count} questions · {c.weeks.length} weeks</span>
-        <span className="bar small"><span style={{ width: `${(100 * done) / c.count}%` }} /></span>
-        <span className="muted small">{done} solved</span>
+        <span className="card-title">{c.name}</span>
+        <span className="card-sub">{c.count} questions · {c.weeks.length} weeks · {done} solved</span>
       </a>
     </li>
+  );
+}
+
+export function Ring({ pct, size = 56, stroke = 5 }: { pct: number; size?: number; stroke?: number }) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r;
+  return (
+    <span className="mini-ring" style={{ width: size, height: size }} role="img" aria-label={`${pct}% solved`}>
+      <svg width={size} height={size}>
+        <circle cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} className="rt" />
+        <circle cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} className="rv" strokeDasharray={c} strokeDashoffset={c - (c * Math.min(100, pct)) / 100} strokeLinecap="round" transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+      </svg>
+      <span className="rl">{pct}%</span>
+    </span>
   );
 }
 
@@ -106,19 +149,36 @@ function CourseView({ course, s }: { course: Course; s: State }) {
     }
     return m;
   }, [items, s]);
+  const totals = useMemo(() => {
+    const t = { done: 0, wrong: 0, flagged: 0 };
+    for (const q of items ?? []) {
+      if (q.kind === "comprehension_parent") continue;
+      const a = s.attempts[q.id];
+      if (a?.correct) t.done++;
+      else if (a?.wrong) t.wrong++;
+      if (s.flags[q.id]) t.flagged++;
+    }
+    return t;
+  }, [items, s]);
   const available = scope === "all" ? course.count : course.weeks.find((w) => String(w.week) === scope)?.count ?? 0;
 
   return (
     <>
       <TopBar crumbs={[{ href: `#/c/${course.id}`, label: course.name }]} streak={streak(s.days)} />
       <main className="page">
-        <h1>{course.name}</h1>
+        <PageHead title={course.name} sub={`${course.level === "diploma" ? "Diploma" : "Foundation"} · ${course.count} questions · ${course.weeks.length} weeks`} />
         <div className="modes">
-          <a className="glass-card lift mode" href={`#/c/${course.id}/w/all`}>
+          <section className="card mode" aria-label="Practice">
             <strong>Practice</strong>
-            <span className="muted small">Instant feedback, hints and solutions. All weeks in order.</span>
-          </a>
-          <section className="glass-card mode quiz-setup" aria-label="Timed quiz">
+            <span className="muted small">Instant feedback, hints and solutions. Pick a week below, or go through everything in order.</span>
+            <div className="mini-stats">
+              <span className="status sage"><i />{totals.done} solved</span>
+              <span className="status coral"><i />{totals.wrong} to retry</span>
+              <span className="status amber"><i />{totals.flagged} bookmarked</span>
+            </div>
+            <a className="btn outline" href={`#/c/${course.id}/w/all`} data-testid="practice-all">Practise all weeks →</a>
+          </section>
+          <section className="card mode quiz-setup" aria-label="Timed quiz">
             <strong>{Icon.clock} Timed quiz</strong>
             <span className="muted small">No feedback until you submit. Then a breakdown by topic and time.</span>
             <div className="setup-row">
@@ -128,7 +188,7 @@ function CourseView({ course, s }: { course: Course; s: State }) {
               </select>
               <div className="seg" role="radiogroup" aria-label="Number of questions">
                 {SIZES.map((k) => (
-                  <button key={k} role="radio" aria-checked={n === k} className={`seg-b ${n === k ? "on" : ""}`} onClick={() => setN(k)} disabled={k > available}>{k}</button>
+                  <button key={k} role="radio" aria-checked={n === k} className={n === k ? "on" : ""} onClick={() => setN(k)} disabled={k > available}>{k}</button>
                 ))}
               </div>
             </div>
@@ -136,13 +196,13 @@ function CourseView({ course, s }: { course: Course; s: State }) {
           </section>
         </div>
 
-        <h2>Weeks</h2>
+        <div className="section-h"><h2>Weeks</h2><span className="muted small">15 questions each, weighted to what shows up in exams</span></div>
         <ul className="weeks">
           {course.weeks.map((w) => {
             const e = byWeek.get(w.week) ?? { done: 0, wrong: 0 };
             return (
               <li key={w.week}>
-                <a className="week glass-card lift" href={`#/c/${course.id}/w/${w.week}`} data-testid={`week-${w.week}`}>
+                <a className="week card lift" href={`#/c/${course.id}/w/${w.week}`} data-testid={`week-${w.week}`}>
                   <span className="wk mono">W{w.week}</span>
                   <span className="week-title">{w.title}</span>
                   <span className="bar tiny" aria-label={`${e.done} of ${w.count} solved`}><span style={{ width: `${(100 * e.done) / w.count}%` }} /></span>

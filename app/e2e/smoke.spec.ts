@@ -4,7 +4,14 @@ import { readFileSync } from "node:fs";
 type Item = { id: string; kind: string; week: number | null; parent_id: string | null; answer: any; options: { id: string }[] | null };
 const items = (c: string): Item[] => JSON.parse(readFileSync(`public/data/${c}.json`, "utf8"));
 
-const fitsPhone = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= 413);
+/** No sideways scrolling at the current viewport (phone or desktop). */
+const fitsPhone = async (page: Page) => {
+  const w = page.viewportSize()!.width;
+  return page.evaluate((vw) => document.documentElement.scrollWidth <= vw + 1, w);
+};
+const openMap = async (page: Page) => {
+  if (await page.getByTestId("open-map").count()) await page.getByTestId("open-map").click();
+};
 
 async function openQuestion(page: Page, course: string, week: number, id: string) {
   await page.goto(`./#/c/${course}/w/${week}`);
@@ -72,7 +79,7 @@ test("sql: reference query graded correct in the browser", async ({ page }) => {
   await expect(box.locator("table")).toBeVisible();
 });
 
-test("no question in any week makes the page wider than a phone", async ({ page }) => {
+test("no question in any week causes sideways scrolling", async ({ page }) => {
   test.setTimeout(240_000);
   const courses = JSON.parse(readFileSync("public/data/courses.json", "utf8")) as { id: string; weeks: { week: number }[] }[];
   const wide: string[] = [];
@@ -94,12 +101,12 @@ test("no question in any week makes the page wider than a phone", async ({ page 
 test("question map jumps and shows status", async ({ page }) => {
   await page.goto("./#/c/pdsa/w/5");
   await expect(page.getByText("Question 1 of")).toBeVisible();
-  await page.getByTestId("open-map").click();
+  await openMap(page);
   await expect(page.getByTestId("map").locator(".cell")).toHaveCount(13);
   await page.getByRole("button", { name: /^Question 7,/ }).click();
   await expect(page.getByText("Question 7 of")).toBeVisible();
   await page.locator(".flag").first().click();
-  await page.getByTestId("open-map").click();
+  await openMap(page);
   await expect(page.getByRole("button", { name: /^Question 7, .*bookmarked/ })).toBeVisible();
 });
 
@@ -119,4 +126,29 @@ test("timed quiz: answer, submit, dashboard with topics and review", async ({ pa
   await expect(page.getByText("Time per question")).toBeVisible();
   await expect(page.locator(".qcard").first()).toBeVisible(); // "Incorrect only" review lists at least the unanswered ones
   expect(await fitsPhone(page)).toBe(true);
+});
+
+test("keyboard: pick an option with a letter, check with Enter, next with the arrow key", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "keyboard shortcuts are a PC feature");
+  const q = items("stats-2").find((x) => x.kind === "mcq" && !x.parent_id && x.week === 1)!;
+  const box = await openQuestion(page, "stats-2", 1, q.id);
+  const idx = q.options!.findIndex((o) => o.id === q.answer.option_ids[0]);
+  await page.keyboard.press("ABCD"[idx]);
+  await page.keyboard.press("Enter");
+  await expect(box.getByTestId("verdict")).toHaveText("Correct");
+  const before = await page.locator(".counter").textContent();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".counter")).not.toHaveText(before!);
+});
+
+test("desktop shows the map in a sidebar next to the question", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "desktop layout");
+  await page.goto("./#/c/dbms/w/1");
+  await expect(page.getByText("Question 1 of")).toBeVisible();
+  const side = page.locator("aside.side");
+  await expect(side).toBeVisible();
+  await expect(side.getByTestId("map")).toBeVisible();
+  const q = await page.locator(".qcard").first().boundingBox();
+  const s = await side.boundingBox();
+  expect(s!.x).toBeGreaterThan(q!.x + q!.width - 1); // side by side, not stacked
 });

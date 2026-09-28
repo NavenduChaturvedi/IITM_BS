@@ -31,6 +31,15 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / A1 UI: PC-first + Smartmap theme
+- **Did:** NV: PC is the main study device, and the theme must follow Smartmap (matte off-white, charcoal), not the earlier dark spec. Read Smartmap and IBM-BOB 2.0 source (both NV's public repos; the live sites are blocked by this sandbox's egress policy) and rebuilt the UI from their tokens and components (D39): charcoal sidebar with courses, white header with breadcrumbs, light page titles, stats row, pill segmented controls, uppercase status pills, charcoal buttons; two-column practice/quiz with sticky map sidebar; keyboard shortcuts; focus moves to the new question after navigation (fixes Enter re-pressing Next).
+- **Evidence:**
+```
+$ cd app && npx vitest run                 -> Tests 8 passed
+$ npm run build && npx playwright test     -> 20 passed, 2 skipped (desktop 1440px + Pixel 7: all types, map, bookmarks, quiz dashboard, keyboard, sidebar layout, no sideways scroll on any question at either size; the 2 skips are desktop-only tests in the phone run)
+$ python -m pytest -q                      -> 42 passed
+```
+
 ### 2026-09-28 (cont.) / A1 UI redesign per NV spec
 - **Did:** deep-dark theme from NV's tokens (Inter, glass top bar, glow accents), option tiles with A/B/C/D badges, bookmarks, filters (all/unsolved/incorrect/bookmarked), question map bottom sheet with status badges and jump box, top progress bar + streak + timer pills, timed quiz mode (no feedback until submit) with results dashboard (score ring, accuracy by topic, time per question, "incorrect only" review). Local store v2 migrates v1 progress. Deviations logged as D38.
 - **Evidence:**
