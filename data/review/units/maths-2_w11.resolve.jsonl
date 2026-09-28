@@ -1,0 +1,32 @@
+{"id": "bd3f40d8f1ff3133", "answer": -36, "note": "f_xx=18xy, at (-1,2) = -36"}
+{"id": "12f25c199bef0552", "answer": -4.1353, "note": "f_xy=4x+xy e^{xy}, computed numerically"}
+{"id": "aecbeaae0559b074", "answer": 38, "note": "Clairaut: f_yx=f_xy for smooth f"}
+{"id": "d49b8ae55c320215", "answer": 15, "note": "Hessian [[-4,-1],[-1,-4]], det=15"}
+{"id": "5d0a8ef8a78f9ea2", "answer": -25, "note": "Hessian det at (1,1) = -25"}
+{"id": "5f667f9c639b6239", "answer": -16, "note": "critical pt (-8,4), f=-16"}
+{"id": "b9eb0d3b776b4853", "answer": -2, "note": "critical pt (1,0), f=-2"}
+{"id": "e9b6a84c189f9b1f", "answer": 2, "note": "(-1,2) and (1,-2) have D<0: saddles"}
+{"id": "57978081ad2164d6", "answer": 1, "note": "only (1,1) has D>0,fxx>0"}
+{"id": "4de5445bc79bbf23", "answer": 4, "note": "H(1,3)=2y at (2,2,2) = 4"}
+{"id": "0d9eef79bcf0d391", "answer": 2.7692, "note": "Lagrange: min at (18/13,12/13)"}
+{"id": "672e79b7ada59966", "answer": ["c"], "note": "D=-9<0, saddle"}
+{"id": "f75300f9e6a1b635", "answer": ["c"], "note": "D=-12<0, saddle"}
+{"id": "d8b0713e88e7d96e", "answer": ["d"], "note": "D=0, test inconclusive"}
+{"id": "435a4291043e8297", "answer": ["c"], "note": "H=[[36,3],[3,12]]"}
+{"id": "359382205c4b77a0", "answer": ["b"], "note": "f_xy=3 (constant)"}
+{"id": "ba6d98bfe38ee890", "answer": ["c"], "note": "D=-5<0 means saddle regardless of fxx"}
+{"id": "fac8f95f85659883", "answer": ["a"], "note": "Hessian eigenvalues 8,4,4 all positive: local min"}
+{"id": "d3fe4d992a66fa02", "answer": ["d"], "note": "x^2y^2/(x^2+y^2) is differentiable at origin; others aren't"}
+{"id": "3fffe9b230660da8", "answer": ["d"], "note": "x^2+xy+3y^2 is a smooth polynomial"}
+{"id": "5f0190592dcadfd9", "answer": ["c"], "note": "both P (2nd deriv test) and Q (Fermat) are true"}
+{"id": "5a2104251a2a16b1", "answer": ["d"], "note": "saddle has D<0 not >0; D=0 is inconclusive not saddle"}
+{"id": "2c588f55285ec50c", "answer": ["a", "b"], "note": "critical pts (0,0),(2,2); (2,2) D=108>0,fxx=12>0 min"}
+{"id": "747ba3198936382a", "answer": ["b", "c"], "note": "(1,-1),(-1,1) have D<0: saddles; (1,1) min,(-1,-1) max"}
+{"id": "2f964f0088e5e409", "answer": ["b", "c"], "note": "H=[[-4,4],[4,0]], det=-16, fxy=fyx=4"}
+{"id": "19c791f43f22ca2b", "answer": ["a", "c", "d"], "note": "H=[[-12,-16],[-16,-8]], det=-160 (not -159), trace=-20"}
+{"id": "b23a3077db697932", "answer": ["a"], "note": "only (x^2+y^2)sin(1/r) is differentiable at origin"}
+{"id": "8d942bf57f437766", "answer": ["d"], "note": "only (x^2+y^2)sin(1/r) is differentiable at origin"}
+{"id": "d5c630d410f80b2c", "answer": ["a"], "note": "D=8>0, fxx=6>0: local minimum"}
+{"id": "db165d4cf0480021", "answer": 243, "note": "Hessian det at (3,3) = 243"}
+{"id": "7e600646a3059839", "answer": ["a"], "note": "D=243>0, fxx=18>0: local minimum"}
+{"id": "761229097dc17c70", "answer": ["c"], "note": "D=-81<0 at (0,0): saddle"}

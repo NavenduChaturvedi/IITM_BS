@@ -1,0 +1,32 @@
+{"id": "e835a2402b711f48", "answer": 6.3246, "note": "|grad f(2,1)| = sqrt(40)"}
+{"id": "6bcf36a375fdd835", "answer": 24.0208, "note": "|grad f(1,2)| = sqrt(577)"}
+{"id": "7269f7fb035cc891", "answer": -11.7047, "note": "min = -|grad f(-2,-1)|"}
+{"id": "405951a0bb7a151b", "answer": -1.05, "note": "tangent plane approx at (1,1)"}
+{"id": "563c58af420d40f2", "answer": 6.6, "note": "tangent plane approx at (2,2)"}
+{"id": "a2cad361ac670d03", "answer": 48.8462, "note": "z=13+2*Duf(-2,3), Duf=317/13"}
+{"id": "b94ed28bf36bed96", "answer": 2, "note": "(0,0) and (1,1) real; other two complex"}
+{"id": "cbad64c67c422078", "answer": -1, "note": "solve fx=fy=0 -> (-1, 0.5)"}
+{"id": "2d3f7a78d1eff58b", "answer": 4, "note": "solve fx=fy=0 -> (4,4)"}
+{"id": "ddde4f0833cdc169", "answer": 3.4, "note": "tangent hyperplane approx at (2,1,-1)"}
+{"id": "c6e7b23f80823342", "answer": -4, "note": "grad F = (2x,2y,4z) -> component1 = 2*(-2)"}
+{"id": "d467268268b6bbb0", "answer": ["c"], "note": "unit grad direction at (1,1)"}
+{"id": "72276aca754b1c58", "answer": ["c"], "note": "unit -grad direction at (1,2)"}
+{"id": "2059fc841455d23f", "answer": ["a"], "note": "z=6x-4y+1"}
+{"id": "ca2d456292e84298", "answer": ["a"], "note": "z=-6x+y+4"}
+{"id": "ecf576dad0cf2400", "answer": ["a"], "note": "critical points (-1,3),(1,3)"}
+{"id": "64a03e66f9f38445", "answer": ["a"], "note": "critical points (-1,2),(1,2)"}
+{"id": "8661a69cce08f356", "answer": ["a"], "note": "perp to grad(-14,1), matches option a"}
+{"id": "2a44828794501656", "answer": ["d"], "note": "P false (min=-|grad|); Q false (saddles exist)"}
+{"id": "904695baac98b278", "answer": ["d"], "note": "P false (antiparallel not perp); Q false (grad normal)"}
+{"id": "286eb652d92ed8f3", "answer": ["d"], "note": "normal = grad f(2,-2) = (6,1)"}
+{"id": "3358b07b51d1efad", "answer": ["c"], "note": "tangent plane approx = 9.20"}
+{"id": "d8791d7ccbd02907", "answer": ["a", "b"], "note": "real critical points (0,0),(2,2); others complex"}
+{"id": "3e52b5425b3f3526", "answer": ["a", "d"], "note": "critical points (-2,-1),(-2,1),(2,-1),(2,1)"}
+{"id": "66404ccd4c87b815", "answer": ["a", "b", "c"], "note": "grad(1,3)=(11,1); a,b,c true; d false"}
+{"id": "c6a97a358a996a86", "answer": ["b", "c"], "note": "grad(-1,2)=(-4,7); b,c true; a,d false"}
+{"id": "e06452e37fdf4067", "answer": ["c", "d"], "note": "plane z=25x-4y+31; c,d lie on it"}
+{"id": "5a8ac9664c8c6191", "answer": ["b", "c"], "note": "plane z=-5x+3y+4; b,c lie on it"}
+{"id": "b807b23d2bb8cea2", "answer": ["b"], "note": "-unit grad(-1,-2) = (-11,3)/sqrt(130)"}
+{"id": "96ff5bde1de31f31", "answer": 2, "note": "critical points (1,1),(-1,1)"}
+{"id": "b48153e1090b3fb4", "answer": -3, "note": "f(1,1) = 1-3+1-2 = -3"}
+{"id": "db7b9f2f403d19cc", "answer": ["b"], "note": "|grad f(0,0)| = sqrt(13)"}

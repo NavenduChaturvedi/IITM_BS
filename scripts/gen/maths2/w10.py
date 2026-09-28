@@ -66,7 +66,7 @@ def steepest_dir(rng, diff, ascent=True):
     wrong = [f"${vt(-u)}$", f"${vt(g if ascent else -g)}$", f"${vt(sp.Matrix([u[1], u[0]]))}$", f"${vt(sp.Matrix([-u[1], u[0]]))}$"]
     stem = f"Let $f(x, y) = {L(f)}$. In which unit direction does $f$ {'increase' if ascent else 'decrease'} most rapidly at $({a}, {b})$?"
     m = meta(W, "steepest-ascent-descent", "direction of steepest ascent/descent", f"m2w10-steepest-{'up' if ascent else 'down'}", diff,
-             trap="the question asks for a UNIT vector" if not ascent else None,
+             trap="the un-normalised gradient is offered; the question asks for a UNIT vector" if ascent else "descent is along MINUS the gradient",
              hint="Steepest ascent is along grad f, steepest descent along -grad f; normalise.",
              expl=f"$\\nabla f({a}, {b}) = {vt(g)}$, so the direction is {'' if ascent else 'minus '}the normalised gradient: {good}.")
     return mcq(m, stem, good, pick(good, wrong), rng)
@@ -78,7 +78,7 @@ def zero_dirs(rng):
     good = f"$\\pm{vt(u)}$"
     wrong = [f"$\\pm{vt(g / g.norm())}$", f"$\\pm{vt(sp.Matrix([g[1], g[0]]) / g.norm())}$", "No such direction exists", f"$\\pm{vt(sp.Matrix([1, 0]))}$"]
     stem = f"Let $f(x, y) = {L(f)}$. Along which unit directions is the rate of change of $f$ at $({a}, {b})$ zero?"
-    m = meta(W, "steepest-ascent-descent", "directions of zero change", "m2w10-zero-dirs", "hard", conf="inferred",
+    m = meta(W, "steepest-ascent-descent", "directions of zero change", "m2w10-zero-dirs", "hard", conf="inferred", trap="perpendicular to the gradient, not along it",
              hint="D_u f = grad f . u = 0: u must be perpendicular to the gradient.",
              expl=f"$\\nabla f({a}, {b}) = {vt(g)}$; the unit vectors perpendicular to it are {good}.")
     return mcq(m, stem, good, pick(good, wrong), rng)
@@ -100,7 +100,7 @@ def tangent_plane_eq(rng, diff):
     m = meta(W, "tangent-plane", "tangent plane to a graph", "m2w10-tangent-plane-eq", diff, methods=["tangent-plane-formula"],
              trap="forgetting the constant f(a, b)" if diff != "easy" else None,
              hint="z = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b).",
-             expl=f"$f({a}, {b}) = {L(c)}$, $\\nabla f = {vt(g)}$, so $z = {L(c)} + ({L(g[0])})(x - {a}) + ({L(g[1])})(y - {b})$, i.e. {good}.")
+             expl=f"$f({a}, {b}) = {L(c)}$, $\\nabla f = {vt(g)}$, so $z = {L(c)} + ({L(g[0])})({L(x - a)}) + ({L(g[1])})({L(y - b)})$, i.e. {good}.")
     return mcq(m, stem, good, pick(good, wrong), rng)
 
 
@@ -160,7 +160,7 @@ def surface_normal(rng):
     g = [sp.diff(F, v).subs(dict(zip((x, y, z), p))) for v in (x, y, z)]
     k = rng.randrange(3)
     stem = f"The surface ${L(F)} = {c}$ passes through $({p[0]}, {p[1]}, {p[2]})$. Using the normal vector $\\nabla F$ there (with $F = {L(F)}$), find component {k + 1} of that normal vector."
-    m = meta(W, "tangent-plane", "normals to level surfaces", "m2w10-surface-normal", "medium", conf="inferred",
+    m = meta(W, "tangent-plane", "normals to level surfaces", "m2w10-surface-normal", "easy", conf="inferred",
              hint="The gradient of F is normal to the level surface F = c.", expl=f"$\\nabla F = ({', '.join(L(v) for v in g)})$ at the point.")
     return nat(m, stem, g[k])
 
@@ -171,7 +171,7 @@ def level_curve_normal(rng):
     good = f"${vt(g)}$"
     wrong = [f"${vt(sp.Matrix([-g[1], g[0]]))}$", f"${vt(sp.Matrix([g[1], g[0]]))}$", f"${vt(sp.Matrix([a, b]))}$", f"${vt(sp.Matrix([g[0], -g[1]]))}$"]
     stem = f"Which vector is normal (perpendicular) to the level curve $f(x, y) = {L(c)}$ of $f(x, y) = {L(f)}$ at $({a}, {b})$?"
-    m = meta(W, "gradient", "gradient is normal to level curves", "m2w10-level-normal", "medium", conf="inferred",
+    m = meta(W, "gradient", "gradient is normal to level curves", "m2w10-level-normal", "easy", conf="inferred", trap="the tangent direction is offered too",
              hint="The gradient is perpendicular to level curves.", expl=f"$\\nabla f({a}, {b}) = {good[1:-1]}$ is normal to the level curve; $({L(-g[1])}, {L(g[0])})$ is tangent to it.")
     return mcq(m, stem, good, pick(good, wrong), rng)
 
@@ -248,7 +248,7 @@ def critical_msq(rng, diff):
     if not any(c for _, c in opts):
         return critical_msq(rng, diff)
     stem = f"Select all critical points of $f(x, y) = {L(f)}$."
-    m = meta(W, "critical-points", "finding critical points", "m2w10-critical-msq", diff,
+    m = meta(W, "critical-points", "finding critical points", "m2w10-critical-msq", diff, trap="points where only one partial derivative vanishes",
              hint="Check f_x = 0 AND f_y = 0 at each point.", expl=f"Critical points: " + ", ".join(f"$({L(a)}, {L(b)})$" for a, b in sorted(pts, key=lambda p: (float(p[0]), float(p[1])))) + ".")
     return msq(m, stem, opts, rng)
 
@@ -356,6 +356,6 @@ def generate(rng: random.Random) -> list[dict]:
         ascent_msq(rng, "medium"), ascent_msq(rng, "hard"),
         tangent_plane_points(rng, "easy"), tangent_plane_points(rng, "medium"),
     ]
-    items += [max_rate(rng, "hard")]
+    items += [steepest_dir(rng, "hard", ascent=False)]
     items += comp_group(rng)
     return items

@@ -16,7 +16,8 @@
 -->
 <style>
 :root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--acc:#1d4ed8}
-@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--card:#1c1917;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--ok:#22c55e;--bad:#f87171;--warn:#fbbf24;--acc:#60a5fa}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a09;--card:#1c1917;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--ok:#22c55e;--bad:#f87171;--warn:#fbbf24;--acc:#60a5fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0a09;--card:#1c1917;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--ok:#22c55e;--bad:#f87171;--warn:#fbbf24;--acc:#60a5fa;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -59,6 +60,7 @@ ol.opts .para{display:inline;margin:0}td,th{border-bottom:1px solid var(--line);
   </div>
 </header>
 <div class="bar"><i id="prog"></i></div>
+<div class="meta" id="sync" aria-live="polite">Saved in this browser</div>
 <div id="view"><div class="card">Load <code>data/review/sample_&lt;date&gt;.jsonl</code> to start (or open this page with <code>?demo</code>).</div></div>
 </main>
 <script id="embedded" type="application/json"></script>
@@ -103,14 +105,42 @@ function ansText(q){
   if(a.type==="range") return `[${a.min}, ${a.max}]`;
   return a.type||"none";
 }
-function save(){ try{localStorage.setItem(key,JSON.stringify({marks,i}))}catch(e){} }
+// Marks are kept in this browser, and (when the page runs as a claude.ai artifact with the db capability)
+// also saved to the artifact's store as marks/<item id>, so Claude can read the review back.
+let db=null, dbState="off", pending=new Map(), flushing=false, flushTimer=null;
+async function initDb(){
+  try{ db = window.claude && window.claude.use ? await window.claude.use("db") : null; }catch(e){ db=null; }
+  if(!db){ dbState="off"; status(); return; }
+  try{
+    const snap = await db.collection("marks").get();
+    for(const d of snap.docs){ const m=d.data(); if(m && items.some(q=>q.id===d.id)) marks[d.id]=Object.assign({}, marks[d.id]||{}, m); }
+    dbState="synced"; save(false); render();
+  }catch(e){ dbState="error"; }
+  status();
+}
+function queueDb(id){ if(!db||!id) return; pending.set(id, true); clearTimeout(flushTimer); flushTimer=setTimeout(flush, 600); }
+async function flush(){
+  if(flushing||!db) return; flushing=true;
+  try{
+    for(const id of [...pending.keys()]){
+      pending.delete(id);
+      const m=marks[id]||{};
+      await db.doc("marks/"+id).set({topic:m.topic||"",methods:m.methods||"",answer:m.answer||"",notes:m.notes||"",updated:new Date().toISOString()});
+    }
+    dbState="synced";
+  }catch(e){ dbState="error"; }
+  flushing=false; status();
+  if(pending.size) flushTimer=setTimeout(flush, 600);
+}
+function status(){ const el=document.getElementById("sync"); if(el) el.textContent = dbState==="synced" ? "Saved to Claude" : dbState==="error" ? "Not saved online: use Show CSV at the end" : "Saved in this browser"; }
+function save(push=true){ try{localStorage.setItem(key,JSON.stringify({marks,i}))}catch(e){} if(push && items[i]) queueDb(items[i].id); }
 let parents={};
 function load(name, list){
   parents=Object.fromEntries(list.filter(q=>q.kind==="comprehension_parent").map(q=>[q.id,q]));
   list=list.filter(q=>q.kind!=="comprehension_parent");
   items=list; key="gold:"+name+":"+list.length; marks={}; i=0;
   try{const s=JSON.parse(localStorage.getItem(key)||"null"); if(s){marks=s.marks||{}; i=Math.min(s.i||0,items.length)}}catch(e){}
-  render();
+  render(); initDb();
 }
 function parse(text){
   const t=text.trim();
