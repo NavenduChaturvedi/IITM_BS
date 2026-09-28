@@ -1,0 +1,15 @@
+{"id": "ff9c8ff6e60910d9", "answer": 0, "note": "1) roll has uppercase F, pattern requires lowercase f, fails. 2) roll empty, required fails. 3) roll matches but age=61>max 60, fails. 4) roll/age ok but name empty, required fails. None pass."}
+{"id": "ad21eeeeb408101c", "answer": ["c"], "note": "a) roll has 8 digits after f, pattern needs exactly 7, fails. b) name empty, required fails. c) roll=21f1000123 matches pattern, age=20 in range, name present: passes. d) roll empty, required fails."}
+{"id": "b22e5b9b69022e13", "answer": 3, "note": "b1, b2, b3 are direct children <book> of <library>; magazine is not counted."}
+{"id": "55ba9f3f8edc3f44", "answer": 1, "note": "Only b3 lacks a <year> child (b1 and b2 have one)."}
+{"id": "90d440e3cd79aef0", "answer": 2, "note": "b1 and b3 have lang=\"en\"; b2 has lang=\"ta\"."}
+{"id": "19521e94b00116f0", "answer": 32, "note": "d[\"project\"][\"marks\"]=20, d[\"weeks\"]=12; 20+12=32."}
+{"id": "e8f0d683a6cf18e8", "answer": ["c"], "note": "<nav> is the semantic element for primary navigation links."}
+{"id": "1ed445ab57b9301b", "answer": ["d"], "note": "<main> marks the dominant, unique content of the page."}
+{"id": "a315ddcd4f2242ea", "answer": ["d"], "note": "type=\"password\" masks input as dots."}
+{"id": "f03d7d79b712495b", "answer": ["c"], "note": "P is true (XML well-formedness requires closing all elements); Q is true (semantic elements aid accessibility/SEO)."}
+{"id": "239ee87755b55125", "answer": ["b"], "note": "P is false (localStorage is never sent to the server automatically, unlike cookies); Q is true (SPA navigation typically updates via JS, not full page loads)."}
+{"id": "14625e14a09d83f3", "answer": ["b"], "note": "P is false (standard JSON has no comment syntax); Q is true (localStorage persists across sessions until explicitly cleared)."}
+{"id": "1ac608b81cbd065e", "answer": 3, "note": "Three <book> elements: b1, b2, b3."}
+{"id": "b803642756b6402c", "answer": 1955, "note": "Years present are 1958 (b1) and 1955 (b2); b3 has none. Earliest is 1955."}
+{"id": "a9c1e0ffdecb5036", "answer": ["d"], "note": "An array of book objects with their attributes/fields as keys is the natural JSON representation; the other options are malformed or lose structure."}

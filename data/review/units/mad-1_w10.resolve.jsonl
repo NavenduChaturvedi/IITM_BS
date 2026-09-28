@@ -1,0 +1,15 @@
+{"id": "592b6a7d94aad9cb", "answer": 1, "note": "grade(75) hits elif marks>=40 (since 75>75 is False) returning \"B\", not \"A\" as test_5 expects; the other four tests pass."}
+{"id": "0ca235b158b16294", "answer": 1, "note": "is_leap has no %400 check, so is_leap(2000) evaluates to False (2000%100==0 makes the and clause False), failing test_5; the rest pass."}
+{"id": "254b3d1184b208b4", "answer": 1, "note": "shipping(500): 500>500 is False, falls to 500>=200 True -> returns 40, not 0, so test_1 fails; tests 2-4 pass."}
+{"id": "f169d478a0687dcf", "answer": ["a"], "note": "Boundary-value analysis for range [0,255] tests each edge plus its nearest invalid neighbour: -1, 0, 255, 256."}
+{"id": "51ece3c8babbbeba", "answer": 5, "note": "Valid classes: [0,30), [30,70), [70,90), [90,inf) = 4 valid classes, plus 1 invalid class (marks<0) = 5 total equivalence classes."}
+{"id": "bb88a9f01584ee2e", "answer": 40.0, "note": "5 body lines total; discount(10) executes/evaluates only 'if qty>=10' and 'return 0.1' = 2/5 = 40.00%."}
+{"id": "e04114bd56024784", "answer": 80.0, "note": "5 body lines; shipping(0) hits lines 1,3,5 and shipping(499) hits lines 1,3,4; union = {1,3,4,5} = 4/5 = 80.00%."}
+{"id": "f7ea16076c72c25a", "answer": ["b"], "note": "Uses the Flask test client plus checks persistence in a (test) database -- spans app + DB, i.e. an integration test."}
+{"id": "f6cc1a6bbfa52106", "answer": ["a"], "note": "Tests a single model property in isolation with no database -- a unit test."}
+{"id": "8d5f34fc3006af00", "answer": ["b", "c", "d"], "note": "/admin returns 403 not 200 (a false); /health returns 200 and {'ok': True} (b,d true); unmapped route /missing gives Flask's default 404 (c true)."}
+{"id": "6ad5c915430fae1a", "answer": 1, "note": "Same grade() function; grade(75) returns \"B\" not \"A\", so test_1 fails; test_2, test_3, test_4 pass."}
+{"id": "b33ef877d5c116f6", "answer": 71.43, "note": "7 body lines; grade(75) touches lines 1,3,5,6; grade(90) touches lines 1,2; union = {1,2,3,5,6} = 5/7 = 71.43%."}
+{"id": "b122d1456f64e283", "answer": ["a"], "note": "The 'A' band starts where marks>75 first becomes true, i.e. at 76 (75 itself falls into 'B'); grade(76)==\"A\" is the correct edge test."}
+{"id": "9ae7f79b399e8ab9", "answer": ["d"], "note": "P is false (100% coverage only means lines executed, not correctness verified); Q is false (tests should use isolated/test databases, not a shared production DB)."}
+{"id": "d5c28c01a6fde24e", "answer": ["c"], "note": "P is true (regression tests catch reintroduced bugs after changes); Q is true (pytest fixtures provide setup/teardown and are injected as function arguments)."}
