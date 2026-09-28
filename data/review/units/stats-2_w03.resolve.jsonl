@@ -1,0 +1,15 @@
+{"id": "15835e35e42da7d6", "answer": 1, "note": "E[3X-3Y-2]=3(-2)-3(-3)-2=1"}
+{"id": "def964dea9fb64d6", "answer": 21, "note": "Var(-X-2Y+7)=Var(X)+4Var(Y)=9+4*3=21 (independence)"}
+{"id": "9d37b8cd9eb11dd9", "answer": 15, "note": "Cov(3X-2,X)=3Var(X)=3*5=15 since Var(Poisson(5))=5"}
+{"id": "d8dceb2c4aacae1e", "answer": 0.2, "note": "E[XY]=sum xy p(x,y): only x=1 terms contribute: 1*1*(1/10)+1*2*(1/20)=1/10+1/10=0.2"}
+{"id": "ac718995e68392b8", "answer": 0.06, "note": "Computed E[X]=0.5,E[Y]=1.0,E[XY]=0.56; Cov=0.56-0.5=0.06"}
+{"id": "773d82cf4adbb5ac", "answer": 1.25, "note": "E[X]=-1/2+0+1/4+1/4=0; E[X^2]=1/2+0+1/4+1/2=5/4; Var=5/4=1.25"}
+{"id": "4b31e0fd3193d2ba", "answer": 2.3, "note": "E[X^2]=1*(1/5)+0*(1/5)+1*(1/10)+4*(1/2)=0.2+0.1+2=2.3"}
+{"id": "53dbd5a5fed8a7f7", "answer": 0.25, "note": "Markov: P(X>=20)<=E[X]/20=5/20=0.25"}
+{"id": "b0a9d85c37c28d2f", "answer": 0.9822, "note": "P(|X-50|<15)>=1-Var/15^2=1-4/225=221/225=0.98222 -> 0.9822"}
+{"id": "ed821a865719caeb", "answer": 0.2222, "note": "Var(Xbar-Ybar)=4/36+4/36=2/9 (independent, means equal). Chebyshev: P(|diff|>=1)<=Var/1=2/9=0.22222 -> 0.2222"}
+{"id": "b0350e23afbcacdc", "answer": ["b"], "note": "P is false in general (needs Cov=0 or independence); Q is true since independence gives Cov=0 so Var(X-Y)=Var(X)+Var(Y)"}
+{"id": "6f70f37346618c31", "answer": ["a"], "note": "P is true (independence => E[XY]=E[X]E[Y]); Q is false: Var(3X+5)=9Var(X), not 3Var(X)+5 (variance unaffected by additive constant)"}
+{"id": "414f3c27fb65b892", "answer": 0.7, "note": "Column sums for Y: P(Y=0)=7/20+3/20=1/2, P(Y=1)=1/4+1/20=3/10, P(Y=2)=1/20+3/20=1/5; E[Y]=0*0.5+1*0.3+2*0.2=0.7"}
+{"id": "1dd5d4c7e7ae3bd7", "answer": 0.105, "note": "E[X]=0.35 (P(X=1)=3/20+1/20+3/20=0.35), E[Y]=0.7, E[XY]=sum over x=1 row: 1*0*(3/20)+1*1*(1/20)+1*2*(3/20)=0.05+0.3=0.35; Cov=0.35-0.35*0.7=0.35-0.245=0.105"}
+{"id": "5e6f0523459f6629", "answer": 0.2819, "note": "VarX=E[X^2]-E[X]^2=0.35-0.1225=0.2275; VarY=E[Y^2]-E[Y]^2 where E[Y^2]=0*0.5+1*0.3+4*0.2=1.1, VarY=1.1-0.49=0.61; rho=Cov/sqrt(VarX*VarY)=0.105/sqrt(0.2275*0.61)=0.105/0.372453=0.28186 -> 0.2819"}
