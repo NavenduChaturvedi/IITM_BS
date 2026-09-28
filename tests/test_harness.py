@@ -180,3 +180,13 @@ def test_sql_task_agreement_and_check():
     assert not unit.agrees(q, "SELECT city FROM outlet")
     bad = sql_task(m, "x", "cafe", "SELECT city FROM outlet WHERE opened_year > 3000")
     assert unit.sql_check(bad)
+
+
+def test_dedupe_letter_heavy_variants_are_not_duplicates():
+    from scripts.verify.dedupe import find_duplicates
+    mk = lambda i, s: {"id": i, "stem_md": s, "options": [{"id": "a", "text_md": "Only $R_1$"}, {"id": "b", "text_md": "Both"}]}
+    a = mk("a", "R(A, B, C, D, E) has F = {BC -> E, A -> B, BE -> AC}. Parts R_1(A, B, C, D), R_2(A, B, C, E). Which parts are in BCNF?")
+    b = mk("b", "R(A, B, C, D, E) has F = {A -> BD, DE -> A, E -> AD}. Parts R_1(A, B, C, E), R_2(D, E). Which parts are in BCNF?")
+    c = mk("c", "R(A, B, C, D, E) has F = {BC -> E, A -> B, BE -> AC}. Parts R_1(A, B, C, D), R_2(A, B, C, E). Which of the parts are in BCNF?")
+    assert "b" not in find_duplicates([b], [a])
+    assert "c" in find_duplicates([c], [a])
