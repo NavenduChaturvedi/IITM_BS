@@ -1,0 +1,15 @@
+{"id": "babd16aedeba878d", "answer": ["a"], "note": "D->AE adds A,E; AE->B adds B; closure = {A,B,D,E}"}
+{"id": "5b0b94030b7b7ab6", "answer": ["c"], "note": "E->A adds A; AG->BC adds B,C; closure = {A,B,C,E,G}"}
+{"id": "024ddbe311792a1c", "answer": 2, "note": "Candidate keys are {A,D} and {A,E} (both close to all 5 attrs); no smaller key exists"}
+{"id": "ea6c98af6baafd1d", "answer": 4, "note": "A is in every key (never on any RHS); candidate keys are ACD, ACE, ADG, AEG"}
+{"id": "1bb373a2399c2f3b", "answer": ["a"], "note": "AB+ = all 5 attrs and is minimal; CE+={C,D,E}, BC+={B,C,D,E} (missing A), ABC is a superset of key AB so not minimal"}
+{"id": "0b1cd673e63388e8", "answer": 2, "note": "Candidate keys are {C} and {D} (each closes to all attrs); prime attributes = {C,D}"}
+{"id": "f8a32c9e25b4e843", "answer": ["a", "c", "d"], "note": "AD+ contains B; AC+ contains B; BC+ contains E; BE+ = {B,E} does not contain D"}
+{"id": "0df40a40f32cd9dd", "answer": "b", "note": "closure({C}) under full F = {C,E}, missing B, so A not extraneous; closure({A}) = {A,C,E,D,B} (AC->B fires), contains B, so C is extraneous"}
+{"id": "3b8b4de939ed79e0", "answer": ["d"], "note": "Tested each FD by dropping it and re-closing its LHS under the rest of F: only BD->C is implied by the remaining FDs (BD->AC already gives C); B->AD, C->D, CE->BD are each independently needed"}
+{"id": "2989b6f6a799c527", "answer": "b", "note": "Only candidate key is {C} (single attribute) so 2NF holds trivially; but D->B and D->A violate BCNF/3NF since D is not a superkey and B is not prime"}
+{"id": "a9324ef316d36a84", "answer": "d", "note": "Candidate keys are {B} and {C,D}; every FD's LHS (B, B, CD) is a superkey, so R is in BCNF"}
+{"id": "233417baab42b669", "answer": "b", "note": "P is false: XY->Z does not imply X->Z (no such Armstrong axiom, decomposition only splits the RHS); Q is the valid pseudo-transitivity rule"}
+{"id": "4b64c09c8e3ca98c", "answer": 5, "note": "B->DG then CG->BE (E) and DG->C: {BC}+ = {B,C,D,E,G}, size 5 (missing only A)"}
+{"id": "70b3e57797dc499d", "answer": 3, "note": "Candidate keys: {A,B}, {A,C,G}, {A,D,G}"}
+{"id": "cbf81cffd3d0a6e8", "answer": "a", "note": "Non-prime attribute E depends on B alone, a proper subset of candidate key {A,B} (since B+ includes E), violating 2NF; so highest normal form is 1NF"}

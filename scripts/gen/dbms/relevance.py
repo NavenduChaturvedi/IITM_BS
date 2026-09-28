@@ -11,16 +11,17 @@ Suffix names are the archetype id without the "dwN-" prefix; comprehension child
 EXAM = {
     # W2 / W3 query output and query choice
     "count-null", "avg-null", "where-null", "group-having", "union", "comp-orders", "not-in-null", "join-count",
-    "left-join", "equiv-query", "exists", "comp-league", "which-query",
+    "left-join", "equiv-query", "exists", "comp-league", "which-query", "all", "some", "scalar-sub", "scalar-sub-corr",
     # W4 relational algebra / calculus, ER
-    "ra-output", "ra-equiv", "division", "er-tables", "er-card", "comp-ra",
+    "ra-output", "ra-equiv", "division", "er-tables", "er-card", "comp-ra", "ra-msq", "card-bounds", "er-key",
     # W5-W6 functional dependencies and normalisation
     "closure", "cand-keys", "prime-count", "implied-fd", "canon-cover", "highest-nf", "lossless", "dep-pres",
-    "bcnf-decomp", "comp-fd", "superkeys",
+    "bcnf-decomp", "comp-fd", "superkeys", "cand-keys-msq", "extraneous", "redundant",
+    "lossless-dp", "chase", "bcnf-count", "lost-count", "preserved", "bcnf-violators", "parts-bcnf", "comp-dec", "not-key",
     # W8-W10 storage, indexing
-    "raid", "bplus-order", "bplus-height", "bplus-keys", "hash-bucket", "index-cost", "comp-idx",
+    "raid", "raid-capacity", "raid-tolerance", "mttf", "access-time", "blocking-factor", "blocks", "search-cost", "comp-file", "bplus-order", "bplus-height", "bplus-keys", "hash-bucket", "index-cost", "comp-idx", "leaf-capacity", "occupancy", "dense-index", "sparse-index", "multilevel", "static-hash", "extendible",
     # W11-W12 transactions and recovery
-    "conflict-ser", "prec-edges", "serial-orders", "recoverable", "2pl", "log-redo-undo", "comp-sched",
+    "conflict-ser", "prec-edges", "serial-orders", "recoverable", "2pl", "conflict-pairs", "deadlock", "log-redo-undo", "comp-sched",
     "join-cost", "comp-cost",
 }
 PERIPHERAL = {"level", "degree", "cardinality", "ddl-count", "file-problem", "orm", "backup"}
