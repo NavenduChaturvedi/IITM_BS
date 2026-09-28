@@ -71,3 +71,8 @@ button.link { background: none; border: none; color: var(--muted); padding: 0; t
    those scroll inside the card instead of widening the page on phones */
 .unit > *, .question, .shared, .md, .solution { min-width: 0; }
 .md pre, .md table, .table-wrap { max-width: 100%; }
+/* KaTeX cannot line-break inside long inline expressions (e.g. sets of vectors); let such an expression scroll
+   inside its own box instead of widening the page. */
+.md .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: -0.4em; padding: 0.1em 0; }
+.md .katex-display > .katex { display: block; vertical-align: baseline; }
+.options > .option { min-width: 0; }
