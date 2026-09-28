@@ -1,0 +1,15 @@
+{"id": "ec4e74cef4e62359", "answer": 8, "note": "forest edges = vertices - components = 10-2"}
+{"id": "ad2416dac951575f", "answer": 8, "note": "sum of degrees=16, edges=8"}
+{"id": "4ca32087696a3279", "answer": 100, "note": "tree minimizes edges: n-1=99 -> n=100"}
+{"id": "bf34963d56963418", "answer": ["c"], "note": "BFS simulated: 0 1 6 3 2 4 5"}
+{"id": "cfb5b48dbdab9e19", "answer": 3, "note": "BFS shortest path 0->5 simulated = 3"}
+{"id": "0eaca54cbb33e391", "answer": ["d"], "note": "DFS simulated: 0 3 1 2 5 6 4"}
+{"id": "02855f5adf1e9c47", "answer": 11, "note": "brute-force count of linear extensions = 11"}
+{"id": "e1dddcb65a777699", "answer": ["b","d"], "note": "checked each option against edge constraints"}
+{"id": "f3c93cb34257a1ea", "answer": 3, "note": "longest DAG path via DP = 3 edges"}
+{"id": "50a223bc65503e50", "answer": 3, "note": "components: {2,3,4,5,6,7} connected + {0} + {1} = 3"}
+{"id": "9da134bb272fb1f7", "answer": ["d"], "note": "P false (DAG can have many topo orders), Q false (that's BFS)"}
+{"id": "7abe2e788a6f2bbe", "answer": ["c"], "note": "both standard BFS facts true"}
+{"id": "ff9cc665143eef01", "answer": 4, "note": "degree of vertex 1 (or 3) = 4, max"}
+{"id": "3c302357308505dc", "answer": 3, "note": "BFS levels simulated: max depth=3"}
+{"id": "22c8f12ee456f8cd", "answer": 3, "note": "9 edges - 6 BFS tree edges = 3 non-tree edges"}

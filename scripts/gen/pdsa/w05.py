@@ -124,12 +124,16 @@ def mst(rng, diff):
 
 def prim(rng, diff):
     n = 6
-    E, adj = wgraph(rng, n, 9)
-    inT, order = {0}, [0]
-    while len(inT) < n:
-        w, a, b = min((w, a, b) for a, b, w in E for a, b in ((a, b), (b, a)) if a in inT and b not in inT)
-        inT.add(b)
-        order.append(b)
+    while True:
+        E, adj = wgraph(rng, n, 9)
+        inT, order, tie = {0}, [0], False
+        while len(inT) < n:
+            cand = sorted((w, b) for a, b, w in E for a, b in ((a, b), (b, a)) if a in inT and b not in inT)
+            tie |= len(cand) > 1 and cand[0][0] == cand[1][0] and cand[0][1] != cand[1][1]
+            inT.add(cand[0][1])
+            order.append(cand[0][1])
+        if not tie:
+            break
     good = " ".join(V[v] for v in order)
     wrong = set()
     while len(wrong) < 3:
@@ -138,7 +142,7 @@ def prim(rng, diff):
         p[i], p[i + 1] = p[i + 1], p[i]
         wrong.add(" ".join(V[v] for v in [0] + p))
     m_ = meta(W, "mst", "Prim's order", "p5-prim-order", diff, hint="Prim: repeatedly add the cheapest edge leaving the current tree.", expl=f"Prim adds vertices in order {good}.")
-    return mcq(m_, f"Undirected weighted graph: {emd(E)} (all weights here give a unique choice at each step or ties broken by the lower vertex). In which order does Prim's algorithm starting at A add vertices?",
+    return mcq(m_, f"Undirected weighted graph: {emd(E)}. In which order does Prim's algorithm starting at A add vertices?",
                good, sorted(wrong), rng)
 
 

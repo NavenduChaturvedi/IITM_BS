@@ -10,3 +10,6 @@
 {"id": "ecfd88f571b1bec6", "answer": 19, "note": "prepend-built list ends with the first-inserted value 19 as tail"}
 {"id": "4fefecd8d20e507e", "answer": 89, "note": "sum of all node values regardless of order = 89"}
 {"id": "c1aecb8fc1487677", "answer": ["c"], "note": "both class-variable sharing and Euclid O(log min(m,n)) are true"}
+{"id": "92e66ebaaac3a121", "answer": 8, "note": "walk(6) fib-like value=8"}
+{"id": "2dfba48087fbac01", "answer": 25, "note": "call count recurrence calls(6)=25"}
+{"id": "8839ffaf4ce3cd9b", "answer": ["c"], "note": "calls grow like fib -> exponential"}

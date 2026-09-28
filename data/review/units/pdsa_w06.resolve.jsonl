@@ -1,0 +1,15 @@
+{"id": "f5e56fa2e2d5caa9", "answer": 49, "note": "simulated heapq ops -> last element 49"}
+{"id": "8206a910f82f9787", "answer": 79, "note": "simulated heapq ops -> last element 79"}
+{"id": "98641d8d17988d08", "answer": 112, "note": "right child index = 2*55+2"}
+{"id": "9c4119b0df700244", "answer": 19, "note": "leaves = n - floor(n/2) = 37-18"}
+{"id": "4c4f95a21596c92a", "answer": ["b","c"], "note": "candidates lie on ancestor path of last index(6->2->0): values 22,11,3; among options b(22),c(11) valid"}
+{"id": "4a38185a509fc00d", "answer": 4, "note": "union-find simulated -> 4 distinct sets remain"}
+{"id": "9efdaad0fbbc6e9d", "answer": 8, "note": "ceil(log2(501))-1 = 8"}
+{"id": "d9b02155a488255d", "answer": 11, "note": "full binary tree: leaves = internal+1"}
+{"id": "69bc80f02cde497f", "answer": 3, "note": "BST insertion simulated -> height 3"}
+{"id": "a4ecb4e4db0cf1a4", "answer": ["d"], "note": "BST postorder simulated: 14 27 25 36 18 42 49"}
+{"id": "c735dae50474eff7", "answer": ["c"], "note": "both P (heapify O(n)) and Q (BST 2-child delete uses pred/succ) true"}
+{"id": "7c169cf13eec1ffc", "answer": ["d"], "note": "P false (heap search is O(n)), Q false (heap sort not stable)"}
+{"id": "3179ac30b596c6e4", "answer": 4, "note": "BST insertion simulated -> height 4"}
+{"id": "8ff41915dc82d3d6", "answer": 3, "note": "search path to 48 simulated -> 3 comparisons"}
+{"id": "1b9921cdaa7dc3e7", "answer": 3, "note": "min key 5 depth simulated -> 3"}

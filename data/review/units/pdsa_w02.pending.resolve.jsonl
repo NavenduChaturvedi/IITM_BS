@@ -1,0 +1,6 @@
+{"id": "5cd10994933eee7f", "answer": 36, "note": "T(n)=T(n-1)+n unrolled: 1+2+..+8=36"}
+{"id": "e63dd1906245c8f6", "answer": 5, "note": "T(n)=T(n/2)+1: T(16)=1+log2(16)=5"}
+{"id": "92b8b9f06c4e2112", "answer": 80, "note": "T(n)=2T(n/2)+n unrolled: T(16)=80"}
+{"id": "cfe372959588c70f", "answer": 11, "note": "simulated ins_count -> moves=11"}
+{"id": "0b38e69abf2ae42b", "answer": 17, "note": "simulated ins_count -> checks=17"}
+{"id": "2d3f2933d6b8dbc1", "answer": ["a"], "note": "sorted ascending minimizes insertion sort comparisons"}

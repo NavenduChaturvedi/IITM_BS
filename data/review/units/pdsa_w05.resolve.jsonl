@@ -1,0 +1,7 @@
+{"id": "81dfa6e3f9d119a1", "answer": ["d"], "note": "Dijkstra simulated finalize order A B C D E F"}
+{"id": "207dec094c05f56f", "answer": 11, "note": "Dijkstra simulated dist A-C=11"}
+{"id": "f2663fe7507b4e24", "answer": 19, "note": "Dijkstra simulated dist A-B=19"}
+{"id": "96d37bb284ca8bb0", "answer": ["d"], "note": "Bellman-Ford traced 2 passes: dist[C]=4"}
+{"id": "d9ebad5d309df005", "answer": ["d"], "note": "Bellman-Ford traced 1 pass: dist[D] unreachable yet = infinity"}
+{"id": "c4a9e54dbb61bd7f", "answer": 22, "note": "Kruskal/MST simulated weight=22"}
+{"id": "21a897ee2420aa54", "answer": 26, "note": "Kruskal/MST simulated weight=26"}

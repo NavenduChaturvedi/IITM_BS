@@ -1,0 +1,3 @@
+{"id": "92e66ebaaac3a121", "answer": 8, "note": "walk(6) fib-like value=8"}
+{"id": "2dfba48087fbac01", "answer": 25, "note": "call count recurrence calls(6)=25"}
+{"id": "8839ffaf4ce3cd9b", "answer": ["c"], "note": "calls grow like fib -> exponential"}
