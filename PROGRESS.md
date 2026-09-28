@@ -9,7 +9,7 @@
 | D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
-| A2 | Accounts, sync, spaced repetition, private Python pack | BUILT; live once NV sets 2 Vercel env vars + Supabase auth URLs (see session log) | CHECKPOINT |
+| A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
 | A3 | Deploy | DONE by NV (Vercel project iitm-bs) | |
 | A4-A5 | Explain my mistake, contributions | TODO | CHECKPOINT |
 
@@ -42,7 +42,8 @@ $ npm run build && npx playwright test     -> 24 passed, 4 skipped (desktop-only
 $ python -m pytest -q                      -> 44 passed (incl. every Python reference solution passes the in-browser harness)
 Supabase security advisor                  -> 0 lints
 ```
-- **Not verified here (sandbox cannot reach supabase.co):** the live sign-in and sync round trip. Verify after NV's setup: sign in on PC, answer a question, sign in on phone, see it synced.
+- **Live check (2026-09-28 20:05 UTC, Supabase edge logs):** OTP sent -> verify -> PKCE token -> attempts/flags/activity_days/private_items all 200; 1 user, email on allowlist. Found and fixed: the initial sync ran twice (INITIAL_SESSION + SIGNED_IN). Still to confirm: an answered question appears as an attempts row.
+- **Previously not verified here (sandbox cannot reach supabase.co):** the live sign-in and sync round trip. Verify after NV's setup: sign in on PC, answer a question, sign in on phone, see it synced.
 - **NV to do (A2 goes live after this):**
   1. Vercel -> iitm-bs -> Settings -> Environment Variables (Production + Preview): `VITE_SUPABASE_URL` = https://xvmautbrrhlymlkjzhlf.supabase.co, `VITE_SUPABASE_PUBLISHABLE_KEY` = the `sb_publishable_...` key (Supabase -> Project Settings -> API Keys). Redeploy.
   2. Supabase -> Authentication -> URL Configuration: Site URL = the Vercel URL; add it to Redirect URLs.

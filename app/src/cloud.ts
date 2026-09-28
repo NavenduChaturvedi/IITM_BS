@@ -31,6 +31,7 @@ let sb: Promise<SB> | null = null;
 const load = () => (sb ??= import("./supabase").then((m) => { m.init(url!, key!); return m; }));
 
 let unsubChanges: (() => void) | null = null;
+let syncedFor: string | null | undefined; // user id the current sync belongs to (undefined = nothing yet)
 const dirty = { attempts: new Set<string>(), flags: new Set<string>(), days: new Set<string>() };
 let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -38,7 +39,9 @@ export function startCloud() {
   if (!cloudEnabled) return;
   load().then((m) =>
     m.onUser(async (u) => {
-      if (u?.id === status.user?.id && status.ready) return; // token refresh, same user
+      // Supabase reports INITIAL_SESSION and SIGNED_IN (and token refreshes) for the same user: sync once per user
+      if ((u?.id ?? null) === syncedFor) return;
+      syncedFor = u?.id ?? null;
       unsubChanges?.();
       unsubChanges = null;
       if (!u) return set({ ready: true, user: null, sync: "idle", error: null, privateItems: {} });
