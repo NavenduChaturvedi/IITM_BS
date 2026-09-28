@@ -1,0 +1,15 @@
+{"id": "bdc6d68ee1ba4610", "answer": 4, "note": "brute-force max independent set over 8 vertices = 4"}
+{"id": "3f267b1472f20977", "answer": 4, "note": "brute-force min vertex cover over 7 vertices = 4"}
+{"id": "a7154b810a3dab9a", "answer": 22, "note": "n - min vertex cover = 35-13=22"}
+{"id": "5fe179e89e878ba1", "answer": ["c"], "note": "5x+2y<=150 (5 per shirt, 2 per trouser, cloth limit)"}
+{"id": "eac9980092f76a72", "answer": ["c"], "note": "7x+5y<=150 (7 per cake, 5 per pie, oven-minute limit)"}
+{"id": "3fe27d9dddfd2814", "answer": 64, "note": "LP corner-point search: max 7x+9y at intersection of constraints = 64"}
+{"id": "5b46a1193d8f0ad4", "answer": 30, "note": "LP corner-point search: max 4x+5y = 30"}
+{"id": "8269f0cd874702ef", "answer": 10, "note": "Edmonds-Karp max flow simulation = 10"}
+{"id": "20ebfa26a26cdcf4", "answer": 13, "note": "Edmonds-Karp max flow simulation = 13"}
+{"id": "f3dcc4437580e196", "answer": ["b"], "note": "P false (NP not known poly-time solvable); Q true (poly reduction to P problem implies A in P)"}
+{"id": "59d17454ff9891b0", "answer": ["a"], "note": "P true (independent set / vertex cover complement theorem); Q false (B is at least as hard as A, not easier)"}
+{"id": "cfdaf1843937a6f4", "answer": 4, "note": "brute-force max independent set over 7 vertices = 4"}
+{"id": "dd49e73a468e883c", "answer": 9, "note": "Edmonds-Karp max flow simulation = 9"}
+{"id": "7788dd2eb7a68f1b", "answer": 9, "note": "min cut = max flow by max-flow min-cut theorem = 9"}
+{"id": "76729fda9753d38d", "answer": 21, "note": "sum of s-out edge capacities: 7+10+4=21"}

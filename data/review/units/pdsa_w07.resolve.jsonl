@@ -1,0 +1,15 @@
+{"id": "98b15e7b13d5234a", "answer": 33, "note": "min AVL nodes N(h)=N(h-1)+N(h-2)+1, N(6)=33"}
+{"id": "ce659863f6c28fa8", "answer": 6, "note": "max height with 33 nodes = 6 (min nodes for h=6 is exactly 33)"}
+{"id": "1daa03cf0bf83716", "answer": ["d"], "note": "simulated AVL insert with rotations, final root = 40"}
+{"id": "43373c325c387ccb", "answer": 2, "note": "simulated AVL insertions, final tree height = 2"}
+{"id": "aa478923d5084061", "answer": 163, "note": "Huffman on freqs 20,2,21,27,7 -> weighted total bits = 163"}
+{"id": "992081a124a2836b", "answer": 258, "note": "Huffman on freqs 17,38,4,14,25,10 -> weighted total bits = 258"}
+{"id": "28fdef8d1a30500a", "answer": 264, "note": "Huffman-style file merge (min-heap greedy) total cost = 264"}
+{"id": "addcdb83124181de", "answer": 3, "note": "sweep line max overlap = 3 rooms"}
+{"id": "6a3141ebdc101f9d", "answer": 3, "note": "earliest-finish greedy selects 3 non-overlapping meetings"}
+{"id": "68131931b7decf0e", "answer": 7, "note": "EDF scheduling (sort by deadline), max lateness = 7 (J3 finishes late)"}
+{"id": "8d1c8ec6c1e8ec9d", "answer": ["a"], "note": "P true (AVL height O(log n)); Q false (greedy not optimal for 0/1 knapsack)"}
+{"id": "45b64b811d90321e", "answer": ["a"], "note": "P true (AVL single insertion needs <=1 rotation); Q false (shortest-first doesn't maximize count, earliest-finish does)"}
+{"id": "a13e558dd652bd29", "answer": 2, "note": "sweep line max overlap = 2 rooms"}
+{"id": "60be1ed43bde9f39", "answer": 5, "note": "earliest-finish greedy selects 5 meetings"}
+{"id": "2c5284305cfc78e0", "answer": ["a"], "note": "earliest-finish greedy first picks [9,11) (smallest end time)"}

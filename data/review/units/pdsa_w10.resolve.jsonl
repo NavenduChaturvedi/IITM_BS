@@ -1,0 +1,15 @@
+{"id": "b32bd72ec7d49fa4", "answer": ["d"], "note": "computed KMP failure fn for aabbaabbb = 0 1 0 0 1 2 3 4 0"}
+{"id": "58c4aacfc63957cb", "answer": ["b"], "note": "computed KMP failure fn for abaaabbb = 0 0 1 1 1 2 0 0"}
+{"id": "04a1483abe01f227", "answer": 2, "note": "computed KMP failure fn for abaaacaab, fail[8]=2"}
+{"id": "8dcbb5655d5966a0", "answer": 2, "note": "ran given brute-force matcher, found=2"}
+{"id": "8040e373f715f814", "answer": 18, "note": "ran given brute-force matcher, comps=18"}
+{"id": "a6f12636a86d2e25", "answer": 3, "note": "simulated Rabin-Karp hash windows, spurious hits (hash match, text differs) = 3"}
+{"id": "15f653eabec94516", "answer": 5, "note": "simulated hash windows for cad in text, hash matches (checked letter-by-letter) = 5"}
+{"id": "a817cd9793f57916", "answer": 13, "note": "built trie of 6 words, node count incl root = 13"}
+{"id": "2e4981fc30140dd4", "answer": 17, "note": "built trie of 6 words, node count incl root = 17"}
+{"id": "4d02963fd74e976f", "answer": ["c"], "note": "P true (KMP is O(n+m)); Q true (Boyer-Moore compares right to left) -> both true"}
+{"id": "2e3bd762f8210e93", "answer": ["b"], "note": "P false (Rabin-Karp must verify on hash match due to spurious hits); Q true (brute force worst-case O(nm))"}
+{"id": "07fc01231c94720c", "answer": 2, "note": "computed KMP failure fn for cabcbaabca, fail[9]=2"}
+{"id": "f51264f41686b0e0", "answer": 1, "note": "fail array for baababbb = 0 0 0 1 2 1 1 1; fail[7]=1"}
+{"id": "fac06c5c33edca96", "answer": 6, "note": "sum of fail array 0+0+0+1+2+1+1+1=6"}
+{"id": "f8bd9ee2b5e0677f", "answer": 7, "note": "shift after match = n - fail[n-1] = 8-1=7"}

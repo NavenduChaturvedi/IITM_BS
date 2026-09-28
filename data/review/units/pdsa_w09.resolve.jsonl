@@ -1,0 +1,15 @@
+{"id": "8f0a89010d05355d", "answer": 120, "note": "DP grid path count with blocked cells = 120"}
+{"id": "f1dffb23c2efe5ad", "answer": 174, "note": "DP grid path count with blocked cells = 174"}
+{"id": "50e63c7769688f76", "answer": 3, "note": "LCS DP: DACABBBBC vs EBEDABAE -> length 3 (e.g. DAB)"}
+{"id": "586ecc154c0e303b", "answer": 3, "note": "longest common substring DP: ABABDCEDB vs AEDEDBBD -> length 3"}
+{"id": "eece4648994dbfaf", "answer": 300, "note": "matrix chain DP, dims 4,3,10,6,4 -> min mults = 300"}
+{"id": "ae4ef0c7bb231e48", "answer": 3510, "note": "matrix chain DP, dims 12,15,15,6,15 -> min mults = 3510"}
+{"id": "9f4b3680a782e256", "answer": 80, "note": "0/1 knapsack DP, cap 10 -> max value 80 (items 4,23 + 4,29 + 1,13 + 1,15)"}
+{"id": "4faed3545a88b496", "answer": 5, "note": "edit distance DP DDBDEE->DCBEBDA = 5"}
+{"id": "d38479c2148d29c2", "answer": 3, "note": "LIS DP on [10,33,38,23,4,29,16,3,12] = 3"}
+{"id": "004bd8f2a6292f0b", "answer": ["b"], "note": "P false (O(nW) is pseudo-polynomial, not poly in input size); Q true (memo top-down, tabulation bottom-up)"}
+{"id": "b2255b57f8774da4", "answer": ["a"], "note": "P true (LCS O(mn)); Q false (naive Fibonacci is O(2^n) calls, not O(n))"}
+{"id": "fc6e9987657b92f6", "answer": 4, "note": "LCS DP ABEAAAC vs EABACBC = 4"}
+{"id": "8d310cf8cd7d8773", "answer": 4, "note": "LCS DP ABBBCEC vs BCCCEC = 4"}
+{"id": "a1c3bd46cacd6d4c", "answer": 3, "note": "longest common substring DP ABBBCEC vs BCCCEC = 3"}
+{"id": "dd6fb28193eadfca", "answer": 3, "note": "edit distance DP ABBBCEC->BCCCEC = 3"}

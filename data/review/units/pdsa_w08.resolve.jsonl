@@ -1,0 +1,15 @@
+{"id": "0a34bd8564641b0a", "answer": ["d"], "note": "a=9,b=3,f(n)=n; n^log3(9)=n^2>f(n) -> Theta(n^2), master case 1"}
+{"id": "072bd4afdcb0cc2b", "answer": ["a"], "note": "a=2,b=2,f(n)=n=n^log2(2) -> Theta(n log n), master case 2"}
+{"id": "3dc6eab31789dae0", "answer": ["c"], "note": "a=8,b=2,f(n)=n^2; n^log2(8)=n^3>f(n) -> Theta(n^3), master case 1"}
+{"id": "0d4e52ca9816da89", "answer": 8, "note": "brute-force inversion count = 8"}
+{"id": "66d329125a88fbee", "answer": 13, "note": "brute-force inversion count = 13"}
+{"id": "6ee8a1b035f93141", "answer": 11, "note": "simulated merge step, comparisons = 11"}
+{"id": "826f168a09e2aeb2", "answer": 11, "note": "simulated merge step, comparisons = 11"}
+{"id": "02e0d958ebc11123", "answer": 50, "note": "groups of 5, medians [37,51,78,50,44], sorted median-of-medians (lower)=50"}
+{"id": "697f3553754eb466", "answer": 1024, "note": "T(n)=4T(n/2), leaves=4^log2(32)=4^5=1024"}
+{"id": "f26d80598af676b6", "answer": 27, "note": "T(n)=3T(n/3), leaves=3^log3(27)=3^3=27"}
+{"id": "c77a29eee601876e", "answer": ["d"], "note": "P false (Karatsuba is O(n^1.585)); Q false (binary search recurrence is T(n)=T(n/2)+1)"}
+{"id": "6e0b22370a868fb2", "answer": ["b"], "note": "P false (quickselect worst-case O(n^2) even w/ random pivot); Q true (closest pair O(n log n))"}
+{"id": "54dd8f384aa2fa08", "answer": 9, "note": "ran the given code; sort_count returns inversion count 9"}
+{"id": "8ce096fda5e4cc24", "answer": 2, "note": "top-level z after merge of two halves = 2"}
+{"id": "5c64430d742b3c25", "answer": ["b"], "note": "merge-sort-like recursion, T(n)=2T(n/2)+n -> n log n"}

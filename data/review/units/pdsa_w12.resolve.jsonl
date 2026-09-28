@@ -1,0 +1,15 @@
+{"id": "9935d587ce0cbb11", "answer": ["a"], "note": "already increasing order: log n < (log n)^2 < n log n < n^2 < n^3"}
+{"id": "2b6d7cbfe9e035f1", "answer": 13, "note": "simulated adjacent-swap insertion sort, total swaps = 13"}
+{"id": "cf81f6f78d5972ec", "answer": ["c", "d"], "note": "simulated linear probing for all 4 orders; only c and d reproduce the given table"}
+{"id": "6228711a46a40949", "answer": ["a", "c"], "note": "checked which values have all left<=v and all right>=v in partitioned array: 7 and 8 qualify"}
+{"id": "ee9459ceda335824", "answer": ["b"], "note": "simulated BFS from 0 with sorted neighbour order = 0 2 3 7 5 6 1 4"}
+{"id": "79dfa05ddaefb5f2", "answer": 3, "note": "brute-force count of topological orderings = 3"}
+{"id": "34f818a6b563c01b", "answer": ["b"], "note": "Dijkstra finalize order simulation = A B F D C E"}
+{"id": "9305b68f20fe4a48", "answer": 28, "note": "Prim MST total weight = 28"}
+{"id": "6de3cd510ef9e94f", "answer": ["c"], "note": "a=4,b=2,f(n)=n; n^log2(4)=n^2>f(n) -> Theta(n^2), master case 1"}
+{"id": "ca53f6672d87dd8e", "answer": 80, "note": "DP grid path count with blocked cells = 80"}
+{"id": "db1059d520d2a704", "answer": 34, "note": "n - min vertex cover = 50-16=34"}
+{"id": "984ff59b581ee64a", "answer": ["a"], "note": "4x+7y<=120 (4 chips per phone, 7 per tablet, chip limit)"}
+{"id": "7fa0807115a6fb42", "answer": 3, "note": "sweep line max overlap = 3 rooms"}
+{"id": "2f3e6b1c4bd28ffd", "answer": 4, "note": "earliest-finish greedy selects 4 meetings"}
+{"id": "6f5532aa688d7704", "answer": ["a"], "note": "earliest-finish greedy first picks [11,12) (smallest end time)"}
