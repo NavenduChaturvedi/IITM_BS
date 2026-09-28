@@ -74,7 +74,7 @@ def check_items(items: list[dict], schema: dict) -> list[str]:
                 errs.append(f"{tag}: duplicate official_question_id {oq}")
             oqids[oq] = tag
         if kind != "comprehension_parent" and q.get("stem_md"):
-            h = stem_hash(q["stem_md"])
+            h = stem_hash(q["stem_md"] + "|" + "|".join(o.get("text_md", "") for o in opts))
             if h in stems:
                 errs.append(f"{tag}: duplicate normalized stem of {stems[h]}")
             stems[h] = tag

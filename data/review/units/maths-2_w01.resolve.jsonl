@@ -1,0 +1,32 @@
+{"id": "4ba1cca428cb46dc", "answer": -1, "note": "3u+2v computed componentwise, comp3=-1"}
+{"id": "154518feacbd71dc", "answer": 60, "note": "2u+5v=(27,14,19), sum=60"}
+{"id": "8a2921a0a5d337e6", "answer": 13.8924, "note": "2u+v=(12,7), norm=sqrt(193)"}
+{"id": "3d12aa5d337b215d", "answer": 8.8318, "note": "u-v=(-5,-7,2), norm=sqrt(78)"}
+{"id": "262661de9ba333a0", "answer": 12, "note": "matrix mult AB, entry row2 col1"}
+{"id": "c0d37ea6d22605d2", "answer": 16, "note": "computed BA (3x3), traced diagonal sum"}
+{"id": "9f170ac140997170", "answer": ["d"], "note": "AB: 6x2 * 2x5 valid (6x5); others mismatch"}
+{"id": "4af88b437c7cf5cd", "answer": ["c"], "note": "ABC: (5x2)(2x6)(6x4)=5x4"}
+{"id": "9f89e326db6c96d8", "answer": ["a", "b"], "note": "sympy check: a,b identities always true; c,d fail numerically"}
+{"id": "ba80530e8a5d4771", "answer": ["b", "d"], "note": "sympy check: det(AB)=det(BA) and (A+I)^2 hold; a,c fail"}
+{"id": "d27743bb85def5f9", "answer": ["a"], "note": "solved linear system: (x,y,z)=(-2,-1,-1)"}
+{"id": "4d8ac1ee3dd2e96e", "answer": ["c"], "note": "solved linear system: (x,y,z)=(2,-3,2)"}
+{"id": "4adec5306e4cca0f", "answer": ["d"], "note": "rows are order1,order2,order3 coefficients+totals as given"}
+{"id": "b02784b61196cb8a", "answer": 29, "note": "det = (-3)(1)-(8)(-4)=29"}
+{"id": "7bbd42a56e63b6b8", "answer": 5, "note": "det=k(k-2)-15=0 -> k=-3,5; positive is 5"}
+{"id": "637e21c451397225", "answer": ["c"], "note": "cofactor expansion det = -1"}
+{"id": "c3a10752178b523e", "answer": ["b"], "note": "cofactor expansion det = 28"}
+{"id": "6c5428084fb5b0f0", "answer": 16.2, "note": "det(3A^-1)=3^4/detA=81/5=16.2"}
+{"id": "fe471765af8f09e5", "answer": ["d"], "note": "81/(-2) = -81/2"}
+{"id": "adb8f5ae36af0e30", "answer": ["a"], "note": "upper triangular, det=product of diagonal=9"}
+{"id": "449be0f0bd7f9095", "answer": ["b"], "note": "cofactor expansion, det=0"}
+{"id": "6a552efd1f564eaf", "answer": 5, "note": "computed A^2-A-I then det=5"}
+{"id": "ced211e1947ae5ce", "answer": 127, "note": "computed A^2-3A-I then det=127"}
+{"id": "717a458efd85f11a", "answer": ["a"], "note": "det(AB)=detA detB always; det sum not additive"}
+{"id": "a9e436f725333ab6", "answer": ["d"], "note": "transpose-of-product rule wrong as stated; det(2A)=2^3 detA not 2detA"}
+{"id": "f4c6fa3e2af88a68", "answer": ["a", "b"], "note": "det(AB)=det(BA) and transpose-sum always true; c,d fail (2^3, (-1)^3 factors)"}
+{"id": "cb791c7638e8eaf7", "answer": ["a"], "note": "only transpose-of-sum always holds; AB=BA, transpose-product, det(2A) all fail generally"}
+{"id": "19efd187b44a7a52", "answer": ["a", "b", "c"], "note": "AA^T symmetric, A+A^T symmetric, A-A^T zero-diag always true; A^TA=AA^T fails"}
+{"id": "0cc92c1fc502eb49", "answer": ["b", "d"], "note": "A+A^T symmetric, A-A^T zero-diag always true; A^TA=AA^T and A-A^T symmetric fail"}
+{"id": "97cbc583651543c1", "answer": 8, "note": "det A(-2) via cofactor expansion = 8"}
+{"id": "b6e606b59c991083", "answer": -1, "note": "det A(t)=-2t^2-2t+12=0 -> t=-3,2; sum=-1"}
+{"id": "6e06b17c0e73b7e3", "answer": ["c"], "note": "det(2A^T)=2^3*detA(-2)=8*8=64"}

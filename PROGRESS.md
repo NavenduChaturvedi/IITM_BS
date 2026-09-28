@@ -11,8 +11,12 @@
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
 ## Dataset counts (update every unit)
-| Course | Target | Done | Verified | Rejected |
-|---|---|---|---|---|
+<!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
+| Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
+|---|---|---|---|---|---|
+| maths-2 (BSMA1003) | 350 | 31 | 31 | 1 | 1 |
+| stats-2 (BSMA1004) | 350 | 0 | 0 | 0 | - |
+<!-- COUNTS:END -->
 
 ## Cost ledger (estimates, USD)
 | Date | Phase | What ran | Est. cost | Running total |

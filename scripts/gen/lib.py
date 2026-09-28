@@ -88,6 +88,16 @@ def mcq(m: Meta, stem: str, correct: str, distractors: list[str], rng: random.Ra
     return _finish(q)
 
 
+def mcq_fixed(m: Meta, stem: str, options: list[str], correct: str) -> dict:
+    """MCQ whose option order is meaningful (e.g. Only P / Only Q / Both / Neither)."""
+    assert correct in options and len(set(options)) == len(options)
+    opts = [{"id": i, "text_md": t, "is_correct": t == correct} for i, t in zip(_ids(len(options)), options)]
+    q = _base(m, "mcq", stem)
+    q["options"] = opts
+    q["answer"] = {"type": "options", "option_ids": [o["id"] for o in opts if o["is_correct"]]}
+    return _finish(q)
+
+
 def msq(m: Meta, stem: str, options: list[tuple[str, bool]], rng: random.Random, keep_order: bool = False) -> dict:
     texts = [t for t, _ in options]
     if len(set(texts)) != len(texts):
