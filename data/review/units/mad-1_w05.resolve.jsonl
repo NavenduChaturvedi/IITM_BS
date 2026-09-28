@@ -1,0 +1,15 @@
+{"id": "17697965906009e8", "answer": 200, "note": "int converter rejects '4.5', falls through to <name> route which matches; returns 200 with body 'name 4.5' (verified via test_client)."}
+{"id": "a5396629af698f50", "answer": 201, "note": "POST is in methods list, request.method=='POST' branch returns ('updated', 201)."}
+{"id": "c432fd06d654f6fd", "answer": 405, "note": "/login only allows POST; GET is not in methods, so Werkzeug returns 405 Method Not Allowed."}
+{"id": "8ce91f1619155b46", "answer": 200, "note": "int converter matches '42' first (route order/specificity), returns 200 with 'item 42'."}
+{"id": "c336a48831ac66e3", "answer": ["b"], "note": "q='flask', page=3 (type=int converts '3'), body is 'flask:3', matching option b."}
+{"id": "856124a8b8836d96", "answer": ["b"], "note": "No query params: q defaults to 'none', page defaults to 1 -> body 'none:1', matching option b."}
+{"id": "597e562f6fcddfcc", "answer": ["c"], "note": "url_for('about') builds the URL for the /about/ route -> '/about/', matching option c."}
+{"id": "8548bdaefd777700", "answer": ["d"], "note": "Verified with test_request_context: url_for('search', q='mad', page=2) == '/search?q=mad&page=2' (kwargs preserve insertion order), matching option d."}
+{"id": "977defcffc3e00ca", "answer": ["a", "b", "c"], "note": "POST /login=401 (allowed), POST /user/asha=201 (allowed), GET /user/asha=200 (allowed); POST /search=405 since /search only supports GET by default. Verified via test_client."}
+{"id": "ad0adf5408fc492c", "answer": ["b"], "note": "Choosing colours/presentation is a display concern, belongs in the View."}
+{"id": "a250bfdf0b57815e", "answer": ["a"], "note": "P true: `return body, status` tuple sets status code, a documented Flask feature. Q false: request.form.get('x') returns None (not KeyError) for a missing key; only request.form['x'] raises."}
+{"id": "559799d332c9dea5", "answer": ["c"], "note": "P true: business/validation logic belongs in controller/model, not template (MVC separation of concerns). Q true: redirect() sends a 3xx response with Location header, causing the browser to issue a new GET request to that URL."}
+{"id": "3ea873133ecc47c0", "answer": ["b"], "note": "q='jinja' from query string, page not supplied so defaults to 1 -> body 'jinja:1'. Verified via test_client."}
+{"id": "7c796d0cb5a05a15", "answer": ["c"], "note": "pwd matches 'secret', so login redirects to url_for('profile', username='asha') = '/user/asha' with status 302. Verified via test_client (Location header = /user/asha)."}
+{"id": "0ce6b61ecc3f9e58", "answer": ["a"], "note": "int converter has no lower bound restriction and matches '0'; returns 200 with body 'item 0'. Verified via test_client."}
