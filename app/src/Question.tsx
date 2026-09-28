@@ -1,0 +1,149 @@
+import { useState } from "react";
+import { gradeResponse, isEmpty, LETTERS, runQuery } from "./answer";
+import { Md } from "./Md";
+import type { QueryResult } from "./sql";
+import { emptyResponse, type Item, type Response } from "./types";
+
+export type Mode = "practice" | "quiz" | "review";
+
+type Props = {
+  q: Item;
+  label: string | null;
+  mode: Mode;
+  flagged: boolean;
+  onFlag: () => void;
+  /** practice: called after each check */
+  onGraded?: (ok: boolean) => void;
+  solvedBefore?: boolean;
+  /** quiz / review: controlled response */
+  response?: Response;
+  onResponse?: (r: Response) => void;
+  /** review: result of grading */
+  correct?: boolean;
+};
+
+const KIND_LABEL: Record<string, string> = { mcq: "single choice", msq: "select all that apply", nat: "numeric answer", sql: "write a query" };
+
+export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefore, response, onResponse, correct }: Props) {
+  const [own, setOwn] = useState<Response>(emptyResponse);
+  const r = mode === "practice" ? own : (response ?? emptyResponse());
+  const setR = (next: Response) => (mode === "practice" ? setOwn(next) : onResponse?.(next));
+
+  const [verdict, setVerdict] = useState<"right" | "wrong" | null>(null);
+  const [reveal, setReveal] = useState(false);
+  const [hint, setHint] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sqlOut, setSqlOut] = useState<QueryResult | string | null>(null);
+
+  const shownVerdict = mode === "review" ? (correct ? "right" : "wrong") : verdict;
+  const showSolution = mode === "review" || verdict === "right" || reveal;
+  const locked = mode === "review" || (mode === "practice" && showSolution);
+  const key = q.answer.type === "options" ? new Set(q.answer.option_ids) : null;
+
+  function edit(next: Response) {
+    if (locked) return;
+    if (mode === "practice") setVerdict(null);
+    setR(next);
+  }
+
+  async function check() {
+    setBusy(true);
+    const ok = await gradeResponse(q, r);
+    if (q.answer.type === "sql") await runSql();
+    setBusy(false);
+    setVerdict(ok ? "right" : "wrong");
+    onGraded?.(ok);
+  }
+
+  async function runSql() {
+    if (q.answer.type !== "sql") return;
+    try {
+      setSqlOut(await runQuery(q.answer.schema_id, r.text));
+    } catch (e) {
+      setSqlOut(String((e as Error).message ?? e));
+    }
+  }
+
+  return (
+    <div className={`qcard ${shownVerdict ?? ""}`} data-testid={`q-${q.kind}`} data-qid={q.id}>
+      <div className="qhead">
+        {label && <span className="pill strong">{label}</span>}
+        <span className={`pill diff-${q.difficulty}`}>{q.difficulty}</span>
+        <span className="pill">{KIND_LABEL[q.kind] ?? q.kind}</span>
+        {solvedBefore && mode === "practice" && <span className="pill ok">solved before</span>}
+        <button className={`flag ${flagged ? "on" : ""}`} onClick={onFlag} aria-pressed={flagged} aria-label={flagged ? "Remove bookmark" : "Bookmark question"} title="Bookmark">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={flagged ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      <Md src={q.stem_md} />
+
+      {q.options && (
+        <div className="options" role={q.kind === "msq" ? "group" : "radiogroup"}>
+          {q.options.map((o, i) => {
+            const on = r.sel.includes(o.id);
+            const mark = showSolution && key ? (key.has(o.id) ? "key" : on ? "miss" : "") : "";
+            return (
+              <label key={o.id} className={`option ${on ? "on" : ""} ${mark} ${locked ? "locked" : ""}`}>
+                <input className="sr" type={q.kind === "msq" ? "checkbox" : "radio"} name={`${mode}-${q.id}`} checked={on} disabled={locked}
+                  onChange={() => edit({ ...r, sel: q.kind === "msq" ? (on ? r.sel.filter((s) => s !== o.id) : [...r.sel, o.id]) : [o.id] })} />
+                <span className={`letter ${q.kind === "msq" ? "square" : ""}`} aria-hidden="true">{LETTERS[i]}</span>
+                <Md src={o.text_md} className="opt-text" />
+              </label>
+            );
+          })}
+        </div>
+      )}
+
+      {q.answer.type === "numeric" && (
+        <input className="field num" inputMode="decimal" placeholder="Your answer" value={r.text} disabled={locked} aria-label="Numeric answer"
+          onChange={(e) => edit({ ...r, text: e.target.value })} onKeyDown={(e) => e.key === "Enter" && mode === "practice" && !isEmpty(q, r) && check()} />
+      )}
+
+      {q.answer.type === "sql" && (
+        <>
+          <textarea className="field sql" rows={5} spellCheck={false} placeholder="SELECT …" value={r.text} disabled={locked} aria-label="SQL query"
+            onChange={(e) => edit({ ...r, text: e.target.value })} />
+          {!locked && <button className="btn ghost small" onClick={runSql} disabled={isEmpty(q, r)}>Run query</button>}
+          {sqlOut && <SqlTable out={sqlOut} />}
+        </>
+      )}
+
+      {mode === "practice" && (
+        <div className="actions">
+          {!locked && <button className="btn primary" onClick={check} disabled={isEmpty(q, r) || busy} data-testid="check">{busy ? "Checking…" : "Check"}</button>}
+          {q.hint_md && !locked && <button className="btn ghost" onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Hint"}</button>}
+          {verdict === "wrong" && !reveal && <button className="btn ghost" onClick={() => setReveal(true)} data-testid="reveal">Show solution</button>}
+        </div>
+      )}
+      {hint && q.hint_md && !locked && <Md src={q.hint_md} className="hint" />}
+
+      {shownVerdict && (
+        <p className={`verdict ${shownVerdict}`} data-testid="verdict">
+          {shownVerdict === "right" ? "Correct" : mode === "review" ? (isEmpty(q, r) ? "Not answered" : "Incorrect") : reveal ? "Solution" : "Not quite. Try again, take a hint, or see the solution."}
+        </p>
+      )}
+      {showSolution && (
+        <div className="solution">
+          {mode === "review" && q.answer.type !== "options" && !isEmpty(q, r) && <p className="muted"><strong>Your answer:</strong> <code>{r.text}</code></p>}
+          {q.answer.type === "numeric" && <p><strong>Answer:</strong> {q.answer.value}</p>}
+          {q.answer.type === "sql" && <p><strong>One correct query:</strong> <code>{q.answer.reference_query}</code></p>}
+          {q.explanation_md && <Md src={q.explanation_md} />}
+          {q.trap && <p className="trap"><strong>Common trap:</strong> {q.trap}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SqlTable({ out }: { out: QueryResult | string }) {
+  if (typeof out === "string") return <p className="error small">{out}</p>;
+  if (!out.columns.length) return <p className="muted small">No rows.</p>;
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr>{out.columns.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+        <tbody>{out.rows.slice(0, 50).map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{v === null ? "NULL" : String(v)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}

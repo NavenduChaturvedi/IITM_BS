@@ -31,7 +31,12 @@ export type Course = {
   count: number;
   unweeked: number;
   weeks: { week: number; title: string; count: number }[];
+  topics: Record<string, string>;
 };
 
 /** One screen: a standalone question, or a comprehension parent with its children. */
 export type Unit = { parent: Item | null; items: Item[] };
+
+/** What a student entered for one item. */
+export type Response = { sel: string[]; text: string };
+export const emptyResponse = (): Response => ({ sel: [], text: "" });

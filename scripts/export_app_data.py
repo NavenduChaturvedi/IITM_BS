@@ -47,8 +47,12 @@ def export(out: Path, include_private: bool) -> dict:
             if n:
                 weeks.append({"week": w["week"], "title": w["title"], "count": n})
         loose = sum(1 for q in qs if q["week"] is None and q["kind"] != "comprehension_parent")
+        used = {t for q in qs for t in q["topic_ids"]}
+        topics = {t["id"]: t["name"] for w in subj.get("weeks", []) for t in w.get("topics", [])}
+        topics.update({t["id"]: t["name"] for t in subj.get("unplaced_topics", [])})
         courses.append({"id": f.stem, "name": subj.get("name", f.stem), "level": qs[0]["level"], "weeks": weeks, "unweeked": loose,
-                        "count": sum(1 for q in qs if q["kind"] != "comprehension_parent")})
+                        "count": sum(1 for q in qs if q["kind"] != "comprehension_parent"),
+                        "topics": {t: topics.get(t, t.replace("-", " ")) for t in sorted(used)}})
         (out / f"{f.stem}.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")))
     (out / "courses.json").write_text(json.dumps(courses, ensure_ascii=False, indent=1))
     sql_out = out.parent / "sql"

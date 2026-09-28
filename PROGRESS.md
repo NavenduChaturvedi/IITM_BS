@@ -31,6 +31,15 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / A1 UI redesign per NV spec
+- **Did:** deep-dark theme from NV's tokens (Inter, glass top bar, glow accents), option tiles with A/B/C/D badges, bookmarks, filters (all/unsolved/incorrect/bookmarked), question map bottom sheet with status badges and jump box, top progress bar + streak + timer pills, timed quiz mode (no feedback until submit) with results dashboard (score ring, accuracy by topic, time per question, "incorrect only" review). Local store v2 migrates v1 progress. Deviations logged as D38.
+- **Evidence:**
+```
+$ cd app && npx vitest run                 -> Tests 8 passed
+$ npm run build && npx playwright test     -> 9 passed (incl. map jump/bookmark, quiz submit + dashboard, all 885 questions fit phone width)
+$ python -m pytest -q                      -> 42 passed
+```
+
 ### 2026-09-28 (cont.) / A1 static practice engine
 - **Did:**
   - Re-planned the app as A1-A5 (PLAN.md, D37). NV declined adding papers for other courses (D36).

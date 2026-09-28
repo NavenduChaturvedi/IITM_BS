@@ -59,7 +59,7 @@ test("comprehension group renders shared stem and parts", async ({ page }) => {
   const child = items("pdsa").find((x) => x.parent_id && x.week === 9)!;
   const box = await openQuestion(page, "pdsa", 9, child.id);
   await expect(page.locator(".shared")).toBeVisible();
-  await expect(page.locator(".question")).toHaveCount(3);
+  await expect(page.locator(".qcard")).toHaveCount(3);
   await expect(box).toBeVisible();
 });
 
@@ -89,4 +89,34 @@ test("no question in any week makes the page wider than a phone", async ({ page 
     }
   }
   expect(wide).toEqual([]);
+});
+
+test("question map jumps and shows status", async ({ page }) => {
+  await page.goto("./#/c/pdsa/w/5");
+  await expect(page.getByText("Question 1 of")).toBeVisible();
+  await page.getByTestId("open-map").click();
+  await expect(page.getByTestId("map").locator(".cell")).toHaveCount(13);
+  await page.getByRole("button", { name: /^Question 7,/ }).click();
+  await expect(page.getByText("Question 7 of")).toBeVisible();
+  await page.locator(".flag").first().click();
+  await page.getByTestId("open-map").click();
+  await expect(page.getByRole("button", { name: /^Question 7, .*bookmarked/ })).toBeVisible();
+});
+
+test("timed quiz: answer, submit, dashboard with topics and review", async ({ page }) => {
+  await page.goto("./#/c/stats-2");
+  await page.getByTestId("start-quiz").click();
+  await expect(page.getByText("Question 1 of")).toBeVisible();
+  await expect(page.getByTestId("timer")).toBeVisible();
+  const first = page.locator("[data-qid]").first();
+  if (await first.locator("label.option").count()) await first.locator("label.option").first().click();
+  else await first.getByLabel("Numeric answer").fill("1");
+  await expect(first.getByTestId("verdict")).toHaveCount(0); // no feedback during a quiz
+  page.once("dialog", (d) => d.accept());
+  await page.getByTestId("submit").click();
+  await expect(page.getByTestId("results")).toBeVisible();
+  await expect(page.getByText("Accuracy by topic")).toBeVisible();
+  await expect(page.getByText("Time per question")).toBeVisible();
+  await expect(page.locator(".qcard").first()).toBeVisible(); // "Incorrect only" review lists at least the unanswered ones
+  expect(await fitsPhone(page)).toBe(true);
 });
