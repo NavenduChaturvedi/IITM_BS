@@ -6,3 +6,5 @@ __pycache__/
 .pytest_cache/
 # Repo is PUBLIC (checked 2026-09-28). Keep private source material out until NV decides (DECISIONS D5).
 data/raw/
+# Gold-review samples contain ingested (private_reference_only) text
+data/review/sample_*.jsonl

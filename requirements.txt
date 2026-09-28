@@ -1,0 +1,6 @@
+pymupdf
+jsonschema
+sympy
+numpy
+scipy
+pytest

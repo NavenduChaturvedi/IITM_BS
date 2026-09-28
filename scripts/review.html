@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Review</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<!--
+  CHECKPOINT A gold review (docs/EVAL.md). Static, no server, nothing uploaded.
+  Load the sample file made by scripts/sample_review.py (data/review/sample_<date>.jsonl).
+  The sample is NOT in this repo (repo is public, content is private_reference_only):
+  copy it to your phone privately, then pick it with "Load sample".
+  Progress is kept in this browser; "Export CSV" downloads gold_<date>.csv -> put it in data/review/.
+  Open with ?demo to try it on three made-up items.
+-->
+<style>
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--acc:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--card:#1c1917;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--ok:#22c55e;--bad:#f87171;--warn:#fbbf24;--acc:#60a5fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 14px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;overflow-x:auto}
+.meta{color:var(--mute);font-size:14px}
+.stem{white-space:pre-wrap;word-wrap:break-word}
+ol.opts{padding-left:0;list-style:none;margin:12px 0 0}
+ol.opts li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
+ol.opts li.c{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;word-break:break-word}
+.q{font-weight:600;margin:14px 0 8px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btns.two{grid-template-columns:1fr 1fr}
+button,.file{font:inherit;font-weight:600;padding:16px 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
+button.sel{outline:3px solid var(--acc)}
+.g{border-color:var(--ok);color:var(--ok)}.r{border-color:var(--bad);color:var(--bad)}.y{border-color:var(--warn);color:var(--warn)}
+.small{padding:8px 12px;font-size:14px}
+textarea{width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:12px}.nav button{flex:1}
+input[type=file]{display:none}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Gold review</h1>
+  <div>
+    <label class="file small">Load sample<input id="file" type="file" accept=".jsonl,.json,application/json"></label>
+    <button class="small" id="export">Export CSV</button>
+  </div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<div id="view"><div class="card">Load <code>data/review/sample_&lt;date&gt;.jsonl</code> to start (or open this page with <code>?demo</code>).</div></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let items = [], key = "", marks = {}, i = 0;
+
+const DEMO = [
+  {id:"demo-mcq", kind:"mcq", stem_md:"Let $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$. What is $\\det(A)$?",
+   options:[{id:"a",text_md:"$1$"},{id:"b",text_md:"$3$",is_correct:true},{id:"c",text_md:"$4$"},{id:"d",text_md:"$5$"}],
+   answer:{type:"options",option_ids:["b"]}, answer_source:"computed", answer_verified:"computed_match",
+   topic_ids:["determinant-cofactor"], methods:["cofactor-expansion"], week:1, confidence:0.95, source:{type:"generated"}},
+  {id:"demo-nat", kind:"nat", stem_md:"If $X\\sim\\text{Poisson}(2)$ and $Y\\sim\\text{Poisson}(3)$ are independent, find $E[X+Y]$.",
+   answer:{type:"numeric",value:5}, answer_source:"computed", answer_verified:"computed_match",
+   topic_ids:["sum-of-independent-rvs"], methods:[], week:2, confidence:0.9, source:{type:"generated"}},
+  {id:"demo-msq", kind:"msq", stem_md:"Which of these sets are subspaces of $\\mathbb{R}^2$?",
+   options:[{id:"a",text_md:"$\\{(x,y): y=2x\\}$",is_correct:true},{id:"b",text_md:"$\\{(x,y): y=x+1\\}$"},{id:"c",text_md:"$\\{(0,0)\\}$",is_correct:true}],
+   answer:{type:"options",option_ids:["a","c"]}, answer_source:"computed", answer_verified:"computed_match",
+   topic_ids:["subspace-test"], methods:[], week:3, confidence:0.85, source:{type:"generated"}}
+];
+
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function math(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); }
+function ansText(q){
+  const a=q.answer||{};
+  if(a.type==="options") return (a.option_ids||[]).join(", ");
+  if(a.type==="numeric") return `${a.value}${a.tolerance!=null?" ± "+a.tolerance:""}`;
+  if(a.type==="range") return `[${a.min}, ${a.max}]`;
+  return a.type||"none";
+}
+function save(){ try{localStorage.setItem(key,JSON.stringify({marks,i}))}catch(e){} }
+function load(name, list){
+  items=list; key="gold:"+name+":"+list.length; marks={}; i=0;
+  try{const s=JSON.parse(localStorage.getItem(key)||"null"); if(s){marks=s.marks||{}; i=Math.min(s.i||0,items.length)}}catch(e){}
+  render();
+}
+function parse(text){
+  const t=text.trim();
+  if(t.startsWith("[")) return JSON.parse(t);
+  return t.split(/\n+/).filter(Boolean).map(l=>JSON.parse(l));
+}
+$("#file").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ load(f.name, parse(await f.text())); }catch(err){ $("#view").innerHTML=`<div class="card r">Could not read file: ${esc(err.message)}</div>`; }
+});
+
+function done(m){ return m && m.topic && (m.topic==="broken" || (m.methods && m.answer)); }
+function render(){
+  $("#prog").style.width = items.length ? (100*items.filter(q=>done(marks[q.id])).length/items.length)+"%" : "0";
+  if(i>=items.length) return summary();
+  const q=items[i], m=marks[q.id]||(marks[q.id]={});
+  const opts=(q.options||[]).map(o=>`<li class="${o.is_correct?"c":""}"><b>${esc(o.id)}.</b> ${esc(o.text_md)}</li>`).join("");
+  const src=q.source||{};
+  const step=(label,field,choices)=>`<div class="q">${label}</div><div class="btns ${choices.length===2?"two":""}">`+
+    choices.map(([v,t,c])=>`<button class="${c} ${m[field]===v?"sel":""}" data-f="${field}" data-v="${v}">${t}</button>`).join("")+`</div>`;
+  let html=`<div class="card"><div class="meta">${i+1} / ${items.length} · ${esc(q.kind)} · ${esc(src.type)}${src.page?" p."+src.page:""}${q.marks!=null?" · "+q.marks+" marks":""}</div>
+    <div class="stem" style="margin-top:8px">${esc(q.stem_md)}</div>${opts?`<ol class="opts">${opts}</ol>`:""}
+    ${(q.stem_images||[]).length?`<div class="meta">+ ${q.stem_images.length} image(s) not shown</div>`:""}</div>
+    <div class="card"><dl>
+      <dt>Topic</dt><dd>${esc((q.topic_ids||[]).join(", "))}${q.week?` (wk ${q.week})`:""}</dd>
+      <dt>Methods</dt><dd>${esc((q.methods||[]).join(", ")||"—")}</dd>
+      <dt>Answer</dt><dd>${esc(ansText(q))} <span class="meta">(${esc(q.answer_source)}/${esc(q.answer_verified)})</span></dd>
+      <dt>Confidence</dt><dd>${q.confidence??"—"}</dd>
+      ${q.tagger_rationale?`<dt>Why</dt><dd>${esc(q.tagger_rationale)}</dd>`:""}
+    </dl></div>`;
+  html+=step("1. Topic","topic",[["ok","Topic OK","g"],["fix","Fix topic","y"],["broken","Broken","r"]]);
+  if(m.topic && m.topic!=="broken"){
+    html+=step("2. Methods","methods",[["ok","Methods OK","g"],["wrong","Methods wrong","r"]]);
+    html+=step("3. Answer","answer",[["ok","Answer OK","g"],["wrong","Wrong","r"],["unsure","Can't tell","y"]]);
+  }
+  html+=`<div class="q">Notes ${m.topic==="fix"?"(which topic?)":m.topic==="broken"?"(what's broken?)":"(optional)"}</div>
+    <textarea id="notes">${esc(m.notes||"")}</textarea>
+    <div class="nav"><button id="prev" ${i===0?"disabled":""}>← Back</button><button id="next" ${done(m)?"":"disabled"}>Next →</button></div>`;
+  const v=$("#view"); v.innerHTML=html; math(v);
+  v.querySelectorAll("button[data-f]").forEach(b=>b.onclick=()=>{ m[b.dataset.f]=b.dataset.v; if(b.dataset.v==="broken"){delete m.methods;delete m.answer} save(); render(); });
+  $("#notes").oninput=e=>{m.notes=e.target.value; save()};
+  $("#prev").onclick=()=>{i--; save(); render(); scrollTo(0,0)};
+  $("#next").onclick=()=>{i++; save(); render(); scrollTo(0,0)};
+}
+function stats(){
+  const ms=items.map(q=>marks[q.id]||{}), n=ms.length||1, pct=x=>Math.round(100*x/n)+"%";
+  const official=items.map((q,k)=>[q,ms[k]]).filter(([q,m])=>q.answer_source==="official_key" && m.answer);
+  return [
+    ["topic correct", pct(ms.filter(m=>m.topic==="ok").length), "≥ 90%"],
+    ["methods correct", pct(ms.filter(m=>m.methods==="ok").length), "≥ 80%"],
+    ["answer OK (official key)", official.length? Math.round(100*official.filter(([,m])=>m.answer==="ok").length/official.length)+"%" : "n/a", "≥ 95%"],
+    ["broken (extraction defects)", pct(ms.filter(m=>m.topic==="broken").length), "≤ 5%"],
+  ];
+}
+function summary(){
+  const rows=stats().map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="meta">${r[2]}</td></tr>`).join("");
+  $("#view").innerHTML=`<div class="card"><h1>Done</h1><p class="meta">Tap <b>Export CSV</b> and put the file in <code>data/review/</code>.</p>
+    <table><tr><th>Metric</th><th>You</th><th>Need</th></tr>${rows}</table>
+    <div class="nav"><button id="back">← Back to last item</button></div></div>`;
+  $("#back").onclick=()=>{i=items.length-1; render()};
+}
+function csvCell(v){v=String(v??""); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$("#export").onclick=()=>{
+  if(!items.length) return;
+  const head=["id","stem_preview","model_topic","model_methods","model_answer","topic_ok","methods_ok","answer_ok","notes"];
+  const rows=items.map(q=>{const m=marks[q.id]||{}; return [q.id,(q.stem_md||"").replace(/\s+/g," ").slice(0,80),(q.topic_ids||[]).join("|"),(q.methods||[]).join("|"),ansText(q),m.topic||"",m.methods||"",m.answer||"",m.notes||""]});
+  const csv=[head,...rows].map(r=>r.map(csvCell).join(",")).join("\n")+"\n";
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download=`gold_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+};
+window.addEventListener("load",()=>{ if(new URLSearchParams(location.search).has("demo")) load("demo",DEMO); });
+</script>
+</body>
+</html>

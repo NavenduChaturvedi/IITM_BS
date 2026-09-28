@@ -1,0 +1,2 @@
+logged_at,subject,source_file,question_ref,key_says,verified_answer,method,status,notes
+2026-09-28,maths-1,Limits & Continuity (Maths 1),Q16,x^2 sin(1/x) is NOT differentiable at 0,differentiable at 0 with f'(0)=0,"limit of h*sin(1/h) as h->0 is 0 (squeeze), sympy check below",confirmed_key_wrong,Known example from CLAUDE.md rule 6; file not yet in data/raw
