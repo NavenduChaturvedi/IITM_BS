@@ -1,0 +1,38 @@
+# Keeps the free-tier Supabase project (iitm-practice) from auto-pausing after a quiet week (D42).
+# Runs a real database query through the REST API every 2 days; row-level security returns [] to the anon key,
+# but the query still executes, which is what counts as activity. Fails loudly if the project is paused or unreachable.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */2 * *"   # 03:17 UTC every 2nd day (08:47 IST); off the hour to avoid GitHub's cron rush
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database through the REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Set repository secrets SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o body.txt -w "%{http_code}" --max-time 30 \
+              "$SUPABASE_URL/rest/v1/attempts?select=item_id&limit=1" \
+              -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY") || code=000
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then echo "Supabase is awake."; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Supabase did not answer 200 (HTTP $code). It may be paused: resume it in the dashboard."
+          cat body.txt || true
+          exit 1
