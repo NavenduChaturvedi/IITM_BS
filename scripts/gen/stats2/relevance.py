@@ -17,7 +17,7 @@ SEEN = {
     # W8
     "mgf-sum", "sample-mean-diff-var",
     # W9-W12
-    "ci-bounds", "ci-width", "ci-width-scale", "mle-bernoulli", "mle-poisson", "mle-poisson-p0", "mom", "posterior-mean", "test-decision", "comp-pois",
+    "ci-bounds", "ci-width", "ci-width-scale", "mle-bernoulli", "mle-poisson", "mle-poisson-p0", "mom", "posterior-mean", "posterior-mean-pois", "posterior-mode", "normal-mean", "comp-beta", "test-decision", "comp-pois",
 }
 PERIPHERAL = {"theory-pq"}
 
