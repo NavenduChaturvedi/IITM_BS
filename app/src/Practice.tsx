@@ -47,10 +47,12 @@ export function Practice({ course, week }: { course: Course; week: number | "all
   const elapsed = useElapsed(started);
   const wide = useWide();
 
+  // Reset position only when the set of questions or the filter really changes (compare ids, not array identity).
+  const unitsKey = units.map((u) => u.items[0].id).join(",");
   useEffect(() => {
     if (items) setList(units.map((u, k) => (matches(u, filter, store.get()) ? k : -1)).filter((k) => k >= 0));
     setI(0);
-  }, [items, units, filter]);
+  }, [!!items, unitsKey, filter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cur = list?.[Math.min(i, (list?.length ?? 1) - 1)];
   useEffect(() => {

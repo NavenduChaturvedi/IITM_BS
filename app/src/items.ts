@@ -1,4 +1,5 @@
 /** Where a course's questions come from: the public static files, or the private pack loaded after sign-in. */
+import { useMemo } from "react";
 import { useCloud } from "./cloud";
 import { useJson } from "./hooks";
 import type { Course, Item } from "./types";
@@ -28,7 +29,9 @@ export function useItems(courseId: string): { data: Item[] | null; error: string
   const cloud = useCloud();
   const isPrivate = courseId === "python";
   const pub = useJson<Item[]>(isPrivate ? null : `./data/${courseId}.json`);
-  if (!isPrivate) return pub;
   const raw = cloud.privateItems.python;
-  return raw ? { data: pythonItems(raw), error: null } : { data: null, error: cloud.user ? null : "Sign in to open this course." };
+  // build once per loaded pack: a new array on every render made Practice think the list changed and jump to question 1
+  const data = useMemo(() => (raw ? pythonItems(raw) : null), [raw]);
+  if (!isPrivate) return pub;
+  return data ? { data, error: null } : { data: null, error: cloud.user ? null : "Sign in to open this course." };
 }

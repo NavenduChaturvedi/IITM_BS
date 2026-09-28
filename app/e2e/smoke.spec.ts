@@ -193,3 +193,14 @@ test("python runner: self-hosted Pyodide grades code in a worker", async ({ page
   expect((out.good as { results: { ok: boolean }[] }).results.map((r) => r.ok)).toEqual([true, true]);
   expect((out.bad as { results: { ok: boolean }[] }).results.map((r) => r.ok)).toEqual([false, false]);
 });
+
+test("practice: bookmark the first question, then Next still moves on", async ({ page }) => {
+  await page.goto("./#/c/pdsa/w/2");
+  await expect(page.getByText("Question 1 of")).toBeVisible();
+  await page.locator(".flag").first().click();
+  await expect(page.locator(".flag.on").first()).toBeVisible();
+  await page.getByTestId("next").click();
+  await expect(page.getByText("Question 2 of")).toBeVisible();
+  await page.getByTestId("next").click();
+  await expect(page.getByText("Question 3 of")).toBeVisible();
+});
