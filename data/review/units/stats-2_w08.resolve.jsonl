@@ -1,0 +1,15 @@
+{"id": "6fa15f5c9391a368", "answer": ["a"], "note": "MGF of sum of n iid rvs is [M_X(t)]^n = [3/8+1/8 e^t+1/2 e^2t]^3."}
+{"id": "41d2ef0a96b04d7d", "answer": 4.6944, "note": "M_S(t)=[M_X(t)]^2; M_X(ln2)=1/2+1/6*2+1/3*4=13/6; M_S(ln2)=(13/6)^2=169/36=4.6944."}
+{"id": "c2f0318ce149831e", "answer": 1.75, "note": "PMF from MGF coefficients: p(0,1,2,3)=(1/8,1/4,3/8,1/4); E[X]=0+0.25+0.75+0.75=1.75."}
+{"id": "c3f185598dd65b93", "answer": 3.6, "note": "PMF from MGF coefficients: p(0,1,2,3)=(1/5,1/5,2/5,1/5); E[X^2]=0+0.2+1.6+1.8=3.6."}
+{"id": "9fad0c7ef057abfc", "answer": ["d"], "note": "Binomial(n,p) MGF is (1-p+p e^t)^n; here 1-p=3/5, p=2/5, n=5, so Binomial(5,2/5)."}
+{"id": "2dd55ff5b8c92a6c", "answer": ["a"], "note": "Geometric(p) MGF on {1,2,...} is p e^t/(1-(1-p)e^t); here p=1/3, 1-p=2/3 matches given MGF."}
+{"id": "557f5f325b863986", "answer": 0.8413, "note": "Xbar~N(100,400/25=16), sd=4; P(Xbar>96)=P(Z>-1)=0.8413 (scipy verified)."}
+{"id": "15e5edc8945e71b2", "answer": 0.1611, "note": "Xbar~N(50,100/9), sd=10/3; P(Xbar<46.7)=P(Z<-0.99)=0.1611 (scipy verified)."}
+{"id": "3a22d2468b99884a", "answer": ["b"], "note": "Studentized statistic (Xbar-mu)/(S/sqrt(n)) with S using divisor n-1 follows t_{n-1}=t_19."}
+{"id": "07c79d354bb6328c", "answer": ["d"], "note": "(n-1)S^2/sigma^2 ~ chi^2_{n-1} = chi^2_14 for n=15."}
+{"id": "34529b5ec331a79d", "answer": 0.1575, "note": "CLT: Xbar~approx N(3,3/36); P(Xbar>3.29)=P(Z>1.0046)=0.1575 (scipy verified)."}
+{"id": "56a41df029dcd89d", "answer": ["c"], "note": "M_X(0)=E[e^0]=1 always (P true); MGF uniqueness theorem guarantees same distribution when MGFs match near 0 (Q true)."}
+{"id": "64287db82df80976", "answer": 1.0, "note": "PMF p(0,1,2)=(1/4,1/2,1/4); E[X]=0+0.5+0.5=1.0."}
+{"id": "8776214d6b3729bb", "answer": 0.5, "note": "E[X^2]=0+0.5+1=1.5; Var(X)=1.5-1^2=0.5."}
+{"id": "720fd74e17d22cef", "answer": 1.0, "note": "X1,X2 iid so Var(X1+X2)=2*Var(X)=2*0.5=1.0."}
