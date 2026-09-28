@@ -1,0 +1,32 @@
+{"id": "5a1c2d5c4f368f78", "answer": 1, "note": "duplicate + scalar multiple vectors, span is a line"}
+{"id": "9e2238059cd2c78d", "answer": 2, "note": "rank of the 4 vectors is 2"}
+{"id": "c73d942263a7b97f", "answer": 1, "note": "4 unknowns minus rank(3) of coeff matrix"}
+{"id": "9c52d06ede22511a", "answer": 2, "note": "4 unknowns minus rank(2) of coeff matrix"}
+{"id": "9807e9016dfa8e5f", "answer": 2, "note": "row reduction gives rank 2"}
+{"id": "677c733ff8f7c00b", "answer": 2, "note": "row reduction gives rank 2"}
+{"id": "389210f0a881e9ba", "answer": -2, "note": "det=0 at k=-2, rank stays 2 there"}
+{"id": "6196c22be570c6f5", "answer": ["d"], "note": "det=0 only at k=-9; rank=3 at k=-8"}
+{"id": "9cae8a9f14b90a1d", "answer": 3, "note": "solve Bc=v, first coordinate is 3"}
+{"id": "7c5625c3838bd040", "answer": 2, "note": "solve Bc=v, third coordinate is 2"}
+{"id": "c934c8bc3f965043", "answer": ["d"], "note": "coordinates solve to (-2,2,2)"}
+{"id": "c580305246435441", "answer": 8, "note": "9 entries minus 1 trace constraint"}
+{"id": "f65a196ce54045d0", "answer": 1, "note": "two independent planes intersect in a line"}
+{"id": "ff61fb482cca0944", "answer": ["a"], "note": "3 independent vectors; d has 4 vectors, dependent"}
+{"id": "716a6fddaa1cf373", "answer": ["c"], "note": "only c has 3 independent vectors"}
+{"id": "d3cfabaa62462ba2", "answer": ["d"], "note": "dim W=2; d is 2 independent spanning vectors"}
+{"id": "d6229d95fc08b15c", "answer": ["d"], "note": "dim W=2; d is 2 independent spanning vectors"}
+{"id": "bb59c73993f0e7c4", "answer": ["b"], "note": "both vectors satisfy plane eq and are independent"}
+{"id": "416c9903db9b05c0", "answer": ["c"], "note": "dim W=2; c satisfies both eqs and independent"}
+{"id": "08a61e9343e1116a", "answer": ["b"], "note": "second eq redundant, rank1, nullity 3"}
+{"id": "1e2750010d9a971e", "answer": ["a"], "note": "only option a gives rank 3 with the base pair"}
+{"id": "bdded39d2c805f3c", "answer": ["b"], "note": "rank<=3 for 3x5 matrix; every R4 basis has 4 vectors"}
+{"id": "6f88c01ebcf2a503", "answer": ["d"], "note": "basis not unique; zero subspace has dimension 0"}
+{"id": "cdf85b44d34d0700", "answer": ["b", "d"], "note": "b,d have rank 3; a,c have rank 2"}
+{"id": "3219e58aa152118a", "answer": ["b", "d"], "note": "b,d have rank 3; a,c have rank 2"}
+{"id": "442a04d4600dae46", "answer": ["a", "b", "d"], "note": "rank 3; columns span R3; row/col space dims equal; 4 cols dependent"}
+{"id": "913db2f2732dfdaf", "answer": ["b", "c"], "note": "rank 3 but 4 columns in R3 always dependent, nullity 1"}
+{"id": "2e00a9db4fa6675b", "answer": ["a", "c", "d"], "note": "single-equation planes are dim2; b is dim1"}
+{"id": "b84333098a1fad0f", "answer": ["a", "b", "d"], "note": "c has duplicate-independent eqs giving dim1"}
+{"id": "b28d0d86c2bfcfb0", "answer": 2, "note": "rank of the 4 vectors is 2"}
+{"id": "55219daa621a4ebd", "answer": ["a"], "note": "v1,v2 independent and span W (dim2)"}
+{"id": "332ec0ec51c8d16a", "answer": 2, "note": "nullity = 4 - rank(A) = 4-2"}

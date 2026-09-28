@@ -127,3 +127,9 @@ def test_build_review_is_self_contained(tmp_path, monkeypatch):
     assert "data:font/woff2;base64," in html
     embedded = html.split('type="application/json"', 1)[1].split(">", 1)[1].split("</script>", 1)[0]
     assert len(json.loads(embedded.replace("<\\/", "</"))) == 3
+
+
+def test_markup_lint():
+    assert unit.markup_lint({"stem_md": "Find $\\operatorname{span}$$\\{v\\}$."})
+    assert unit.markup_lint({"stem_md": "Solve\n\n$$x = 1$$\n\nnow"}) is None
+    assert unit.markup_lint({"stem_md": "odd $x"})

@@ -16,6 +16,7 @@ import datetime as dt
 import importlib
 import json
 import random
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -101,6 +102,19 @@ def agrees(q: dict, got) -> bool:
     return False
 
 
+def markup_lint(q: dict) -> str | None:
+    """Catch '$..$$..$' adjacency (opens display math by accident) and unbalanced $."""
+    texts = [q.get("stem_md") or "", q.get("explanation_md") or "", q.get("hint_md") or ""] + [o["text_md"] for o in q.get("options") or []]
+    for t in texts:
+        for m in re.finditer(r"\$\$", t):
+            b, a = t[:m.start()], t[m.end():]
+            if b and not b.endswith("\n") and a and not a.startswith("\n"):
+                return f"markup: adjacent $$ in {t[max(0, m.start() - 20):m.end() + 20]!r}"
+        if (t.count("$") - 2 * t.count("$$")) % 2:
+            return "markup: unbalanced $"
+    return None
+
+
 def log_rows(path: Path, header: list[str], rows: list[list]) -> None:
     new = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -132,6 +146,11 @@ def finalize(course: str, week: int, force: bool = False) -> int:
     for e in check_items(items, schema):
         qid = e.split(":", 1)[0]
         reasons.setdefault(qid, f"validation: {e.split(':', 1)[1].strip()}")
+
+    for q in items:
+        why = markup_lint(q)
+        if why:
+            reasons.setdefault(q["id"], why)
 
     # KaTeX
     kx = katex_check(items)

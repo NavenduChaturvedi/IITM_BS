@@ -65,6 +65,18 @@ def is_rref(M: sp.Matrix) -> bool:
     return True
 
 
+def lin_tex(coeffs, names) -> str:
+    """Linear form in the given variable order, e.g. 2x - y + 3z (no sympy reordering)."""
+    out = ""
+    for c, v in zip(coeffs, names):
+        c = sp.sympify(c)
+        if c == 0:
+            continue
+        coef = "" if abs(c) == 1 else fmt(abs(c))
+        out = f"{'-' if c < 0 else ''}{coef}{v}" if not out else f"{out} {'-' if c < 0 else '+'} {coef}{v}"
+    return out or "0"
+
+
 def system_tex(A: sp.Matrix, b, names=("x", "y", "z", "w")) -> str:
     eqs = []
     for i in range(A.rows):
