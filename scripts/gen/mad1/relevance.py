@@ -17,6 +17,8 @@ EXAM = {
     "orm-query", "orm-relationship", "session", "sql-orm", "constraints", "comp-orm", "route-match", "route-method", "request-data", "status", "body", "url-for", "methods", "comp-flask", "rest-status", "rest-method", "idempotent", "comp-rest", "seq-count", "seq-status", "repeat", "repeat-codes",
     # W7-W8
     "session", "lru", "eff-time", "js-output", "event-order", "dom-count", "fetch", "comp-js",
+    # W10
+    "pytest-fail", "coverage", "bva", "client", "comp-test",
     # W9
     "xss", "csrf", "sqli", "hashing", "comp-sec", "brute-count", "brute-time", "defence", "authn-authz",
 }

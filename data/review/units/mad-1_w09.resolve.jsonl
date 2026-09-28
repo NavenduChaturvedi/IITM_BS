@@ -1,0 +1,15 @@
+{"id": "d12ea94ac0a40436", "answer": ["a", "b"], "note": "autoescape false and |safe both bypass escaping, injecting a live <script>; |striptags removes tags, |upper still autoescapes the angle brackets."}
+{"id": "f6b138376e3b1f64", "answer": 1000, "note": "4-digit PIN space = 10^4 = 10000 values; 10000/10 per sec = 1000 seconds."}
+{"id": "fe0b517e55f68ffa", "answer": 0, "note": "name='nobody' matches no row in the table, so 0 rows returned."}
+{"id": "f22bd799aad6cab1", "answer": 3, "note": "Injected name makes the query WHERE name='' OR '1'='1', an always-true condition, returning all 3 rows."}
+{"id": "dd6a83880ccccbae", "answer": ["a", "b"], "note": "Werkzeug's hash string encodes method$salt$hash (a, true); check_password_hash verifies a matching password (b, true); generate_password_hash uses a fresh random salt each call so output differs (c, false); verification is case-sensitive so 'CORRECT HORSE' fails (d, false)."}
+{"id": "94314b854b242a5b", "answer": 238.328, "note": "Charset size 26+26+10=62, space=62^3=238328 combos; 238328/1000 per sec = 238.328 seconds."}
+{"id": "bbecba736e741411", "answer": ["a"], "note": "Verifying a password against a stored hash confirms identity, which is authentication."}
+{"id": "34a6f9557d832d3b", "answer": ["b"], "note": "Restricting what an already-identified user may do (edit only their own posts) is authorization."}
+{"id": "ccae801921d67b1f", "answer": ["c"], "note": "XSS is prevented by escaping user-supplied data before rendering it into HTML."}
+{"id": "971d998d96e06a71", "answer": ["b"], "note": "CSRF is defeated by a secret per-session token embedded in state-changing forms and checked on submit."}
+{"id": "a3335825a6731ac9", "answer": ["a"], "note": "P is true: parameterised queries bind values so they can't alter query structure. Q is false: HTTPS only protects data in transit, it does nothing against script injection into HTML."}
+{"id": "11b8f7123f335d96", "answer": ["b"], "note": "P is false: authentication (who you are) is normally checked before authorization (what you may do). Q is true: CSRF relies on the victim's browser automatically attaching their session cookies to the forged request."}
+{"id": "13a396c7df877606", "answer": ["a"], "note": "term is concatenated directly into the SQL string with no parameterisation/escaping, so it is open to SQL injection."}
+{"id": "31caedd094335b6e", "answer": ["a"], "note": "term is rendered with the |safe filter, disabling autoescaping, so an injected <script> in q would execute — reflected XSS."}
+{"id": "559ae194c122c383", "answer": ["d"], "note": "Using a parameterised query (placeholder ?) fixes the SQL injection, and dropping |safe so Jinja autoescapes term fixes the XSS; the other options address neither flaw."}
