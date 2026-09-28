@@ -9,7 +9,9 @@
 | D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
-| A2-A5 | Accounts/sync, deploy, explain, contributions | A3 deploy WAITING for NV (connect repo to Vercel, root dir `app`) | CHECKPOINT |
+| A2 | Accounts, sync, spaced repetition, private Python pack | BUILT; live once NV sets 2 Vercel env vars + Supabase auth URLs (see session log) | CHECKPOINT |
+| A3 | Deploy | DONE by NV (Vercel project iitm-bs) | |
+| A4-A5 | Explain my mistake, contributions | TODO | CHECKPOINT |
 
 ## Dataset counts (update every unit)
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
@@ -31,6 +33,22 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / A2 on Supabase + Python pack in the app
+- **Did:** Firebase attempt reverted (D40). Supabase project `iitm-practice` (Mumbai) with RLS-protected progress tables and an email allowlist for the private pack (D41, migration in supabase/migrations/). 169 Python bank items uploaded to `private_items`; NV's email allowlisted. App: email magic-link sign-in in the sidebar, merge of this device with the cloud, batched sync, spaced repetition with a "Due for review" queue per course, Python course (2 OPPE sections) visible only to allowlisted accounts, code editor with "Run tests" on self-hosted Pyodide in a Web Worker (20 s kill switch).
+- **Evidence:**
+```
+$ cd app && npx vitest run                 -> Tests 17 passed (incl. SRS schedule + device/cloud merge)
+$ npm run build && npx playwright test     -> 24 passed, 4 skipped (desktop-only tests in the phone run); incl. due-review queue and Pyodide grading code in a real browser worker
+$ python -m pytest -q                      -> 44 passed (incl. every Python reference solution passes the in-browser harness)
+Supabase security advisor                  -> 0 lints
+```
+- **Not verified here (sandbox cannot reach supabase.co):** the live sign-in and sync round trip. Verify after NV's setup: sign in on PC, answer a question, sign in on phone, see it synced.
+- **NV to do (A2 goes live after this):**
+  1. Vercel -> iitm-bs -> Settings -> Environment Variables (Production + Preview): `VITE_SUPABASE_URL` = https://xvmautbrrhlymlkjzhlf.supabase.co, `VITE_SUPABASE_PUBLISHABLE_KEY` = the `sb_publishable_...` key (Supabase -> Project Settings -> API Keys). Redeploy.
+  2. Supabase -> Authentication -> URL Configuration: Site URL = the Vercel URL; add it to Redirect URLs.
+  3. Optional: Supabase's built-in email sender allows only a few emails per hour; add custom SMTP before inviting other students.
+  4. Delete nothing: `iitm-practice` is the live project now.
+
 ### 2026-09-28 (cont.) / A1 UI: PC-first + Smartmap theme
 - **Did:** NV: PC is the main study device, and the theme must follow Smartmap (matte off-white, charcoal), not the earlier dark spec. Read Smartmap and IBM-BOB 2.0 source (both NV's public repos; the live sites are blocked by this sandbox's egress policy) and rebuilt the UI from their tokens and components (D39): charcoal sidebar with courses, white header with breadcrumbs, light page titles, stats row, pill segmented controls, uppercase status pills, charcoal buttons; two-column practice/quiz with sticky map sidebar; keyboard shortcuts; focus moves to the new question after navigation (fixes Enter re-pressing Next).
 - **Evidence:**

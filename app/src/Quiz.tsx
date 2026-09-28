@@ -4,6 +4,7 @@ import { Icon, MapDrawer, MapGrid, PageHead, Shortcuts, TopBar, type Cell } from
 import { toUnits } from "./grade";
 import { fmtTime, seededShuffle, useElapsed, useJson, useKeys, useStore, useWide } from "./hooks";
 import { Md } from "./Md";
+import { useItems } from "./items";
 import { Question } from "./Question";
 import { store, streak } from "./store";
 import { emptyResponse, type Course, type Item, type Response, type Unit } from "./types";
@@ -22,7 +23,7 @@ export function pickUnits(all: Unit[], n: number, seed: number): Unit[] {
 
 export function Quiz({ course, scope, n, seed }: { course: Course; scope: number | "all"; n: number; seed: number }) {
   const s = useStore();
-  const { data: items, error } = useJson<Item[]>(`./data/${course.id}.json`);
+  const { data: items, error } = useItems(course.id);
   const units = useMemo(() => pickUnits(toUnits((items ?? []).filter((q) => scope === "all" || q.week === scope)), n, seed), [items, scope, n, seed]);
   const qs = useMemo(() => units.flatMap((u) => u.items), [units]);
   const [responses, setResponses] = useState<Record<string, Response>>({});

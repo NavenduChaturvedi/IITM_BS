@@ -36,8 +36,8 @@ publishable items only; private items (Python bank) never enter a public bundle.
 - Accept: grading unit tests (vitest) pass incl. every stored item graded correct by its own key; `npm run build` passes;
   Playwright smoke test answers one item of each kind in the built app. Output pasted in PROGRESS.md.
 
-### A2. Accounts, progress sync, spaced repetition, private pack (CHECKPOINT: NV creates the Supabase project, gives URL + anon key via env)
-- Supabase auth (email magic link), attempts table, per-question schedule (SM-2 style) and a "due today" queue.
+### A2. Accounts, progress sync, spaced repetition, private pack (built 2026-09-28; waiting on NV: Supabase auth URLs + Vercel env vars)
+- Supabase auth (email magic link, PKCE), attempts table, per-question schedule (SM-2 style) and a "due today" queue.
 - Private pack (Python bank, code_python): served only to NV's account (RLS), graded in the browser with Pyodide.
 
 ### A3. Deploy (CHECKPOINT: NV connects the repo to Vercel)

@@ -3,8 +3,10 @@ import { Icon, MapDrawer, MapGrid, PageHead, Shortcuts, TopBar, type Cell } from
 import { toUnits } from "./grade";
 import { fmtTime, useElapsed, useJson, useKeys, useStore, useWide } from "./hooks";
 import { Md } from "./Md";
+import { useItems } from "./items";
 import { Question } from "./Question";
-import { store, streak, type State } from "./store";
+import { isDue } from "./srs";
+import { store, streak, today, type State } from "./store";
 import type { Course, Item, Unit } from "./types";
 
 type Filter = "all" | "unsolved" | "incorrect" | "flagged";
@@ -24,10 +26,16 @@ export function unitStatus(u: Unit, s: State, seen: boolean): Cell["status"] {
   return seen ? "seen" : "unvisited";
 }
 
-export function Practice({ course, week }: { course: Course; week: number | "all" }) {
+export function Practice({ course, week }: { course: Course; week: number | "all" | "due" }) {
   const s = useStore();
-  const { data: items, error } = useJson<Item[]>(`./data/${course.id}.json`);
-  const units = useMemo(() => toUnits((items ?? []).filter((q) => week === "all" || q.week === week)), [items, week]);
+  const { data: items, error } = useItems(course.id);
+  // "due" is a snapshot taken when the page opens, so a question does not vanish the moment it is answered
+  const units = useMemo(() => {
+    const all = toUnits((items ?? []).filter((q) => week === "all" || week === "due" || q.week === week));
+    if (week !== "due") return all;
+    const st = store.get(), d = today();
+    return all.filter((u) => u.items.some((q) => isDue(st.attempts[q.id], d)));
+  }, [items, week]);
   const [filter, setFilter] = useState<Filter>("all");
   // the filtered list is a snapshot taken when the filter is chosen, so solving a question does not yank it away
   const [list, setList] = useState<number[] | null>(null);
@@ -54,14 +62,14 @@ export function Practice({ course, week }: { course: Course; week: number | "all
   const last = (list?.length ?? 1) - 1;
   useKeys({ ArrowRight: () => setI((k) => Math.min(k + 1, last)), ArrowLeft: () => setI((k) => Math.max(k - 1, 0)), m: () => !wide && setMapOpen(true) });
 
-  const weekTitle = week === "all" ? "All weeks" : `Week ${week}`;
+  const weekTitle = week === "all" ? "All weeks" : week === "due" ? "Due for review" : `Week ${week}`;
   const crumbs = [{ href: `#/c/${course.id}`, label: course.name }, { href: location.hash, label: weekTitle }];
   if (error) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><p className="error">{error}</p></main></>;
 
   const total = units.reduce((n, u) => n + u.items.length, 0);
   const done = units.reduce((n, u) => n + u.items.filter((q) => s.attempts[q.id]?.correct).length, 0);
   const unit = cur === undefined ? undefined : units[cur];
-  const subtitle = week === "all" ? null : course.weeks.find((w) => w.week === week)?.title;
+  const subtitle = week === "all" ? null : week === "due" ? "Questions you got wrong or last solved a while ago, spaced out so they stick." : course.weeks.find((w) => w.week === week)?.title;
   const cells: Cell[] = (list ?? []).map((k, j) => ({
     n: j + 1, status: unitStatus(units[k], s, seen.has(k)), flagged: units[k].items.some((q) => s.flags[q.id]), current: j === i,
   }));
@@ -86,7 +94,7 @@ export function Practice({ course, week }: { course: Course; week: number | "all
               <div className="skeleton" aria-busy="true" />
             ) : !unit ? (
               <div className="empty panel">
-                <p>{filter === "all" ? "No questions here." : `Nothing in “${FILTERS.find((f) => f[0] === filter)![1]}”.`}</p>
+                <p>{week === "due" && filter === "all" ? "Nothing due. Come back tomorrow, or practise a week." : filter === "all" ? "No questions here." : `Nothing in “${FILTERS.find((f) => f[0] === filter)![1]}”.`}</p>
                 {filter !== "all" && <button className="btn outline" onClick={() => setFilter("all")}>Show all</button>}
               </div>
             ) : (

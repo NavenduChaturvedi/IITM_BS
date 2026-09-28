@@ -152,3 +152,44 @@ test("desktop shows the map in a sidebar next to the question", async ({ page },
   const s = await side.boundingBox();
   expect(s!.x).toBeGreaterThan(q!.x + q!.width - 1); // side by side, not stacked
 });
+
+test("review queue shows questions that are due today", async ({ page }) => {
+  const q = items("pdsa").find((x) => x.kind === "nat" && !x.parent_id)!;
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  await page.addInitScript(([id, day]) => {
+    localStorage.setItem("iitm-practice:v2", JSON.stringify({
+      attempts: { [id]: { correct: false, tries: 1, wrong: 1, at: Date.now() - 86_400_000, ms: 0, reps: 0, interval: 1, ease: 2.3, due: day } }, flags: {}, days: [day],
+    }));
+  }, [q.id, today]);
+  await page.goto("./#/c/pdsa");
+  await expect(page.getByTestId("review-due")).toHaveText("Review 1 due");
+  await page.getByTestId("review-due").click();
+  await expect(page.getByText("Question 1 of 1")).toBeVisible();
+  await expect(page.locator(`[data-qid="${q.id}"]`)).toBeVisible();
+});
+
+test("without Firebase config the app is local-only (no sign-in button)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "sidebar is desktop");
+  await page.goto("./");
+  await expect(page.getByText("Progress is saved in this browser.")).toBeVisible();
+  await expect(page.getByTestId("sign-in")).toHaveCount(0);
+});
+
+test("python runner: self-hosted Pyodide grades code in a worker", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one browser is enough");
+  test.setTimeout(120_000);
+  const { readdirSync } = await import("node:fs");
+  const worker = readdirSync("dist/assets").find((f) => f.startsWith("pyworker") && f.endsWith(".js"))!;
+  await page.goto("./");
+  const out = await page.evaluate(async (src) => {
+    const run = (code: string) => new Promise<unknown>((resolve) => {
+      const w = new Worker(src, { type: "module" });
+      w.onmessage = (e) => { resolve(e.data); w.terminate(); };
+      w.postMessage({ id: 1, code, tests: [{ function: "f", args: "(2,)", expected: "4", compare: "return" }, { function: "f", args: "([1],)", expected: "[1, 1]", compare: "return" }] });
+    });
+    return { good: await run("def f(x):\n    return x * 2"), bad: await run("def f(x):\n    return x + 1") };
+  }, `./assets/${worker}`);
+  expect((out.good as { results: { ok: boolean }[] }).results.map((r) => r.ok)).toEqual([true, true]);
+  expect((out.bad as { results: { ok: boolean }[] }).results.map((r) => r.ok)).toEqual([false, false]);
+});

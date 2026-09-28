@@ -4,14 +4,14 @@ import { store } from "./store";
 export type Route =
   | { page: "home" }
   | { page: "course"; course: string }
-  | { page: "practice"; course: string; week: number | "all" }
+  | { page: "practice"; course: string; week: number | "all" | "due" }
   | { page: "quiz"; course: string; scope: number | "all"; n: number; seed: number };
 
 export function parseHash(h = location.hash): Route {
   let m = h.match(/^#\/c\/([\w-]+)\/quiz\/(\d+|all)\/(\d+)\/(\d+)/);
   if (m) return { page: "quiz", course: m[1], scope: m[2] === "all" ? "all" : Number(m[2]), n: Number(m[3]), seed: Number(m[4]) };
-  m = h.match(/^#\/c\/([\w-]+)\/w\/(\d+|all)/);
-  if (m) return { page: "practice", course: m[1], week: m[2] === "all" ? "all" : Number(m[2]) };
+  m = h.match(/^#\/c\/([\w-]+)\/w\/(\d+|all|due)/);
+  if (m) return { page: "practice", course: m[1], week: m[2] === "all" || m[2] === "due" ? m[2] : Number(m[2]) };
   m = h.match(/^#\/c\/([\w-]+)/);
   if (m) return { page: "course", course: m[1] };
   return { page: "home" };

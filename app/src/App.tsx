@@ -2,15 +2,20 @@ import { useMemo, useState } from "react";
 import type React from "react";
 import { Icon, PageHead, Sidebar, TopBar, type NavCourse } from "./Chrome";
 import { useJson, useRoute, useStore } from "./hooks";
+import { useCloud } from "./cloud";
+import { privateCourses, useItems } from "./items";
 import { Practice } from "./Practice";
 import { Quiz } from "./Quiz";
-import { streak, type State } from "./store";
+import { isDue } from "./srs";
+import { streak, today, type State } from "./store";
 import type { Course, Item } from "./types";
 
 export default function App() {
   const route = useRoute();
   const s = useStore();
-  const { data: courses, error } = useJson<Course[]>("./data/courses.json");
+  const { data: publicCourses, error } = useJson<Course[]>("./data/courses.json");
+  const cloud = useCloud();
+  const courses = useMemo(() => (publicCourses ? [...publicCourses, ...privateCourses(cloud.privateItems)] : null), [publicCourses, cloud.privateItems]);
   const course = "course" in route ? courses?.find((c) => c.id === route.course) : undefined;
 
   if (error || !courses) {
@@ -68,7 +73,7 @@ function solvedIn(course: string, s: State) {
 }
 
 function useCourseItems(id: string) {
-  const items = useJson<Item[]>(`./data/${id}.json`).data;
+  const items = useItems(id).data;
   if (items && !courseIds.has(id)) courseIds.set(id, new Set(items.filter((q) => q.kind !== "comprehension_parent").map((q) => q.id)));
   return items;
 }
@@ -77,7 +82,7 @@ function Home({ courses, s }: { courses: Course[]; s: State }) {
   const attempts = Object.values(s.attempts);
   const solved = attempts.filter((a) => a.correct).length;
   const firstTry = attempts.filter((a) => a.correct && a.wrong === 0).length;
-  const toRetry = attempts.filter((a) => !a.correct && a.wrong > 0).length;
+  const due = attempts.filter((a) => isDue(a, today())).length;
   const total = courses.reduce((n, c) => n + c.count, 0);
   return (
     <>
@@ -87,7 +92,7 @@ function Home({ courses, s }: { courses: Course[]; s: State }) {
         <div className="stats-row">
           <div className="stat-cell"><span className="sv">{solved}</span><span className="sk">Solved</span><span className="sd">of {total}</span></div>
           <div className="stat-cell"><span className="sv">{attempts.length ? Math.round((100 * firstTry) / attempts.length) : 0}%</span><span className="sk">First-try accuracy</span><span className="sd">{attempts.length} attempted</span></div>
-          <div className="stat-cell"><span className={`sv ${toRetry ? "bad" : ""}`}>{toRetry}</span><span className="sk">To retry</span><span className="sd">answered wrong, not yet solved</span></div>
+          <div className="stat-cell"><span className="sv">{due}</span><span className="sk">Due today</span><span className="sd">spaced review, open a course to start</span></div>
           <div className="stat-cell"><span className="sv">{streak(s.days)}</span><span className="sk">Day streak</span><span className="sd">days in a row</span></div>
         </div>
         <div className="section-h"><h2>Courses</h2></div>
@@ -150,13 +155,14 @@ function CourseView({ course, s }: { course: Course; s: State }) {
     return m;
   }, [items, s]);
   const totals = useMemo(() => {
-    const t = { done: 0, wrong: 0, flagged: 0 };
+    const t = { done: 0, wrong: 0, flagged: 0, due: 0 };
     for (const q of items ?? []) {
       if (q.kind === "comprehension_parent") continue;
       const a = s.attempts[q.id];
       if (a?.correct) t.done++;
       else if (a?.wrong) t.wrong++;
       if (s.flags[q.id]) t.flagged++;
+      if (isDue(a, today())) t.due++;
     }
     return t;
   }, [items, s]);
@@ -176,7 +182,10 @@ function CourseView({ course, s }: { course: Course; s: State }) {
               <span className="status coral"><i />{totals.wrong} to retry</span>
               <span className="status amber"><i />{totals.flagged} bookmarked</span>
             </div>
-            <a className="btn outline" href={`#/c/${course.id}/w/all`} data-testid="practice-all">Practise all weeks →</a>
+            <div className="setup-row">
+              <a className="btn primary" href={`#/c/${course.id}/w/due`} data-testid="review-due" aria-disabled={!totals.due}>Review {totals.due} due</a>
+              <a className="btn outline" href={`#/c/${course.id}/w/all`} data-testid="practice-all">Practise all weeks →</a>
+            </div>
           </section>
           <section className="card mode quiz-setup" aria-label="Timed quiz">
             <strong>{Icon.clock} Timed quiz</strong>

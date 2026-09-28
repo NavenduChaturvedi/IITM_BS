@@ -13,3 +13,5 @@ app/test-results/
 app/playwright-report/
 app/.private-data/
 app/e2e/zz-*.spec.ts
+app/public/pyodide/
+!app/.env.example

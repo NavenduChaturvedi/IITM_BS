@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { fmtTime } from "./hooks";
+import { signIn, signOut, useCloud } from "./cloud";
 
 const sv = (d: React.ReactNode, size = 16) => <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 
@@ -9,6 +10,7 @@ export const Icon = {
   x: sv(<path d="M6 6l12 12M18 6L6 18" />, 18),
   chevron: sv(<path d="M9 6l6 6-6 6" />, 13),
   home: sv(<><path d="M4 11l8-7 8 7" /><path d="M6 10v10h12V10" /></>, 18),
+  logout: sv(<><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 17l-5-5 5-5M5 12h11" /></>, 17),
   book: sv(<><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z" /><path d="M5 16a4 4 0 0 1 4-4h10" /></>, 18),
   flame: sv(<path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.4 2-4.4.3 1.4 1.1 2.4 2 2.4 0-2.8.4-5 1-7.5z" />, 14),
   clock: sv(<><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>, 14),
@@ -90,6 +92,7 @@ export function Sidebar({ courses, active }: { courses: NavCourse[]; active: str
         ))}
       </nav>
       <div className="side-spacer" />
+      <Account />
       <p className="side-foot">Original questions · answers computed and independently re-solved.</p>
     </>
   );
@@ -175,5 +178,53 @@ export function Shortcuts({ quiz }: { quiz?: boolean }) {
       <summary>Keyboard shortcuts</summary>
       <dl>{rows.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl>
     </details>
+  );
+}
+
+/** Sidebar account box: email sign-in link and sync state (a plain note when Supabase is not configured). */
+function Account() {
+  const c = useCloud();
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (!c.enabled) return <p className="account-note">Progress is saved in this browser.</p>;
+  if (!c.ready) return <div className="account"><span className="muted-dark">Loading account…</span></div>;
+  if (!c.user) {
+    if (sent) {
+      return (
+        <div className="account">
+          <span className="acc-name">Check your email</span>
+          <span className="muted-dark">We sent a sign-in link to {sent}. Open it in this browser.</span>
+          <button className="link-dark" onClick={() => setSent(null)}>Use a different email</button>
+        </div>
+      );
+    }
+    return (
+      <form className="account" onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setErr(null);
+        const error = await signIn(email);
+        setBusy(false);
+        if (error) setErr(error); else setSent(email.trim());
+      }}>
+        <span className="acc-name">Sync your progress</span>
+        <input className="field dark" type="email" required placeholder="you@ds.study.iitm.ac.in" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
+        <button className="btn google block" disabled={busy} data-testid="sign-in">{busy ? "Sending…" : "Email me a sign-in link"}</button>
+        {err && <span className="acc-error">{err}</span>}
+      </form>
+    );
+  }
+  const label = { idle: "Signed in", syncing: "Syncing…", synced: "Synced", error: "Sync failed, will retry" }[c.sync];
+  return (
+    <div className="account signed">
+      <span className="avatar" aria-hidden="true">{(c.user.email ?? "?")[0].toUpperCase()}</span>
+      <span className="acc-text">
+        <span className="acc-name" title={c.user.email ?? ""}>{c.user.email}</span>
+        <span className={`acc-sync ${c.sync}`} title={c.error ?? ""}><i />{label}</span>
+      </span>
+      <button className="icon-btn on-dark" onClick={() => signOut()} aria-label="Sign out" title="Sign out">{Icon.logout}</button>
+    </div>
   );
 }
