@@ -66,7 +66,7 @@ export default function App() {
         {courses && route.course && !course && <p className="error">Unknown course “{route.course}”. <a href="#/">All courses</a></p>}
         {course && route.week === undefined && <CourseView course={course} progress={progress} />}
         {course && route.week !== undefined && (
-          <Practice course={course} week={route.week} progress={progress} onAttempt={(id, ok) => setProgress(recordAttempt(id, ok))}
+          <Practice key={`${course.id}/${route.week}`} course={course} week={route.week} progress={progress} onAttempt={(id, ok) => setProgress(recordAttempt(id, ok))}
             onReset={(ids) => { resetProgress(ids); setProgress(loadProgress()); }} />
         )}
       </main>
@@ -138,7 +138,7 @@ function Practice({ course, week, progress, onAttempt, onReset }: {
     return toUnits(inWeek);
   }, [items, week]);
   const shown = useMemo(() => (onlyUnsolved ? units.filter((u) => u.items.some((q) => !progress[q.id]?.correct)) : units), [units, onlyUnsolved]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => setI(0), [week, onlyUnsolved]);
+  useEffect(() => setI(0), [onlyUnsolved]); // course/week changes remount via key
   if (error) return <p className="error">{error}</p>;
   if (!items) return <p className="muted">Loading…</p>;
   const total = units.reduce((n, u) => n + u.items.length, 0);
