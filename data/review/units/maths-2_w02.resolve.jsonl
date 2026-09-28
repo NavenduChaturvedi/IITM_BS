@@ -1,32 +1,15 @@
-{"id": "4db6552fade853ec", "answer": 24, "note": "det scaled by 3 (R1) then by -1 (swap); row-add no effect."}
-{"id": "63a5dc8c37cdabe6", "answer": ["a"], "note": "Two sign flips (swap, negate row) cancel; row-add no effect."}
-{"id": "8c0100d753903aa3", "answer": -18, "note": "R3->-2R3 scales det by -2; row-add no effect."}
-{"id": "462d97ae201b8d89", "answer": -2, "note": "Cramer's rule / direct solve."}
-{"id": "9b3df86a12b73efb", "answer": 0, "note": "Cramer's rule / direct solve."}
-{"id": "4462cd14e27d2120", "answer": ["d"], "note": "z-numerator = A with col3 replaced by b, over det A."}
-{"id": "14c6b4c58ee2d79c", "answer": -0.5000, "note": "A^-1 = adj/det, det=-4."}
-{"id": "36eabdd3d45ccd19", "answer": -2.5000, "note": "Computed via sympy inverse."}
-{"id": "86675c12efcfc282", "answer": ["d"], "note": "Direct 2x2 inverse formula."}
-{"id": "c799f28efe594ce2", "answer": -1, "note": "x = A^{-1}b."}
-{"id": "b447df535ee7dd9f", "answer": -1, "note": "Gaussian elimination solve."}
-{"id": "a2b17597c3eb1465", "answer": 3, "note": "Gaussian elimination solve."}
-{"id": "f1d47d739d7cc257", "answer": 3, "note": "Row rank / rref pivot count is 3."}
-{"id": "fe4e8f7e51bd3095", "answer": ["a", "b", "c"], "note": "d has leading entry not strictly right in row 2."}
-{"id": "184d1793d9c5664e", "answer": ["a"], "note": "Only a has all leading 1s with zeros above/below."}
-{"id": "30731b3af87cf57f", "answer": ["b"], "note": "Computed rref via sympy."}
-{"id": "d4b55bda3787fa6b", "answer": ["b"], "note": "Computed rref via sympy."}
-{"id": "a4c515466898319d", "answer": ["a"], "note": "Identity with rows 2,3 swapped."}
-{"id": "09cf37f1f27de5be", "answer": ["d"], "note": "Identity with row2 = row2-row3."}
-{"id": "02a390bc1e2128ac", "answer": ["c"], "note": "Row1_B - Row1_A = 4*Row3 = [4,8,12]."}
-{"id": "91ec1eb70a3ff4de", "answer": ["a"], "note": "det A = k+6 = 0 and consistent at k=-6."}
-{"id": "a65511505b32cfc3", "answer": ["d"], "note": "det A = 2(k-1)=0 at k=1, augmented rank higher -> no solution."}
-{"id": "89973082317b0f2e", "answer": 0, "note": "Left null vector (1,-1,1); consistency needs c=0."}
-{"id": "496db0fa05510eef", "answer": ["a", "b", "d"], "note": "c has det 0 (singular); others nonzero det."}
-{"id": "97705a31d16b5345", "answer": ["c"], "note": "Only c has nonzero determinant (-6)."}
-{"id": "1e958f0576846315", "answer": ["b", "c"], "note": "Full rank triangular system: unique solution, consistent."}
-{"id": "dc4b97c5a647de94", "answer": ["a", "b"], "note": "Coefficient matrix full rank (3), so unique solution."}
-{"id": "9034c980baa12b6e", "answer": ["b"], "note": "REF not unique (P false); Ax=0 always has trivial solution (Q true)."}
-{"id": "5ee479067ddefaf3", "answer": ["c"], "note": "Both true: trivial solution always exists; nonunique solutions imply det=0."}
-{"id": "3d2bcd13920bcbb4", "answer": 4, "note": "det A = a-4 = 0."}
-{"id": "e136f3b744dcdfac", "answer": 1, "note": "Consistency via left null vector (-1,-1,1): b=1."}
-{"id": "740fa4e650eb3b75", "answer": ["b"], "note": "rank A = 2 < 3 vars, consistent: infinitely many, one free variable."}
+{"id": "4db6552fade853ec", "answer": 24, "note": "det scales by 3 (row scale) x -1 (swap) = -3; -8*-3=24"}
+{"id": "63a5dc8c37cdabe6", "answer": ["a"], "note": "two swaps/scales cancel: (-1)(-1)=1, det unchanged = 6"}
+{"id": "8c0100d753903aa3", "answer": -18, "note": "scale factor -2, row-add no effect: 9*-2=-18"}
+{"id": "462d97ae201b8d89", "answer": -2, "note": "Cramer's rule solve: x=-2, y=-1/2"}
+{"id": "14c6b4c58ee2d79c", "answer": -0.50, "note": "A^-1 (1,2) entry = -1/2"}
+{"id": "86675c12efcfc282", "answer": ["d"], "note": "computed inverse matches option d exactly"}
+{"id": "fe4e8f7e51bd3095", "answer": ["a", "b", "c"], "note": "a,b,c have increasing pivot cols, zeros below; d does not"}
+{"id": "184d1793d9c5664e", "answer": ["a"], "note": "only a has pivots=1 with zeros above/below each pivot"}
+{"id": "a4c515466898319d", "answer": ["a"], "note": "identity with rows 2,3 swapped"}
+{"id": "91ec1eb70a3ff4de", "answer": ["a"], "note": "det(k)=k+6=0 at k=-6, and rank checks confirm consistency"}
+{"id": "6f29b0dbfa9db078", "answer": 4, "note": "elimination gives consistency condition c=4"}
+{"id": "5ee479067ddefaf3", "answer": ["c"], "note": "both P (trivial sol) and Q (singular if non-unique) are true"}
+{"id": "3d2bcd13920bcbb4", "answer": 4, "note": "det of coeff matrix = a-4, zero at a=4"}
+{"id": "e136f3b744dcdfac", "answer": 8, "note": "consistency of reduced system requires b=8"}
+{"id": "740fa4e650eb3b75", "answer": ["e"], "note": "rank 2 of 3 unknowns: infinitely many, one free variable"}

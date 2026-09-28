@@ -12,7 +12,7 @@ import random
 import sympy as sp
 
 from scripts.gen.lib import comprehension, mat, mcq, mcq_fixed, msq, nat, pick
-from scripts.gen.maths2._util import PQ_OPTIONS, fmt, lin_tex, meta, rmat, rvec, truth_label
+from scripts.gen.maths2._util import pq_topics, PQ_OPTIONS, fmt, lin_tex, meta, rmat, rvec, truth_label
 
 W = 4
 
@@ -276,7 +276,13 @@ def dim_space(rng):
     stem = f"What is the dimension of the vector space of all {desc}?"
     m = meta(W, "dimension", "dimension of matrix and polynomial spaces", "m2w4-dim-space", "medium", conf="inferred",
              hint="Count free parameters after imposing the conditions (each independent linear condition removes one).",
-             expl=f"Writing a general element and imposing the conditions leaves {d} free parameters (computed as ambient dimension minus the rank of the constraint system).")
+             expl={"sym": f"A symmetric $3 \\times 3$ matrix is fixed by its 3 diagonal and 3 above-diagonal entries: {d} parameters.",
+                   "upper": f"An upper triangular $3 \\times 3$ matrix has 3 + 2 + 1 free entries: {d}.",
+                   "trace": f"9 entries with one linear condition $a_{{11}} + a_{{22}} + a_{{33}} = 0$: $9 - 1 = {d}$.",
+                   "skew": f"$A^T = -A$ forces a zero diagonal and $a_{{ji}} = -a_{{ij}}$, leaving the 3 above-diagonal entries: {d}.",
+                   "symtrace": f"$\\begin{{pmatrix}} a & b \\\\ b & -a \\end{{pmatrix}}$: {d} parameters.",
+                   "p1": f"$P_3$ has dimension 4 and $p(1) = 0$ is one linear condition: $4 - 1 = {d}$.",
+                   "p00": f"$P_4$ has dimension 5 and $p(0) = p'(0) = 0$ kill the constant and $x$ terms: $5 - 2 = {d}$."}[kind])
     return nat(m, stem, d)
 
 
@@ -394,8 +400,9 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in THEORY if s[1] == want[0] and s not in _USED])
     q = rng.choice([s for s in THEORY if s[1] == want[1] and s is not p and s not in _USED])
     _USED.extend([p, q])
+    tp = pq_topics(W, THEORY, p, q)
     stem = f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?"
-    m = meta(W, "basis", "theory of basis, dimension and rank", "m2w4-theory-pq", diff, conf="inferred", source="independent_solve_match",
+    m = meta(W, tp, "theory of basis, dimension and rank", "m2w4-theory-pq", diff, conf="inferred", source="independent_solve_match",
              hint="Recall: all bases have the same size; rank <= min(rows, columns).",
              expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, stem, PQ_OPTIONS, truth_label(p[1], q[1]))

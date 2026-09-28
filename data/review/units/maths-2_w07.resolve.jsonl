@@ -1,32 +1,15 @@
-{"id": "82fba558cc2eb176", "answer": 5.099, "note": "sqrt(26) via M=[[2,-1],[-1,2]]"}
-{"id": "38df8ff9a8bd2ab2", "answer": 7.9373, "note": "sqrt(63) via M=[[1,-1],[-1,4]]"}
 {"id": "d2a40d4330be0bf8", "answer": 122.9515, "note": "acos(dot/|u||v|) in degrees"}
-{"id": "8cdda30115625cef", "answer": 97.7317, "note": "acos(dot/|u||v|) in degrees"}
-{"id": "47f6b4683091d629", "answer": 4, "note": "u^T M v with M=[[2,2],[2,3]]"}
 {"id": "d78f340ea9da4cbc", "answer": 4, "note": "similar matrices: det(B)=det(A)=4"}
-{"id": "0518143d8bb1164e", "answer": 7, "note": "similar matrices: tr(B)=tr(A)=7"}
-{"id": "c2b82eb1d514c658", "answer": 4, "note": "eigenvalues 4,-1; larger=4"}
 {"id": "e79c357ece1e71e3", "answer": 2, "note": "rank(coeff)=2, consistent; dim=4-2=2"}
-{"id": "43d55b7a29a0d234", "answer": 2, "note": "Ax+b, x=(3,-2): component2=2"}
-{"id": "ec171b88daa88856", "answer": 41, "note": "16+9+2*8=41"}
 {"id": "81e72667521299c8", "answer": ["c"], "note": "rank(A)=2, only c is 3x3 rank2"}
 {"id": "66183899193edade", "answer": ["c"], "note": "rank(A)=1, only c is 3x3 rank1"}
 {"id": "3d138b7339099256", "answer": ["a"], "note": "A: tr=5,det=0 distinct eig; a matches"}
 {"id": "d73d073d7f6ab8ff", "answer": ["d"], "note": "A: tr=6,det=8 distinct eig; d matches"}
 {"id": "2d8543d51f0619ec", "answer": ["a"], "note": "M=[[3,-1],[-1,1]] PD; b,d not PD, c not bilinear"}
-{"id": "893f4eccfa4df6dd", "answer": ["a"], "note": "M=[[1,0],[0,2]] PD; b not PD; c,d asymmetric/not PD"}
-{"id": "4c95f530fb9bfba6", "answer": ["d"], "note": "particular soln (-2,2,-2)+null space span"}
-{"id": "351af1b88a938857", "answer": ["c"], "note": "plane with nonzero constant, not through origin"}
 {"id": "9fcb947c187cf803", "answer": ["a"], "note": "P true (rank determines equivalence); Q false"}
-{"id": "58798fcf818fbd13", "answer": ["b"], "note": "P false (line not through origin); Q=Cauchy-Schwarz true"}
-{"id": "630a117c3e97a8b2", "answer": ["b"], "note": "dot product = 0, right angle"}
-{"id": "5b08119b778d5dab", "answer": ["a"], "note": "upper triangular, eigenvalues=diagonal 3,4"}
 {"id": "be696721a5609375", "answer": ["c", "d"], "note": "similar matrices share trace and rank, not eigenvectors"}
 {"id": "a660725972f7cec8", "answer": ["c", "d"], "note": "similar matrices share rank and det"}
 {"id": "1be7260845c55614", "answer": ["a", "d"], "note": "rank(A)=2; a,d rank2 match, b rank1,c rank3"}
-{"id": "edf9e126414022b2", "answer": ["a", "d"], "note": "rank(A)=2; a,d rank2 match, b rank3,c rank1"}
-{"id": "c2bcce36a5e72f8d", "answer": ["a", "c"], "note": "a,c symmetric PD; b PSD only; d asymmetric formula"}
-{"id": "0edfaa37cca51d10", "answer": ["c", "d"], "note": "c,d symmetric PD; a not PD; b not PD"}
 {"id": "ed64906bd726f29c", "answer": -8, "note": "u^T M v, M=[[2,-2],[-2,3]]"}
 {"id": "82a54d60aa289298", "answer": 3.4641, "note": "sqrt(<u,u>)=sqrt(12)"}
 {"id": "ace684c505a05d5a", "answer": -0.8165, "note": "cos = -8/sqrt(12*8)"}

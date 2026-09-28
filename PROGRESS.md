@@ -14,8 +14,10 @@
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
 | Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
 |---|---|---|---|---|---|
-| maths-2 (BSMA1003) | 350 | 349 | 349 | 3 | 1,2,3,4,5,6,7,8,9,10,11 |
-| stats-2 (BSMA1004) | 350 | 0 | 0 | 0 | - |
+| dbms (BSCS2001) | 180 | 0 | 0 | 0 | - |
+| mad-1 (BSCS2003) | 180 | 0 | 0 | 0 | - |
+| maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
+| stats-2 (BSMA1004) | 180 | 0 | 0 | 0 | - |
 <!-- COUNTS:END -->
 
 ## Cost ledger (estimates, USD)

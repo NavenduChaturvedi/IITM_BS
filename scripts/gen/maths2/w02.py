@@ -13,7 +13,7 @@ import random
 import sympy as sp
 
 from scripts.gen.lib import comprehension, mat, mcq, mcq_fixed, msq, nat, pick
-from scripts.gen.maths2._util import (PQ_OPTIONS, apply_op, dollars, fmt, is_ref, is_rref, meta, nonsingular, rmat, row_op_tex,
+from scripts.gen.maths2._util import (pq_topics, PQ_OPTIONS, apply_op, dollars, fmt, is_ref, is_rref, meta, nonsingular, rmat, row_op_tex,
                                       rvec, system_tex, truth_label)
 
 W = 2
@@ -280,6 +280,8 @@ def consistency_b(rng):
         if A.rank() == 2:
             break
     b1, b2 = rng.randint(-6, 6), rng.randint(-6, 6)
+    while b1 == 0 and b2 == 0:  # b = (0, 0, c) would make c = 0 guessable (QA loop 1)
+        b1, b2 = rng.randint(-6, 6), rng.randint(-6, 6)
     bb = sp.Matrix([b1, b2, c])
     sol = sp.solve(sp.Eq(c, a1 * b1 + a2 * b2), c)[0]
     assert A.row_join(bb.subs(c, sol)).rank() == 2 and A.row_join(bb.subs(c, sol + 1)).rank() == 3
@@ -368,8 +370,9 @@ def theory_pq(rng, diff="medium"):
     want = rng.choice([(True, False), (False, True), (True, True), (False, False)])
     p = rng.choice([s for s in THEORY if s[1] == want[0]])
     q = rng.choice([s for s in THEORY if s[1] == want[1] and s is not p])
+    tp = pq_topics(W, THEORY, p, q)
     stem = f"Let $A$ be an $n \\times n$ real matrix unless stated otherwise.\n\n- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?"
-    m = meta(W, "system-solution-types", "theory of linear systems", "m2w2-theory-pq", diff, conf="inferred", source="independent_solve_match",
+    m = meta(W, tp, "theory of linear systems", "m2w2-theory-pq", diff, conf="inferred", source="independent_solve_match",
              hint="Test each statement against a small example (b = 0, a 2 x 3 system, ...).",
              expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, stem, PQ_OPTIONS, truth_label(p[1], q[1]))

@@ -7,3 +7,5 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T15:02:41,maths-2,6,169221e266bedfb2,m2w6-mat-basis-mcq,options a and d have the same content but different keys
 2026-09-28T15:08:26,maths-2,8,5935221114e01b3c,m2w8-orth-matrix,dedupe: identical to an earlier item in this unit
 2026-09-28T15:11:09,maths-2,9,ae7e33f055a46540,m2w9-limit-mcq,dedupe: identical to an earlier item in this unit
+2026-09-28T16:36:28,maths-2,8,5935221114e01b3c,m2w8-orth-matrix,dedupe: identical to an earlier item in this unit
+2026-09-28T16:36:32,maths-2,9,ae7e33f055a46540,m2w9-limit-mcq,dedupe: identical to an earlier item in this unit

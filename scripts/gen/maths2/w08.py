@@ -14,7 +14,7 @@ import random
 import sympy as sp
 
 from scripts.gen.lib import comprehension, mat, mcq, mcq_fixed, msq, nat, pick
-from scripts.gen.maths2._util import PQ_OPTIONS, fmt, meta, rmat, rvec, truth_label
+from scripts.gen.maths2._util import pq_topics, PQ_OPTIONS, fmt, meta, rmat, rvec, truth_label
 
 W = 8
 
@@ -352,8 +352,9 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in THEORY if s[1] == want[0] and s not in _USED])
     q = rng.choice([s for s in THEORY if s[1] == want[1] and s is not p and s not in _USED])
     _USED.extend([p, q])
+    tp = pq_topics(W, THEORY, p, q)
     stem = f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?"
-    m = meta(W, "orthogonality", "theory of orthogonality", "m2w8-theory-pq", diff, conf="inferred", source="independent_solve_match",
+    m = meta(W, tp, "theory of orthogonality", "m2w8-theory-pq", diff, conf="inferred", source="independent_solve_match",
              hint="Test each claim on a 2 x 2 example.", expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, stem, PQ_OPTIONS, truth_label(p[1], q[1]))
 

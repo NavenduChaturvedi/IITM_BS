@@ -17,7 +17,7 @@ import random
 import sympy as sp
 
 from scripts.gen.lib import comprehension, mat, mcq, mcq_fixed, msq, nat, pick
-from scripts.gen.maths2._util import PQ_OPTIONS, fmt, meta, truth_label
+from scripts.gen.maths2._util import pq_topics, PQ_OPTIONS, fmt, meta, truth_label
 
 W = 11
 x, y, z, h, r, th = sp.symbols("x y z h r theta", real=True)
@@ -252,7 +252,7 @@ def classify3(rng):
     stem = f"$(0, 0, 0)$ is a critical point of $f(x, y, z) = {L(f)}$. Classify it using the Hessian."
     m = meta(W, "second-derivative-test", "extrema of f(x, y, z)", "m2w11-classify3", "hard",
              hint="All Hessian eigenvalues > 0: min; all < 0: max; mixed signs: saddle.",
-             expl=f"$H = {mat(H)}$ with eigenvalues ${', '.join(f'{e:.2f}' for e in evs)}$: {cls.lower()}.")
+             expl=f"$H = {mat(H)}$ with eigenvalues ${', '.join(L(e) for e in sorted(H.eigenvals(multiple=True), key=float))}$: {cls.lower()}.")
     return mcq_fixed(m, stem, CLASS, cls)
 
 
@@ -379,8 +379,9 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in THEORY if s[1] == want[0] and s not in _USED])
     q = rng.choice([s for s in THEORY if s[1] == want[1] and s is not p and s not in _USED])
     _USED.extend([p, q])
+    tp = pq_topics(W, THEORY, p, q)
     stem = f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?"
-    m = meta(W, "differentiability", "theory: Hessian, extrema, differentiability", "m2w11-theory-pq", diff, conf="inferred", source="independent_solve_match",
+    m = meta(W, tp, "theory: Hessian, extrema, differentiability", "m2w11-theory-pq", diff, conf="inferred", source="independent_solve_match",
              hint="Recall the counterexamples at the origin and the D test.", expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, stem, PQ_OPTIONS, truth_label(p[1], q[1]))
 

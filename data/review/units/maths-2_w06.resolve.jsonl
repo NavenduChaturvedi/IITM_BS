@@ -1,31 +1,14 @@
 {"id": "f481489f14b4bc49", "answer": 4, "note": "Computed [T]_B via B^{-1}[T(b_j)] for basis vectors."}
 {"id": "4339b2195c52cf84", "answer": 13, "note": "Computed [T]_B, entry (1,2)."}
 {"id": "4282d444dd8d1294", "answer": 0, "note": "Diff matrix is superdiagonal; (4,3) entry is 0."}
-{"id": "cbaf8e649625827f", "answer": 3, "note": "v=B*[1,1]=(-3,5); [v]_C=(-2,3); coord2=3."}
 {"id": "fc1eae0f5b33049d", "answer": 1, "note": "rank(A)=2, dim ker = 3-2 = 1."}
-{"id": "ede7460b65592118", "answer": 1, "note": "rank(A)=3, dim ker = 4-3 = 1."}
-{"id": "1237fb8add5b7704", "answer": 2, "note": "rank(A)=2."}
-{"id": "ae97382f03aa4a29", "answer": -2, "note": "Solved 3x-2y=2, 2x-y=0 -> x=-2."}
-{"id": "fa60a02b7743c8ba", "answer": -5, "note": "Solved x-2y=-5, -x+3y=5 -> x=-5."}
-{"id": "31ed5c0c77054f36", "answer": 0, "note": "det = -2k = 0 => k=0."}
-{"id": "55a02a277d3b5824", "answer": 0, "note": "Nullspace (1,0,2) after scaling; a=0."}
 {"id": "b5e391728aca49e1", "answer": ["c"], "note": "Nullspace scaled = (-1,2,2)."}
 {"id": "86dbc0fc8fc23d02", "answer": ["c"], "note": "Nullspace basis = {(6,9,1,0),(0,1,0,1)}."}
 {"id": "41ed76eae098be0a", "answer": ["c"], "note": "Pivot columns (original) = (8,4,2),(9,5,1)."}
-{"id": "0e07047f8eecf96d", "answer": ["b"], "note": "Pivot columns (original) = (-6,-8,0),(-1,-10,-2)."}
 {"id": "bc64a35868ef27d7", "answer": ["c"], "note": "rank=2=codomain dim (onto); ker dim=1 (not 1-1)."}
-{"id": "6beb78dde25664e4", "answer": ["b"], "note": "rank=2=domain dim (1-1); rank<3 codomain (not onto)."}
 {"id": "eb9a15aa03dc6c90", "answer": ["c"], "note": "Inverse matrix gives T^{-1}(x,y)=(x+y,2x+y)."}
-{"id": "169221e266bedfb2", "answer": ["d"], "note": "[T]_B = [[-1,-11],[2,8]]."}
 {"id": "2e837140aa830ac4", "answer": ["b"], "note": "P false (matrix depends on basis); Q true."}
-{"id": "ff475a1b759f2267", "answer": ["a"], "note": "P true (reordering permutes matrix); Q false (rank<=3<4)."}
-{"id": "a2e8faa2519539a5", "answer": ["c"], "note": "Kernel: -y=0,3z=0,x free = x-axis."}
-{"id": "b5d05b05b6d47d41", "answer": ["d"], "note": "First coord always 0, rank 2 among rows 2,3 = yz-plane."}
 {"id": "f12f26a5b0204e80", "answer": ["b", "c"], "note": "T(b)=T(c)=(0,0); others nonzero."}
-{"id": "602efb91834e03af", "answer": ["b", "d"], "note": "T(b)=T(d)=(0,0); others nonzero."}
-{"id": "22e8ceb37b62027e", "answer": ["a", "b", "c"], "note": "Augmented rank equals rank(A) for a,b,c; not d."}
-{"id": "178f53f32c18798d", "answer": ["b", "c"], "note": "Augmented rank equals rank(A) for b,c; not a,d."}
-{"id": "caa3a2b9ce0f9e4f", "answer": ["a", "b"], "note": "rank=2 so dim Im=2, dim ker=1; not one-to-one."}
 {"id": "09475739952e0fff", "answer": ["a", "c", "d"], "note": "rank=3 (full): Im=3, ker=0, onto; not ker=3."}
 {"id": "033a598572768e79", "answer": 1, "note": "rank(A)=2, dim ker=3-2=1."}
 {"id": "ca67fb59a3b9b9bf", "answer": ["a"], "note": "Pivot columns (original) = (-7,11,6),(-2,4,2)."}

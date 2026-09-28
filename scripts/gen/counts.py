@@ -11,7 +11,7 @@ from collections import defaultdict
 
 from scripts.verify.common import QUESTIONS, REVIEW, ROOT, load_jsonl
 
-TARGETS = {"maths-2": ("BSMA1003", 350), "stats-2": ("BSMA1004", 350)}
+TARGETS = {"maths-2": ("BSMA1003", 11 * 15), "dbms": ("BSCS2001", 12 * 15), "mad-1": ("BSCS2003", 12 * 15), "stats-2": ("BSMA1004", 12 * 15)}  # 15 per week (D20)
 BEGIN, END = "<!-- COUNTS:BEGIN (scripts/gen/counts.py) -->", "<!-- COUNTS:END -->"
 
 

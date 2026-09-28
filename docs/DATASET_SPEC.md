@@ -1,8 +1,8 @@
 # DATASET SPEC: the original question database (this is job #1)
 
-Goal: hundreds of ORIGINAL, verified questions per course, stored as JSONL against `schema/question.schema.json`, tagged to the official syllabus. Everything is generated. Nothing is extracted from PDFs at runtime. Papers in data/raw are used only to learn style (docs/QUESTION_STYLES.md), never copied.
+Goal: 15 ORIGINAL, verified, exam-relevant questions per course-week (D20), stored as JSONL against `schema/question.schema.json`, tagged to the official syllabus. Everything is generated. Nothing is extracted from PDFs at runtime. Papers in data/raw are used only to learn style (docs/QUESTION_STYLES.md), never copied.
 
-## Targets (per course; quotas per unit = target / number of weeks)
+## Targets (per course; REVISED 2026-09-28 by NV: 15 per week, see D20; the numbers below are the old pre-D20 targets)
 | Course | Code | Weeks | Target | Notes |
 |---|---|---|---|---|
 | Maths 1 | BSMA1001 | 12 | 350 | numeric-heavy; graph algorithms traced by code |
@@ -29,7 +29,7 @@ Goal: hundreds of ORIGINAL, verified questions per course, stored as JSONL again
 Total is roughly 5,000 theory questions plus about 500 code/SQL tasks. Projects (BSCS2003P, BSCS2006P, BSCS2008P, BSMS2001P, BSDA2001P) have no bank. Quality beats count: stop a unit early if verification pass rate falls below 85% and report.
 
 ## Unit of work
-One unit = (course, week). Produce the week's quota in ONE batch of about 25, then verify, then commit. Never hold more than one unit unsaved.
+One unit = (course, week). Generate a pool of about 30, keep the 15 most exam-relevant (scripts/gen/select.py), blind-verify those 15, then commit. Never hold more than one unit unsaved.
 
 ## Per-unit recipe
 1. Read the week's official title and outcomes from `syllabus/official_syllabus.json`. Expand into 6-10 concrete sub-topics (mark `syllabus_confidence: "official" | "inferred"`).
@@ -49,9 +49,9 @@ One unit = (course, week). Produce the week's quota in ONE batch of about 25, th
 - Per course (CHECKPOINT D, NV, ~15 min on phone): review 20 random items (review.html). Need at least 90% acceptable (correct answer, clear stem, right topic). Fail -> fix generator instructions for that course, regenerate, max 3 loops.
 - Sentinel/edge items (limits, DNE, non-differentiable) get extra scrutiny: each needs a computed or proved justification in the explanation.
 
-## Course order
-1. BSMA1003 Maths 2, BSMA1004 Stats 2 (NV has real papers for style).
-2. BSCS2001 DBMS (+ SQL tasks), BSCS2003 MAD I, BSCS2002 PDSA (NV's next terms).
+## Course order (REVISED 2026-09-28, D21)
+1. BSMA1003 Maths 2 (done), then BSCS2001 DBMS (+ SQL tasks), BSCS2003 MAD I.
+2. BSMA1004 Stats 2, BSCS2002 PDSA.
 3. BSMA1001 Maths 1, BSMA1002 Stats 1, BSCS1002 Python, BSCS1001 Computational Thinking.
 4. BSCS2005 Java, BSSE2001 System Commands, BSCS2004 MLF, BSCS2007 MLT, BSCS2008 MLP.
 5. BSCS2006 MAD II, BSMS2001 BDM, BSMS2002 Business Analytics, BSDA2001 Intro DL and GenAI.

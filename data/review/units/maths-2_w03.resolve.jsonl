@@ -1,32 +1,15 @@
-{"id": "6b85bbe7b8166df0", "answer": ["d"], "note": "only d is homogeneous linear eq"}
 {"id": "e3ece799a69864bc", "answer": ["d"], "note": "two homogeneous linear eqs, contains 0"}
 {"id": "a7c94bfb506182e2", "answer": ["a"], "note": "trace 0 is linear homogeneous condition"}
 {"id": "b37dd7bda23cd94c", "answer": ["b", "c", "d"], "note": "homogeneous linear; a is affine"}
 {"id": "de7c77ebac9b4e79", "answer": ["a"], "note": "only homogeneous linear condition"}
-{"id": "8b25cd727ead5bb6", "answer": ["a"], "note": "commutativity fails: u+v != v+u under oplus"}
-{"id": "34b719d89fe3335e", "answer": ["b"], "note": "(k+l)u != ku+lu since second coord not scaled"}
 {"id": "243ba9c9f6f045f7", "answer": 3, "note": "solve au+bv=target"}
-{"id": "14d3802bacd32d48", "answer": -3, "note": "solve au+bv+cw=target"}
-{"id": "b574160533aab3db", "answer": ["a"], "note": "s=2,t=1 gives (-1,7,-1)"}
-{"id": "54d031187707b261", "answer": ["c"], "note": "s=-2,t=2 gives (-10,4,-2)"}
 {"id": "21881ebf83bf9b20", "answer": 0, "note": "solve for s,t then c=-2s+2t=0"}
 {"id": "caeddadbf93b5a86", "answer": 2, "note": "det=0 => k=2"}
 {"id": "b30997cfeba25e26", "answer": 18, "note": "det=0 => k=18"}
-{"id": "96470ee315fd3583", "answer": 1, "note": "cubic has only 1 real root k=1"}
 {"id": "17109b804e622e8d", "answer": -2, "note": "alpha=1,beta=-3, sum=-2"}
-{"id": "b2b4d7082a4fb261", "answer": 2, "note": "rank of 3x4 matrix is 2"}
-{"id": "9d5f2c1742a168bf", "answer": 3, "note": "rank of 3x4 matrix is 3"}
-{"id": "b3876e34fdaf773c", "answer": 3, "note": "match coefficients, a=3"}
-{"id": "8c3302bca66523c5", "answer": 2, "note": "solve linear system, beta=2"}
-{"id": "4a1eb0893cf0b32d", "answer": ["b"], "note": "rank 3 of 3 vectors, others dependent"}
-{"id": "bc76c35ea417c15a", "answer": ["b"], "note": "rank 2 of 2 vectors, others dependent"}
 {"id": "2d03ac62f43be002", "answer": ["b"], "note": "rank 3 of 3, others dependent"}
-{"id": "4ddd640f7905f532", "answer": ["a"], "note": "rank 3 of 3, others dependent"}
-{"id": "b70916833e04c0e4", "answer": ["a", "b"], "note": "rank{v1,v2,v3}=2, both v3 and v1 in span of other two"}
-{"id": "a5f62f5faa7138b0", "answer": ["b", "c", "d"], "note": "rank overall=2, v1v2 indep, v3 and v1 both in spans"}
 {"id": "a6ba7f367e6ad990", "answer": ["b"], "note": "P false (deg-2 polys not closed under +); Q true (subset theorem)"}
 {"id": "aff18c9574b009e1", "answer": ["b"], "note": "P false (counterexample w=u); Q true (0 vector => dependent)"}
-{"id": "3127143b2129a966", "answer": ["a"], "note": "only homogeneous linear system"}
 {"id": "920e505278435914", "answer": -1, "note": "det=a+1=0 => a=-1"}
 {"id": "f38d4bb3af0ab382", "answer": -1, "note": "solve lam*u1+mu*u2=u3 at a=-1"}
 {"id": "e9873c874b06e508", "answer": ["e"], "note": "rank=2 homogeneous span => plane through origin"}

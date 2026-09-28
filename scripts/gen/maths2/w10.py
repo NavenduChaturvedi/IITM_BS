@@ -13,7 +13,7 @@ import random
 import sympy as sp
 
 from scripts.gen.lib import comprehension, mcq, mcq_fixed, msq, nat, pick
-from scripts.gen.maths2._util import PQ_OPTIONS, fmt, meta, truth_label
+from scripts.gen.maths2._util import pq_topics, PQ_OPTIONS, fmt, meta, truth_label
 
 W = 10
 x, y, z = sp.symbols("x y z", real=True)
@@ -36,6 +36,14 @@ def grad(f, a, b):
 
 def vt(v) -> str:
     return "(" + ", ".join(L(sp.radsimp(sp.nsimplify(c))) for c in v) + ")"
+
+
+def uvt(w) -> str:
+    """Unit vector along integer w written as (1/sqrt(n)) (a, b) instead of radicals in each entry (QA loop 1)."""
+    n2 = sum(c ** 2 for c in w)
+    r = sp.sqrt(n2)
+    pref = f"\\tfrac{{1}}{{{L(r)}}}" if r.is_integer else f"\\tfrac{{1}}{{\\sqrt{{{n2}}}}}"
+    return pref + "(" + ", ".join(L(c) for c in w) + ")"
 
 
 def f_and_point(rng):
@@ -61,9 +69,9 @@ def max_rate(rng, diff, sign=1):
 
 def steepest_dir(rng, diff, ascent=True):
     f, a, b, g = f_and_point(rng)
-    u = (g if ascent else -g) / g.norm()
-    good = f"${vt(u)}$"
-    wrong = [f"${vt(-u)}$", f"${vt(g if ascent else -g)}$", f"${vt(sp.Matrix([u[1], u[0]]))}$", f"${vt(sp.Matrix([-u[1], u[0]]))}$"]
+    w = g if ascent else -g
+    good = f"${uvt(w)}$"
+    wrong = [f"${uvt(-w)}$", f"${vt(w)}$", f"${uvt([w[1], w[0]])}$", f"${uvt([-w[1], w[0]])}$"]
     stem = f"Let $f(x, y) = {L(f)}$. In which unit direction does $f$ {'increase' if ascent else 'decrease'} most rapidly at $({a}, {b})$?"
     m = meta(W, "steepest-ascent-descent", "direction of steepest ascent/descent", f"m2w10-steepest-{'up' if ascent else 'down'}", diff,
              trap="the un-normalised gradient is offered; the question asks for a UNIT vector" if ascent else "descent is along MINUS the gradient",
@@ -74,9 +82,8 @@ def steepest_dir(rng, diff, ascent=True):
 
 def zero_dirs(rng):
     f, a, b, g = f_and_point(rng)
-    u = sp.Matrix([-g[1], g[0]]) / g.norm()
-    good = f"$\\pm{vt(u)}$"
-    wrong = [f"$\\pm{vt(g / g.norm())}$", f"$\\pm{vt(sp.Matrix([g[1], g[0]]) / g.norm())}$", "No such direction exists", f"$\\pm{vt(sp.Matrix([1, 0]))}$"]
+    good = f"$\\pm{uvt([-g[1], g[0]])}$"
+    wrong = [f"$\\pm{uvt(g)}$", f"$\\pm{uvt([g[1], g[0]])}$", "No such direction exists", "$\\pm(1, 0)$"]
     stem = f"Let $f(x, y) = {L(f)}$. Along which unit directions is the rate of change of $f$ at $({a}, {b})$ zero?"
     m = meta(W, "steepest-ascent-descent", "directions of zero change", "m2w10-zero-dirs", "hard", conf="inferred", trap="perpendicular to the gradient, not along it",
              hint="D_u f = grad f . u = 0: u must be perpendicular to the gradient.",
@@ -258,10 +265,10 @@ def ascent_msq(rng, diff):
     n = g.norm()
     facts = [
         (f"The maximum rate of increase of $f$ at $({a}, {b})$ is ${L(n)}$", True),
-        (f"$f$ increases fastest at $({a}, {b})$ in the direction ${vt(g / n)}$", True),
-        (f"$f$ decreases fastest at $({a}, {b})$ in the direction ${vt(g / n)}$", False),
-        (f"The rate of change of $f$ at $({a}, {b})$ in the direction ${vt(sp.Matrix([-g[1], g[0]]) / n)}$ is $0$", True),
-        (f"The minimum rate of change of $f$ at $({a}, {b})$ is $0$", False),
+        (f"$f$ increases fastest at $({a}, {b})$ in the direction ${uvt(g)}$", True),
+        (f"$f$ decreases fastest at $({a}, {b})$ in the direction ${uvt(g)}$", False),
+        (f"The rate of change of $f$ at $({a}, {b})$ in the direction ${uvt([-g[1], g[0]])}$ is $0$", True),
+        (f"The smallest value of the directional derivative $D_u f({a}, {b})$ over unit vectors $u$ is $0$", False),
         (f"The maximum rate of increase of $f$ at $({a}, {b})$ is ${L(abs(g[0]) + abs(g[1]))}$", abs(g[0]) + abs(g[1]) == n),
     ]
     opts = rng.sample(facts, 4)
@@ -311,8 +318,9 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in THEORY if s[1] == want[0] and s not in _USED])
     q = rng.choice([s for s in THEORY if s[1] == want[1] and s is not p and s not in _USED])
     _USED.extend([p, q])
+    tp = pq_topics(W, THEORY, p, q)
     stem = f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?"
-    m = meta(W, "steepest-ascent-descent", "theory: gradients, tangents, critical points", "m2w10-theory-pq", diff, conf="inferred", source="independent_solve_match",
+    m = meta(W, tp, "theory: gradients, tangents, critical points", "m2w10-theory-pq", diff, conf="inferred", source="independent_solve_match",
              hint="grad f . u = |grad f| cos(theta) explains most of these.", expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, stem, PQ_OPTIONS, truth_label(p[1], q[1]))
 

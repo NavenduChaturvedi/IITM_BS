@@ -154,3 +154,17 @@ def test_identical_items_keep_first(sandbox):
     assert unit.finalize("demo", 1, force=True) == 0
     out = load_jsonl(sandbox / "questions" / "demo.jsonl")
     assert len(out) == 5 and len({q["id"] for q in out}) == 5
+
+
+def test_select_keeps_n_with_group_and_caps():
+    from scripts.gen.select import select
+    from scripts.gen.maths2 import w03
+
+    pool = w03.generate(random.Random("maths-2:3"))
+    s = select(pool, "maths-2", 15)
+    ans = [q for q in s if q["kind"] != "comprehension_parent"]
+    assert len(ans) == 15
+    parents = [q for q in s if q["kind"] == "comprehension_parent"]
+    assert len(parents) == 1 and all(q["parent_id"] == parents[0]["id"] for q in ans if q.get("parent_id"))
+    assert sum(q["difficulty"] == "hard" for q in ans) <= 3
+    assert select(pool, "maths-2", 15) == s  # deterministic

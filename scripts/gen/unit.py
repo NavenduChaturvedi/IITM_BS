@@ -21,6 +21,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from scripts.gen.select import select
 from scripts.verify.common import INTERIM, QUESTIONS, REVIEW, SCHEMA, load_jsonl, write_jsonl
 from scripts.verify.dedupe import find_duplicates
 from scripts.verify.originality import Corpus
@@ -29,7 +30,8 @@ from scripts.verify.runners import katex_check
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validate_questions import check_items  # noqa: E402
 
-UNITS = REVIEW / "units"  # committed: candidates, blind view and re-solve answers are the audit trail
+UNITS = REVIEW / "units"
+PER_WEEK = 15  # answerable items kept per unit after relevance selection (NV, 2026-09-28)  # committed: candidates, blind view and re-solve answers are the audit trail
 PASS_MIN = 0.85
 TARGET_FORMAT = {"mcq": 0.40, "msq": 0.20, "nat": 0.30, "child": 0.10}
 TARGET_DIFF = {"easy": 0.35, "medium": 0.45, "hard": 0.20}
@@ -44,7 +46,7 @@ def rel(p: Path) -> str:
 
 def paths(course: str, week: int) -> dict[str, Path]:
     stem = f"{course}_w{week:02d}"
-    return {k: UNITS / f"{stem}.{k}.jsonl" for k in ("candidates", "blind", "resolve")}
+    return {k: UNITS / f"{stem}.{k}.jsonl" for k in ("pool", "candidates", "blind", "resolve")}
 
 
 def mix(items: list[dict]) -> tuple[dict, dict, int]:
@@ -65,17 +67,19 @@ def blind_view(q: dict, parents: dict) -> dict:
     return v
 
 
-def build(course: str, week: int, seed: int | None = None) -> int:
+def build(course: str, week: int, seed: int | None = None, n: int = PER_WEEK) -> int:
     mod = importlib.import_module(f"scripts.gen.{course.replace('-', '')}.w{week:02d}")
     rng = random.Random(seed if seed is not None else f"{course}:{week}")
-    items = mod.generate(rng)
+    pool = mod.generate(rng)
     p = paths(course, week)
+    write_jsonl(p["pool"], pool)
+    items = select(pool, course, n) if n else pool  # keep the n most exam-relevant (D20)
     write_jsonl(p["candidates"], items)
     parents = {q["id"]: q for q in items if q["kind"] == "comprehension_parent"}
     blind = [blind_view(q, parents) for q in items if q["kind"] != "comprehension_parent"]
     write_jsonl(p["blind"], blind)
     fmt, diff, traps = mix(items)
-    print(f"built {len(items)} items ({len(blind)} answerable) -> {rel(p['candidates'])}")
+    print(f"built pool of {len(pool)}; kept {len(items)} items ({len(blind)} answerable) -> {rel(p['candidates'])}")
     print(f"format {fmt} target {TARGET_FORMAT}")
     print(f"difficulty {diff} target {TARGET_DIFF}")
     print(f"traps {traps}/{len(blind)} (target ~1/3)")
@@ -255,9 +259,10 @@ def main(argv=None) -> int:
     ap.add_argument("course")
     ap.add_argument("week", type=int)
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--n", type=int, default=PER_WEEK, help="answerable items to keep (0 = keep the whole pool)")
     ap.add_argument("--force", action="store_true", help="append even below the 85%% pass gate (log why in PROGRESS.md)")
     a = ap.parse_args(argv)
-    return build(a.course, a.week, a.seed) if a.cmd == "build" else finalize(a.course, a.week, a.force)
+    return build(a.course, a.week, a.seed, a.n) if a.cmd == "build" else finalize(a.course, a.week, a.force)
 
 
 if __name__ == "__main__":

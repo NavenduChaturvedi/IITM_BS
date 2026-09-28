@@ -1,0 +1,21 @@
+id,answer_ok,stem_ok,topic_ok,explanation_ok,acceptable,notes
+cbad64c67c422078,yes,yes,yes,yes,yes,Critical point (-1 1/2) verified. Method tag 'substitute-symmetric-critical-eqs' is an odd fit for a separable quadratic.
+716a6fddaa1cf373,yes,yes,yes,yes,yes,det(c)=-3; a has zero vector; b has 4 vectors; d det=0. Only c correct.
+154518feacbd71dc,yes,yes,yes,yes,yes,2u+5v=(27 14 19) sum 60 verified. 'Sum of components' is an artificial NAT wrapper but fine.
+56edc31d0e4221c4,yes,yes,yes,yes,yes,f_x(1 0)=1 f_y(1 0)=2 verified; distractor pairs are mutually exclusive by construction.
+2d8543d51f0619ec,yes,yes,yes,yes,yes,Matrix [[3 -1][-1 1]] eigenvalues 2+-sqrt2 >0; b and d indefinite; c not bilinear. Unique.
+b051f2784edfd105,yes,yes,yes,yes,yes,T(4 3)=(-27 20) verified. 'Component 2' phrasing clunky; 'hard' overstated.
+8f88240c59f1b8d3,yes,yes,no,yes,no,Tag rank-nullity covers neither P (linear-map-definition) nor Q (null-space); hint wrongly points to rank-nullity; A undefined in Q.
+e676bae2939ab96c,yes,yes,yes,yes,yes,Nullity 4-2=2 verified.
+4de5445bc79bbf23,yes,yes,yes,yes,yes,f_xz=2y=4 at (2 2 2) verified.
+89973082317b0f2e,yes,no,yes,yes,no,Degenerate: b=(0 0 c) so c=0 gives homogeneous system; answer guessable with no work. Rank 2 check correct.
+bdded39d2c805f3c,yes,yes,no,yes,no,P is about rank (rank-basics) but only 'basis' tagged; tag must cover both statements.
+b3876e34fdaf773c,yes,yes,yes,yes,yes,(a b c)=(3 1 -1) verified. Arguably coordinates-in-basis (week 4) rather than independence; acceptable.
+14c6b4c58ee2d79c,yes,yes,yes,yes,yes,A^{-1} (1 2) entry -1/2 verified. Tag inverse-solve loosely fits (no Ax=b).
+66404ccd4c87b815,yes,no,yes,yes,no,Keys correct (grad (11 1)) but option d ambiguous: min |rate| is 0 so d reads true to many. Ugly sqrt122/122 directions.
+fac8f95f85659883,yes,yes,yes,yes,yes,Eigenvalues 4 4 8 -> local min verified. Explanation lists '4.00 8.00 4.00' sloppily.
+a2e8faa2519539a5,yes,yes,yes,yes,yes,ker = x-axis verified. Explanation is generic template ('listed components').
+f1d47d739d7cc257,yes,yes,yes,yes,yes,Rank 3 verified (r1+r4=3r3).
+d49b8ae55c320215,yes,yes,yes,yes,yes,Hessian constant; det 15 verified. Point (2 1) irrelevant but harmless.
+ff475a1b759f2267,yes,yes,no,yes,no,P is matrix-representation-basis and Q injective-surjective; only kernel-image tagged. Answer (only P) correct.
+c580305246435441,yes,yes,yes,yes,yes,dim sl(3)=8 correct. Explanation is generic template not naming the trace condition.

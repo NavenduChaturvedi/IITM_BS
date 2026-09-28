@@ -155,3 +155,32 @@ def truth_label(p: bool, q: bool) -> str:
 
 
 PQ_OPTIONS = ["Only P is true", "Only Q is true", "Both P and Q are true", "Neither P nor Q is true"]
+
+
+# Topic of each theory statement, by week and index in that week's THEORY list (P/Q items get both topics).
+THEORY_TOPICS = {
+    2: ["system-solution-types", "system-solution-types", "inverse-solve", "det-row-operations", "det-row-operations",
+        "gaussian-elimination", "gaussian-elimination", "system-solution-types", "system-solution-types", "cramers-rule"],
+    3: ["linear-independence", "linear-independence", "linear-independence", "linear-independence", "linear-independence",
+        "subspace-test", "subspace-test", "linear-independence", "subspace-test", "subspace-test"],
+    4: ["basis", "basis", "basis", "basis", "dimension", "rank-basics", "rank-basics", "rank-basics", "dimension", "basis"],
+    5: ["linear-map-definition", "rank-nullity", "rank-nullity", "null-space", "null-space", "transformation-to-matrix",
+        "linear-map-definition", "rank-nullity", "linear-map-definition", "null-space"],
+    6: ["injective-surjective", "kernel-image", "injective-surjective", "matrix-representation-basis", "kernel-image",
+        "injective-surjective", "matrix-representation-basis", "injective-surjective", "kernel-image", "injective-surjective"],
+    7: ["equivalent-matrices", "similar-matrices", "similar-matrices", "norm-angle-cauchy-schwarz", "affine-subspaces",
+        "inner-product-axioms", "norm-angle-cauchy-schwarz", "similar-matrices", "affine-subspaces", "norm-angle-cauchy-schwarz"],
+    8: ["orthogonality", "orthogonality", "orthogonality", "geometric-transformations", "gram-schmidt", "projection",
+        "orthonormal-basis", "orthogonality", "orthogonality", "projection"],
+    9: ["continuity-two-variables", "limits-two-variables", "directional-derivative", "directional-derivative", "limits-two-variables",
+        "continuity-two-variables", "directional-derivative", "partial-derivatives", "limits-two-variables", "domain-range-level-curves"],
+    10: ["steepest-ascent-descent", "critical-points", "tangent-plane", "gradient", "steepest-ascent-descent", "steepest-ascent-descent",
+         "steepest-ascent-descent", "critical-points", "steepest-ascent-descent", "tangent-plane"],
+    11: ["differentiability", "differentiability", "second-derivative-test", "second-derivative-test", "higher-order-partials",
+         "hessian", "second-derivative-test", "second-derivative-test", "differentiability", "second-derivative-test"],
+}
+
+
+def pq_topics(week, theory, p, q) -> list[str]:
+    tp, tq = THEORY_TOPICS[week][theory.index(p)], THEORY_TOPICS[week][theory.index(q)]
+    return [tp] if tp == tq else [tp, tq]
