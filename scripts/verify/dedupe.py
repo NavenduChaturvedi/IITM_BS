@@ -2,21 +2,23 @@
 
 - exact: normalized stem+options hash
 - same template AND same numbers: number-masked text identical and number multiset identical
-- near-duplicate: token-set Jaccard >= 0.9 AND token-bigram Jaccard >= 0.75 on the full text (catches small rewordings;
-  the bigram test stops letter-heavy items such as two different FD sets over A..E from matching on the token set alone)
+- near-duplicate: token-set Jaccard >= 0.9 AND token-sequence similarity (difflib ratio) >= 0.9 on the full text (catches
+  small rewordings; the sequence test stops letter-heavy items such as two different FD sets or schedules, which share
+  almost all their tokens, from matching on the token set alone)
 Same template with different numbers is a *variant*, not a duplicate; variants are capped by the generator.
 """
 from __future__ import annotations
 
+import difflib
+
 from .common import item_text, masked, numbers, stem_hash, tokens
 
 JACCARD_MAX = 0.90
-BIGRAM_MIN = 0.75
+SEQ_MIN = 0.90
 
 
-def _bigrams(t: str) -> frozenset:
-    w = tokens(t)
-    return frozenset(zip(w, w[1:]))
+def _seq(a: tuple, b: tuple) -> float:
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
 def _jac(a, b) -> float:
@@ -25,7 +27,7 @@ def _jac(a, b) -> float:
 
 def _sig(q: dict):
     t = item_text(q)
-    return stem_hash(q), masked(t), tuple(numbers(t)), frozenset(tokens(t)), _bigrams(t)
+    return stem_hash(q), masked(t), tuple(numbers(t)), frozenset(tokens(t)), tuple(tokens(t))
 
 
 def find_duplicates(new: list[dict], existing: list[dict]) -> dict[str, str]:
@@ -39,7 +41,7 @@ def find_duplicates(new: list[dict], existing: list[dict]) -> dict[str, str]:
                 out[q["id"]] = f"exact duplicate of {oid}"
             elif m == om and nums == onums:
                 out[q["id"]] = f"same template and numbers as {oid}"
-            elif _jac(toks, otoks) >= JACCARD_MAX and _jac(bis, obis) >= BIGRAM_MIN and nums == onums:
+            elif _jac(toks, otoks) >= JACCARD_MAX and _seq(bis, obis) >= SEQ_MIN and nums == onums:
                 out[q["id"]] = f"near-duplicate of {oid}"
             if q["id"] in out:
                 break

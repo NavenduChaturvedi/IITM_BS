@@ -1,0 +1,15 @@
+{"id": "8386a1982854f047", "answer": 4, "note": "Edges from A-ops (W2,W3,R3,R2,W1,R1) and B-ops (R2,W3,R1): T2->T3, T2->T1, T3->T2, T3->T1 (unique directed edges) = 4."}
+{"id": "3388808cecc84a70", "answer": 4, "note": "Edges: T3->T1, T3->T2, T2->T1, T2->T3 (from A-ops W3,R1,R3,R2,W1 and B-ops R2,W2,R3,W1) = 4 unique edges."}
+{"id": "614ccc701dba194a", "answer": ["a"], "note": "Edges: T2->T1 (via B), T3->T1 (via A,B), T3->T2 (via A,B); no cycle. Only topological order consistent with all edges is T3, T2, T1."}
+{"id": "6f16ec863ec532f5", "answer": ["a"], "note": "A-ops give T1->T2 (W1 before R2) and T2->T1 (R2/W2 before R1 on A... ) producing both T1->T2 and T2->T1: a cycle, so not conflict serializable."}
+{"id": "90ba2b3805e30d8d", "answer": 0, "note": "Precedence graph has a cycle (T1->T3 and T3->T1, both via item A), so S is not conflict serializable: 0 conflict-equivalent serial schedules."}
+{"id": "6b1e0624c3129f2a", "answer": 4, "note": "On B: W1(B)-R2(B), W1(B)-W2(B), R1(B)-W2(B) all conflict (3 pairs). On A: W2(A)-W1(A) conflicts (1 pair). Total = 4 conflicting operation pairs."}
+{"id": "8d7de5afe64b323f", "answer": ["b"], "note": "T2 reads A (written only by itself, fine) and B (written by T1 at W1(B), uncommitted at R2(B)) -> violates cascadelessness. But C1 precedes C2, so the writer T1 commits before reader T2 commits -> recoverable but not cascadeless."}
+{"id": "16420dbae89a62a2", "answer": ["c"], "note": "T2 reads A at R2(A), which was written by T1's W1(A) just before, while T1 is still uncommitted. T2 commits (C2) before T1 commits (C1) -> not recoverable."}
+{"id": "8ff5156bd4b1dbb1", "answer": ["a"], "note": "No lock is acquired after the first unlock (unlock(A) occurs after all locks are taken), so it is 2PL. The exclusive lock on B is held until after commit (unlock(B) is last), satisfying strict 2PL; the early-released lock on A is only shared, which strict 2PL permits."}
+{"id": "3c973a4222863daf", "answer": ["b"], "note": "Edges T1->T3 and T2->T3 form no cycle (T3 doesn't wait on anyone), so there is no deadlock."}
+{"id": "94bea651c687d893", "answer": ["c"], "note": "Concurrent execution being equivalent to some serial execution is the definition of Isolation."}
+{"id": "69a51e6209aab7d8", "answer": ["b"], "note": "P is false: 2PL guarantees conflict serializability but does not prevent deadlocks. Q is true: any serial schedule is trivially conflict-equivalent to itself."}
+{"id": "a0588bdeac1c8fe3", "answer": 5, "note": "On A: R1-W3,W3-W2,W2-W1(x2 via W2(A) before W1(A)),R2-W1 etc.; on B: R3-W3,W3-W2,W2-W1. Unique directed transaction-pair edges: T1->T2, T1->T3, T2->T1, T3->T1, T3->T2 = 5."}
+{"id": "486ab889a684c9a3", "answer": ["b"], "note": "Edge set contains both T1->T2 and T2->T1, a cycle, so S is not conflict serializable."}
+{"id": "13e82b8a9c2cd12e", "answer": 0, "note": "Since the precedence graph has a cycle (T1<->T2), there is no conflict-equivalent serial schedule: 0."}

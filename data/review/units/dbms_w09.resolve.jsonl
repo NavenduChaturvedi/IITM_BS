@@ -1,0 +1,15 @@
+{"id": "d6be6f7c723b62d8", "answer": 40, "note": "6n + 20(n-1) <= 1024 => 26n <= 1044 => n <= 40.15, so n=40 (check: 40*6+39*20=1020<=1024; 41 gives 1046>1024)."}
+{"id": "30378881e106c8ec", "answer": 185, "note": "22m + 6 <= 4096 => m <= 185.9, so m=185 (185*22+6=4076<=4096; 186 gives 4098>4096)."}
+{"id": "c0b67f6a91c631b4", "answer": ["c"], "note": "Full-tree level sizes (ceil division by fanout 10, leaf cap 9): leaves=ceil(1e6/9)=111112, then 11112, 1112, 112, 12, 2, 1(root) = 7 levels total."}
+{"id": "26732bacd1a4a065", "answer": ["d"], "note": "Non-root internal node minimum children = ceil(n/2) = ceil(4/2) = 2."}
+{"id": "cf8143f334385207", "answer": 353, "note": "Dense index: 30000 entries of 24 bytes; entries/block=floor(2048/24)=85; blocks=ceil(30000/85)=353."}
+{"id": "b482c6eb84c15f7d", "answer": 20, "note": "Data blocks=ceil(100000/floor(4096/200))=ceil(100000/20)=5000; sparse entries=5000 of 16 bytes; entries/block=floor(4096/16)=256; index blocks=ceil(5000/256)=20."}
+{"id": "125fe2ca5bd58977", "answer": ["b"], "note": "Dense level: 500000 entries / 200 per block = 2500 blocks. L1 index: 2500 entries -> ceil(2500/200)=13 blocks. L2 index: 13 entries fits in 1 block. Total levels (incl. dense) = 3."}
+{"id": "665c02bcebc8b675", "answer": 2, "note": "mod7 buckets: 0:{56,84}, 2:{16,86,79,44}, 3:{73,52}, 6:{41}. Bucket2 has 4 keys but capacity 2, so 79 and 44 overflow -> 2 records in overflow."}
+{"id": "16c232cd62a3bfb8", "answer": 5, "note": "Simulated extendible hashing (low-order bits, cap 2) for 60,20,62,18,1,25,23,46: final global depth 3, buckets {60,20},{1,25},{18},{23},{62,46} = 5 distinct buckets."}
+{"id": "631c07dad32a0685", "answer": ["c"], "note": "P true: secondary indices must be dense (no physical ordering to rely on). Q true: internal-node separator keys can persist after a leaf deletion removes the actual key. Both true."}
+{"id": "8bb62c8a7c603780", "answer": ["d"], "note": "P false: extendible hashing doubles the directory when a bucket at global depth must split. Q false: hash indices don't support range queries well. Neither true."}
+{"id": "9165fd1d3aef1275", "answer": ["a"], "note": "P true: B+ tree leaves are linked for ordered range scans. Q false: a file can have only one clustering/primary index (physical order is unique)."}
+{"id": "28f5584f5f1394d7", "answer": 64, "note": "Internal: 8n+8(n-1)<=1024 => n<=64.5 => n=64. Leaf: 16(n-1)+8<=1024 => n<=64.5, consistent, n=64."}
+{"id": "4c5609b2ca118fb6", "answer": 4, "note": "Leaves: ceil(1e6/63)=15874. L1=ceil(15874/64)=249. L2=ceil(249/64)=4. L3=ceil(4/64)=1(root). 4 levels total."}
+{"id": "068f164f7e0e7bcf", "answer": 5, "note": "4 index levels (root to leaf) + 1 read to fetch the actual data record via the leaf's record pointer = 5 block reads."}

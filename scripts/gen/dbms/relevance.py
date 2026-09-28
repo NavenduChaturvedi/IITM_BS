@@ -22,7 +22,8 @@ EXAM = {
     "raid", "raid-capacity", "raid-tolerance", "mttf", "access-time", "blocking-factor", "blocks", "search-cost", "comp-file", "bplus-order", "bplus-height", "bplus-keys", "hash-bucket", "index-cost", "comp-idx", "leaf-capacity", "occupancy", "dense-index", "sparse-index", "multilevel", "static-hash", "extendible",
     # W11-W12 transactions and recovery
     "conflict-ser", "prec-edges", "serial-orders", "recoverable", "2pl", "conflict-pairs", "deadlock", "log-redo-undo", "comp-sched", "undo-list", "redo-list", "value-after", "comp-log", "earliest-line",
-    "join-cost", "comp-cost",
+    "join-cost", "comp-cost", "join-cost-nl", "join-cost-bnl", "join-cost-bnlM", "join-cost-hash", "sort-passes", "sort-runs",
+    "join-est", "sel-est", "best-outer",
 }
 PERIPHERAL = {"level", "degree", "cardinality", "ddl-count", "file-problem", "orm", "backup"}
 
