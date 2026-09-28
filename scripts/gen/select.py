@@ -2,9 +2,9 @@
 
 Deterministic greedy pick:
 1. keep one comprehension group (parent + all children) if the pool has one (end-term papers are comprehension-heavy);
-2. then fill by (relevance weight, archetype not yet used, sub-topic not yet used), respecting per-format caps
+2. then fill by (relevance weight minus items already taken from that archetype, then fewest such items, sub-topic not yet used), respecting per-format caps
    (about 40% MCQ / 20% MSQ / 30% NAT of the answerable total) and per-difficulty caps (35/45/20);
-3. relax the caps if the pool cannot fill N otherwise.
+3. if the pool cannot fill N, drop the difficulty caps first, then the format caps.
 Relevance comes from scripts/gen/<course>/relevance.py (weight(archetype) -> 1..3).
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from __future__ import annotations
 import importlib
 import math
 
-FORMAT_SHARE = {"mcq": 0.40, "msq": 0.20, "nat": 0.30}
+FORMAT_SHARE = {"mcq": 0.40, "msq": 0.20, "nat": 0.30, "sql": 0.20}
 DIFF_SHARE = {"easy": 0.35, "medium": 0.45, "hard": 0.20}
 
 
@@ -35,14 +35,16 @@ def select(pool: list[dict], course: str, n: int = 15) -> list[dict]:
     def count(key, val):
         return sum(1 for q in answerable(chosen) if (("child" if q.get("parent_id") else q["kind"]) if key == "fmt" else q["difficulty"]) == val)
 
-    for relax in (False, True):
+    for relax in (0, 1, 2):  # 0 = both caps, 1 = format cap only (difficulty labels are the softer target), 2 = none
         while len(answerable(chosen)) < n:
-            used_arch = {q["archetype"] for q in chosen}
+            arch_n = {}
+            for q in chosen:
+                arch_n[q["archetype"]] = arch_n.get(q["archetype"], 0) + 1
             used_sub = {q.get("sub_topic") for q in chosen}
-            cands = [q for q in rest if q not in chosen and (relax or (count("fmt", q["kind"]) < fcap.get(q["kind"], n) and count("diff", q["difficulty"]) < dcap[q["difficulty"]]))]
+            cands = [q for q in rest if q not in chosen and (relax == 2 or (count("fmt", q["kind"]) < fcap.get(q["kind"], n) and (relax == 1 or count("diff", q["difficulty"]) < dcap[q["difficulty"]])))]
             if not cands:
                 break
-            best = max(cands, key=lambda q: (weight(q["archetype"]), q["archetype"] not in used_arch, q.get("sub_topic") not in used_sub, -order[id(q)]))
+            best = max(cands, key=lambda q: (weight(q["archetype"]) - arch_n.get(q["archetype"], 0), -arch_n.get(q["archetype"], 0), q.get("sub_topic") not in used_sub, -order[id(q)]))
             chosen.append(best)
     pos = {id(q): i for i, q in enumerate(pool)}
     return sorted(chosen, key=lambda q: pos[id(q)])

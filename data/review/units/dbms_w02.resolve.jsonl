@@ -1,0 +1,17 @@
+{"id": "abcd3c8fe5362b45", "answer": 1, "note": "COUNT(*)=4 (all rows); COUNT(fee)=3 (skips the NULL fee); 4-3=1."}
+{"id": "3953f014b98d4d31", "answer": 222.00, "note": "AVG skips NULL: (120+340+210+180+260)/5 = 1110/5 = 222.00."}
+{"id": "ba3701bb48fc086b", "answer": ["c"], "note": "fee<>900 true for 800 and 600; NULL<>900 is unknown so Khan's row excluded; 2 rows."}
+{"id": "37e86b23da7a2223", "answer": 3, "note": "Distinct doctor_id values in visit are {1,2,3} = 3."}
+{"id": "b80fb3d1a8a410b3", "answer": 1, "note": "SUM(paid) by doctor: doctor1=2400, doctor2=1200, doctor3=900 (NULL skipped); only 2400>1200, so 1 row."}
+{"id": "8107b46f5dd17195", "answer": ["b"], "note": "Excluding NULL fee, max fee is 900 (Dr Iyer)."}
+{"id": "e6716e870bf02e75", "answer": 4, "note": "Distinct outlet_id from staff = {1,2,3,NULL}; from orders = {1,2,3}; UNION dedups NULL as equal to itself, giving {1,2,3,NULL} = 4 rows."}
+{"id": "cda37edb7e9e8d3d", "answer": ["b"], "note": "FLAG: patient table not shown in these files, but option d (insert patient id 6) implies existing patients are ids 1-5, so patient_id=9 in option b violates the FK to patient; doctor_id=4 exists so that part is fine."}
+{"id": "4eb0d9eb2c781a20", "answer": 12, "note": "Superkeys = subsets containing A or B = 16 total subsets - 4 subsets of {C,D} alone = 12."}
+{"id": "1ef03e39f3c43d36", "answer": ["a", "c"], "note": "player_id and match_id each repeat across rows in this instance, so they're ruled out; runs values and (match_id,player_id) pairs are all unique here."}
+{"id": "c6f544598fdaa1e3", "answer": "SELECT speciality, COUNT(*) FROM doctor GROUP BY speciality", "note": "Group doctors by speciality and count."}
+{"id": "829db6ec5006df22", "answer": "SELECT payment_mode, SUM(amount) FROM orders GROUP BY payment_mode", "note": "Group orders by payment_mode and sum amount."}
+{"id": "3a8b95819da53eae", "answer": 1270, "note": "Group sums: upi=450+300+220+300=1270, cash=120+90=210, card=610 (NULL skipped); max=1270."}
+{"id": "12b8a774317b80ad", "answer": 5, "note": "amount>150 true for 450,300,220,610,300 (NULL row excluded, unknown); 5 rows."}
+{"id": "c46d744e2615da3d", "answer": ["b"], "note": "Correct GROUP BY: SELECT outlet_id, SUM(amount) FROM orders GROUP BY outlet_id."}
+{"id": "7be54b42f65e9ab9", "answer": ["b"], "note": "age<>22 excludes player4 (age=22) and player6 (age NULL, comparison is UNKNOWN); remaining 6 of 8 rows qualify"}
+{"id": "ae4420da06471df8", "answer": ["b"], "note": "visit references patient_id=9, which does not exist in patient(1..5), so the FK constraint rejects it; the others reference existing keys or add new independent rows"}

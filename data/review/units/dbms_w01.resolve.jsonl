@@ -1,0 +1,16 @@
+{"id": "bca192a71349f656", "answer": ["a"], "note": "Where/how data is physically stored (compression, disk tiering) is a physical-level decision."}
+{"id": "8167cf70a5b512ee", "answer": ["a"], "note": "Block size on disk is a physical storage detail, not visible at the logical/view level."}
+{"id": "a9bb66c5ef2b0d22", "answer": ["d"], "note": "No per-user access rules letting an unauthorized user read sensitive data is a security problem."}
+{"id": "58f168bb5185519a", "answer": ["b", "c"], "note": "Schema = structure description (column types, column list); rows/current data are the instance."}
+{"id": "4d40e8d9a16995f3", "answer": ["b"], "note": "Changing the logical schema (adding a column) without affecting views/apps is logical data independence."}
+{"id": "7a7d8877d835eb8a", "answer": ["a"], "note": "Adding a physical structure (index) without changing application code is physical data independence."}
+{"id": "2e6d9d78967dab2b", "answer": ["b"], "note": "CREATE INDEX is DDL; DELETE/UPDATE are DML, SELECT is a query, not DDL."}
+{"id": "fd06e95e31dc0ce8", "answer": ["c", "d"], "note": "INSERT and SELECT manipulate/retrieve data (DML); ALTER TABLE and CREATE INDEX are DDL."}
+{"id": "6947618fc3e3ce6b", "answer": 2, "note": "DDL statements: CREATE INDEX and DROP TABLE = 2."}
+{"id": "a6f2036c703568e0", "answer": 5, "note": "Degree = number of attributes: player_id, name, team_id, role, age = 5."}
+{"id": "ccb145cd93528127", "answer": 7, "note": "Cardinality = number of rows = 7."}
+{"id": "18e91dc167b79541", "answer": ["d"], "note": "P is false (schema doesn't change on row insert); Q is false (instance is the actual data, not the structure description)."}
+{"id": "d2332c9a94e5f83a", "answer": 4, "note": "Degree = number of columns: doctor_id, name, speciality, fee = 4."}
+{"id": "c466c1300a774595", "answer": 5, "note": "Current cardinality 4, plus 1 inserted row = 5."}
+{"id": "2bebeb210e6a1a06", "answer": ["c"], "note": "Adding a column changes the schema (structure); updates/inserts/deletes change the instance only."}
+{"id": "d795d0da2e5eab72", "answer": ["c"], "note": "Both statements are standard true DBMS facts: file-processing systems duplicate data across files, and atomicity is all-or-nothing execution"}

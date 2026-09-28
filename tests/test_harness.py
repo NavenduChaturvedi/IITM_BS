@@ -168,3 +168,15 @@ def test_select_keeps_n_with_group_and_caps():
     assert len(parents) == 1 and all(q["parent_id"] == parents[0]["id"] for q in ans if q.get("parent_id"))
     assert sum(q["difficulty"] == "hard" for q in ans) <= 3
     assert select(pool, "maths-2", 15) == s  # deterministic
+
+
+def test_sql_task_agreement_and_check():
+    from scripts.gen.lib import Meta, sql_task
+
+    m = Meta(subject="dbms", week=2, topic_ids=["sql-basic-select"], sub_topic="s", archetype="t-sql", difficulty="easy", hint="h", explanation="e")
+    q = sql_task(m, "List cities of outlets opened after 2019.", "cafe", "SELECT city FROM outlet WHERE opened_year > 2019")
+    assert unit.sql_check(q) is None
+    assert unit.agrees(q, "select city from outlet where opened_year >= 2020")  # different text, same rows
+    assert not unit.agrees(q, "SELECT city FROM outlet")
+    bad = sql_task(m, "x", "cafe", "SELECT city FROM outlet WHERE opened_year > 3000")
+    assert unit.sql_check(bad)

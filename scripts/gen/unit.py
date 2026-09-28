@@ -99,6 +99,13 @@ def agrees(q: dict, got) -> bool:
     a = q["answer"]
     if got is None:
         return False
+    if a["type"] == "sql":  # compare result sets on the sample database
+        from scripts.gen.dbms.schemas import SCHEMAS
+        from scripts.verify.runners import run_sql, same_result
+        try:
+            return same_result(run_sql(SCHEMAS[a["schema_id"]], str(got)), run_sql(SCHEMAS[a["schema_id"]], a["reference_query"]), a.get("order_matters", False))
+        except Exception:
+            return False
     if a["type"] == "options":
         g = got if isinstance(got, list) else [got]
         return sorted(map(str, g)) == sorted(a["option_ids"])
@@ -145,6 +152,19 @@ def option_clash(q: dict) -> str | None:
     return None
 
 
+def sql_check(q: dict) -> str | None:
+    """A write-a-query item's reference query must run and return at least one row."""
+    if q.get("kind") != "sql":
+        return None
+    from scripts.gen.dbms.schemas import SCHEMAS
+    from scripts.verify.runners import run_sql
+    try:
+        rows = run_sql(SCHEMAS[q["answer"]["schema_id"]], q["answer"]["reference_query"])
+    except Exception as e:  # noqa: BLE001
+        return f"sql: reference query fails: {e}"
+    return None if rows else "sql: reference query returns no rows (a wrong query could match by accident)"
+
+
 def log_rows(path: Path, header: list[str], rows: list[list]) -> None:
     new = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -186,7 +206,7 @@ def finalize(course: str, week: int, force: bool = False) -> int:
         reasons.setdefault(qid, f"validation: {e.split(':', 1)[1].strip()}")
 
     for q in items:
-        why = markup_lint(q) or option_clash(q)
+        why = markup_lint(q) or option_clash(q) or sql_check(q)
         if why:
             reasons.setdefault(q["id"], why)
 

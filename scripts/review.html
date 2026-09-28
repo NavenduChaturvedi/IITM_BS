@@ -103,6 +103,7 @@ function ansText(q){
   if(a.type==="options") return (a.option_ids||[]).join(", ");
   if(a.type==="numeric") return `${a.value}${a.tolerance?" ± "+a.tolerance:""}`;
   if(a.type==="range") return `[${a.min}, ${a.max}]`;
+  if(a.type==="sql") return a.reference_query;
   return a.type||"none";
 }
 // Marks are kept in this browser, and (when the page runs as a claude.ai artifact with the db capability)

@@ -13,7 +13,7 @@ import sympy as sp
 
 from scripts.verify.common import make_id
 
-LEVEL = {"maths-2": "foundation", "stats-2": "foundation"}
+LEVEL = {"maths-2": "foundation", "stats-2": "foundation", "dbms": "diploma", "mad-1": "diploma"}
 TODAY = dt.date.today().isoformat()
 
 
@@ -127,6 +127,13 @@ def nat(m: Meta, stem: str, value, tolerance: float = 0.0, rng=None) -> dict:
 def nat_range(m: Meta, stem: str, lo: float, hi: float) -> dict:
     q = _base(m, "nat", stem)
     q["answer"] = {"type": "range", "min": lo, "max": hi}
+    return _finish(q)
+
+
+def sql_task(m: Meta, stem: str, schema_id: str, reference_query: str, order_matters: bool = False) -> dict:
+    """Write-a-query item: graded by comparing result sets on the named sample database (scripts/gen/dbms/schemas.py)."""
+    q = _base(m, "sql", stem)
+    q["answer"] = {"type": "sql", "reference_query": reference_query, "schema_id": schema_id, "order_matters": order_matters}
     return _finish(q)
 
 
