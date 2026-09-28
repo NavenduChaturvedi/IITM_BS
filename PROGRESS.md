@@ -43,7 +43,7 @@ $ python -m pytest -q                      -> 38 passed
 $ python scripts/validate_questions.py     -> pdsa 191 items (180 answerable), python 169 items: 0 errors
 data/review/qa_agent_pdsa_2026-09-28.csv   -> 20/20 acceptable: PASS
 ```
-- **Next:** (1) Python I/O problems (140) and the ~80 function problems without a checkable example: need independent solves (one subagent per ~40 problems) or stdin examples; NV to decide if worth the tokens. (2) Python has no per-week generated set; if wanted, generate 15/week against the official BSCS1002 week titles already in the taxonomy. (3) D4 merge + readiness report.
+- **Next:** (1) NV decided: skip verifying the remaining ~220 Python bank problems (D34); they stay out of python.jsonl. (2) Python has no per-week generated set; if wanted, generate 15/week against the official BSCS1002 week titles already in the taxonomy. (3) D4 merge + readiness report.
 
 ### 2026-09-28 (cont.) / stats-2 complete + CHECKPOINT D (delegated); session stops here (one course per session, DATASET_SPEC)
 - **Did:**
