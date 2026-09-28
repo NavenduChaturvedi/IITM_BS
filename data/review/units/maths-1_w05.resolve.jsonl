@@ -1,0 +1,15 @@
+{"id": "24566108c3c5f9b8", "answer": 0, "note": "4-3x=4 => x=0"}
+{"id": "3d4dbfebf0400db7", "answer": 3, "note": "e^(x-3)=1 => x=3"}
+{"id": "5955ba9d36c735e7", "answer": 82, "note": "f(6)=9, g(9)=82"}
+{"id": "6d508479068106f9", "answer": 31, "note": "g(4)=17, f(17)=31"}
+{"id": "bf0b6df43f59a5aa", "answer": ["b"], "note": "need 25-x^2>=0 => [-5,5]"}
+{"id": "9468525e08c3f21c", "answer": ["a"], "note": "exclude x=±6 where denominator zero"}
+{"id": "3679bd94cd4dbc06", "answer": ["a","d","e"], "note": "2^-x, 3x-7, x^3+1 strictly monotonic; sinx and e^(x^2) not one-one on R"}
+{"id": "074771a6a13b917c", "answer": ["d"], "note": "e^(x-3)-1: shift right 3, down 1"}
+{"id": "d537344e9550c03d", "answer": -3, "note": "5^(x-3)=5^(2x) => x-3=2x => x=-3"}
+{"id": "42c97d98366908ef", "answer": 2, "note": "2^(3x+2)=2^(4x) => 3x+2=4x => x=2"}
+{"id": "747cade95c82e69e", "answer": ["a"], "note": "f(-x)=f(x), even function"}
+{"id": "41bb3cec43c9b5a4", "answer": ["a"], "note": "P true (vertical line test); Q false, composition not commutative generally"}
+{"id": "75fd42baca737a2b", "answer": 6, "note": "g(2)=4, f(4)=6"}
+{"id": "8d0b2e2007327c90", "answer": 4, "note": "f(2)=2, g(2)=4"}
+{"id": "f6999a3e70bfa086", "answer": 3, "note": "2x-2=4 => x=3"}

@@ -1,0 +1,15 @@
+{"id": "eb0805f886d78b63", "kind": "nat", "stem_md": "Evaluate $\\int_{0}^{\\log{\\left(2 \\right)}} e^{x}\\, dx$. (Correct to 2 decimal places.)"}
+{"id": "2297d269fc68d068", "kind": "nat", "stem_md": "Evaluate $\\int_{1}^{e} \\frac{1}{x}\\, dx$. (Correct to 2 decimal places.)"}
+{"id": "4a4ce0753f9c638b", "kind": "nat", "stem_md": "Evaluate $\\int_{1}^{4} \\sqrt{x}\\, dx$. (Correct to 2 decimal places.)"}
+{"id": "8fea7b4d3180de60", "kind": "nat", "stem_md": "For $y = x^{2} - 4$ on $[-3, 2]$, find the value of the definite integral (net signed area). (Correct to 2 decimal places.)"}
+{"id": "4f3803084801c31c", "kind": "nat", "stem_md": "For $y = x^{2} - 2 x$ on $[0, 3]$, find the total area between the curve and the x-axis. (Correct to 2 decimal places.)"}
+{"id": "49e53208700c19fb", "kind": "nat", "stem_md": "Find the area of the region enclosed by $y = 2 - x^{2}$ and $y = x^{2}$. (Correct to 2 decimal places.)"}
+{"id": "73f0c48f048416d9", "kind": "nat", "stem_md": "Find the area of the region enclosed by $y = 3 x$ and $y = x^{2}$. (Correct to 2 decimal places.)"}
+{"id": "5d538863837d7972", "kind": "nat", "stem_md": "Approximate the area under $y = x^{2}$ from $x = 0$ to $x = 3$ with 4 rectangles of equal width using right endpoints. (Correct to 2 decimal places.)"}
+{"id": "e5debf6fbfc716b3", "kind": "nat", "stem_md": "Let $F(x) = \\int\\limits_{0}^{x^{2}} e^{t^{2} - 1}\\, dt$. Find $F'(2)$. (Correct to 2 decimal places.)"}
+{"id": "7462dcfe6f3acf8f", "kind": "nat", "stem_md": "A function satisfies $f'(x) = 4 x^{2}$ and $f(0) = 5$. Find $f(2)$. (Correct to 2 decimal places.)"}
+{"id": "ecce459234faf109", "kind": "mcq", "stem_md": "- P: $\\int_0^2 f(x)\\,dx = \\int_0^1 f(x)\\,dx + \\int_1^2 f(x)\\,dx$.\n- Q: $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ for every real $n$.\n\nWhich option is correct?", "options": [{"id": "a", "text_md": "Only P is true"}, {"id": "b", "text_md": "Only Q is true"}, {"id": "c", "text_md": "Both P and Q are true"}, {"id": "d", "text_md": "Neither P nor Q is true"}]}
+{"id": "d8115eb9f5f89852", "kind": "nat", "stem_md": "What is the average value of $f(x) = \\sin{\\left(x \\right)}$ over the interval $[0, \\pi]$? (Correct to 2 decimal places.)"}
+{"id": "15a20b79c46d4a24", "kind": "nat", "stem_md": "At what positive $x$ does the arch meet the x-axis again (other than at $x = 0$)?", "shared_stem_md": "The parabola $y = - x^{2} + 4 x$ forms an arch above the x-axis."}
+{"id": "753729b0b80c83d6", "kind": "nat", "stem_md": "Find the area under the arch. (Correct to 2 decimal places.)", "shared_stem_md": "The parabola $y = - x^{2} + 4 x$ forms an arch above the x-axis."}
+{"id": "8ab743a147e0cbea", "kind": "nat", "stem_md": "Find the area of the part of the arch with $0 \\le x \\le 2$. (Correct to 2 decimal places.)", "shared_stem_md": "The parabola $y = - x^{2} + 4 x$ forms an arch above the x-axis."}

@@ -821,19 +821,279 @@
       "id": "maths-1",
       "name": "Mathematics for Data Science I",
       "level": "foundation",
-      "seen_topics_from_file_titles": [
-        "Differentiability & Derivatives",
-        "Limits & Continuity",
-        "Limits for a function of one variable",
-        "Exp & Log functions",
-        "Logarithmic function & properties",
-        "Vertical and horizontal line tests",
-        "Straight lines",
-        "Straight line fit",
-        "Set operations & Venn diagrams"
-      ],
-      "status": "todo",
-      "taxonomy_source": "todo"
+      "status": "draft",
+      "taxonomy_source": "official",
+      "course_code": "BSMA1001",
+      "taxonomy_source_note": "Week titles OFFICIAL; topics derived.",
+      "methods": [],
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Set Theory: number system, sets and operations; relations and functions (types)",
+          "official_text": "Set Theory: number system, sets and operations; relations and functions (types)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "sets-venn",
+              "name": "set operations, Venn diagrams, inclusion-exclusion",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "relations-functions",
+              "name": "relations (reflexive, symmetric, transitive) and function types",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Rectangular coordinate system, straight lines: slope, parallel/perpendicular, representations, general equation, straight-line fit",
+          "official_text": "Rectangular coordinate system, straight lines: slope, parallel/perpendicular, representations, general equation, straight-line fit",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "straight-lines",
+              "name": "slope, forms of a line, parallel/perpendicular, distance, intersection",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "line-fit",
+              "name": "straight-line fit (least squares)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Quadratic functions: minima, maxima, vertex, slope; quadratic equations",
+          "official_text": "Quadratic functions: minima, maxima, vertex, slope; quadratic equations",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "quadratics",
+              "name": "vertex, maxima/minima, roots, discriminant",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Algebra of polynomials: +,-,x,/ ; algorithms; graphs: x-intercepts, multiplicities, end behavior, turning points; graphing and polynomial creation",
+          "official_text": "Algebra of polynomials: +,-,x,/ ; algorithms; graphs: x-intercepts, multiplicities, end behavior, turning points; graphing and polynomial creation",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "polynomials",
+              "name": "polynomial algebra, division, roots and multiplicity, end behaviour, turning points",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Functions: horizontal and vertical line tests; exponential; composite; inverse functions",
+          "official_text": "Functions: horizontal and vertical line tests; exponential; composite; inverse functions",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "function-tests",
+              "name": "vertical/horizontal line tests, one-one and onto, domain",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "composite-inverse",
+              "name": "composite and inverse functions",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "exponential-functions",
+              "name": "exponential functions and their graphs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Logarithmic functions: properties, graphs, exponential equations, logarithmic equations",
+          "official_text": "Logarithmic functions: properties, graphs, exponential equations, logarithmic equations",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "logarithms",
+              "name": "logarithm properties, graphs, exponential and logarithmic equations",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Sequences and limits; function of one variable: graphs and tangents, limits for sequences, limits for functions, limits and continuity",
+          "official_text": "Sequences and limits; function of one variable: graphs and tangents, limits for sequences, limits for functions, limits and continuity",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "sequences-limits",
+              "name": "limits of sequences",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "function-limits",
+              "name": "limits of functions",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "continuity",
+              "name": "continuity and discontinuities",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Derivatives, tangents, critical points: differentiability and the derivative, computing derivatives and L'Hopital's rule, tangents and linear approximation, local maxima/minima",
+          "official_text": "Derivatives, tangents, critical points: differentiability and the derivative, computing derivatives and L'Hopital's rule, tangents and linear approximation, local maxima/minima",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "derivatives",
+              "name": "differentiability and derivative rules",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "tangents-approx",
+              "name": "tangents and linear approximation",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "critical-points",
+              "name": "critical points, local maxima/minima",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "Integral of a function of one variable: areas, area under a curve, integral; derivatives and integrals",
+          "official_text": "Integral of a function of one variable: areas, area under a curve, integral; derivatives and integrals",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "integrals",
+              "name": "area under a curve, definite integrals, antiderivatives",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "Graph theory: representation, BFS, DFS, applications; DAGs; complexity of BFS/DFS; topological sorting",
+          "official_text": "Graph theory: representation, BFS, DFS, applications; DAGs; complexity of BFS/DFS; topological sorting",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "graph-basics",
+              "name": "graph representation, degrees, adjacency",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "bfs-dfs",
+              "name": "BFS and DFS",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "dag-toposort",
+              "name": "DAGs and topological sorting",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Longest path, transitive closure, matrix multiplication; shortest paths (Dijkstra, Bellman-Ford), all-pairs (Floyd-Warshall), minimum spanning trees (Prim, Kruskal)",
+          "official_text": "Longest path, transitive closure, matrix multiplication; shortest paths (Dijkstra, Bellman-Ford), all-pairs (Floyd-Warshall), minimum spanning trees (Prim, Kruskal)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "shortest-paths",
+              "name": "Dijkstra, Bellman-Ford, Floyd-Warshall",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "mst",
+              "name": "minimum spanning trees (Prim, Kruskal)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            },
+            {
+              "id": "longest-closure",
+              "name": "longest path in a DAG, transitive closure",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Revision",
+          "official_text": "Revision",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSMA1001",
+          "topics": [
+            {
+              "id": "maths1-revision",
+              "name": "revision of weeks 1-11",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus BSMA1001) + QUESTION_STYLES [seen: practice papers] + NV's practice sheets in data/raw/maths-1/sheets (style only)"
+            }
+          ],
+          "kind": "revision",
+          "revises_weeks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
     },
     {
       "id": "stats-1",

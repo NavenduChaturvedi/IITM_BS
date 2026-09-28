@@ -1,0 +1,15 @@
+{"id": "d7c2f2a487e5d445", "answer": 3, "note": "f(-1) by remainder theorem = 3"}
+{"id": "5fbdd99a00a88412", "answer": -6, "note": "f(-1)=0 => -k-1-2-3=0 => k=-6"}
+{"id": "499fca796d11fe54", "answer": -2, "note": "synthetic division by (x+1): quotient -3x^2-2x-5, coeff of x is -2"}
+{"id": "4c03fd0410735ca1", "answer": ["d"], "note": "f=x(x-1)(x+4)^2; only (x+4)^2 has even multiplicity => touches at x=-4"}
+{"id": "9c2c7a8f5bbc805d", "answer": ["d"], "note": "(x+4)^2 even multiplicity => touches only at x=-4; others odd mult, cross"}
+{"id": "be13d78c411ecbe7", "answer": ["c"], "note": "odd degree(5), positive leading coeff: -inf->-inf, +inf->+inf"}
+{"id": "67bf0434386b74cb", "answer": ["c"], "note": "odd degree(5), positive leading coeff: -inf->-inf, +inf->+inf"}
+{"id": "3254c763cbd3748b", "answer": 6, "note": "degree 7 => at most n-1=6 turning points"}
+{"id": "7043a6842b4c97e5", "answer": 2, "note": "f'=3x^2+10x+4 has 2 distinct real roots => 2 turning points"}
+{"id": "cc0fed6eea870b4c", "answer": 4, "note": "(x+2)(x+3)(x-1)=x^3+4x^2+x-6, coeff of x^2 is 4"}
+{"id": "7104a75bd5613c2b", "answer": -14, "note": "f(-3) by remainder theorem = -14"}
+{"id": "e63ea8bce6821a9c", "answer": ["c"], "note": "P true (fundamental theorem bound); Q true (odd degree poly has a real root)"}
+{"id": "8b944cead49b5b32", "answer": 9, "note": "f(0)=9"}
+{"id": "fb65721aab47e312", "answer": ["b"], "note": "f=(x-3)^2(x+1), double root at x=3 => touches there"}
+{"id": "fed7529331121e2e", "answer": 5, "note": "f(4)=64-80+12+9=5"}

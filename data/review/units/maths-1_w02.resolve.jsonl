@@ -1,0 +1,15 @@
+{"id": "ca8537dbb5f434c4", "answer": -31, "note": "slope=-5, y=-x-... y-intercept c=y1-m*x1=-1-(-5*-6)=-31"}
+{"id": "0ef30b472d401190", "answer": -1, "note": "slope1=k/4, slope2=4; perpendicular k/4*4=-1 => k=-1"}
+{"id": "ec8f7789782d365e", "answer": 6, "note": "slope1=-k/3, slope2=-2; parallel -k/3=-2 => k=6"}
+{"id": "c448d348cad35ee3", "answer": 2.6, "note": "|A x0+B y0+C|/sqrt(A^2+B^2)=|12-3+4|/5=13/5=2.6"}
+{"id": "8c9488acbcc9544c", "answer": 5, "note": "solve linear system: x=1,y=4, sum=5"}
+{"id": "98454525a4763572", "answer": 1.0, "note": "shoelace formula area=1"}
+{"id": "a832cf5392a73803", "answer": 10, "note": "slope between first two=3; k=-8+3*6=10"}
+{"id": "a6ccc52afd6e8983", "answer": ["a"], "note": "passes (-1,-1) with slope 1/2: option a x-2y-1=0"}
+{"id": "8f1a83f07c23c5d2", "answer": ["c"], "note": "passes (4,-4) with slope -1/2: option c x+2y+4=0"}
+{"id": "b38b70c412324593", "answer": -2.23, "note": "least squares slope=-78/35≈-2.23"}
+{"id": "46ae2770125dd89b", "answer": 12.5, "note": "m=-1,c=13.5; y(1)=12.5"}
+{"id": "9caaf1063800b4b3", "answer": ["a"], "note": "P true (intercept form); Q false, lines are parallel/inconsistent (no intersection)"}
+{"id": "60bb44d4bb83d849", "answer": -2.3, "note": "least squares slope on given points"}
+{"id": "3fcdebe93d1520a2", "answer": 14.7, "note": "least squares intercept"}
+{"id": "58f3d59102a59c7b", "answer": 1.9, "note": "sum of squared residuals using m=-2.3,c=14.7"}

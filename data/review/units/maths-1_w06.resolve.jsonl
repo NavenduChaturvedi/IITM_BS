@@ -1,0 +1,5 @@
+{"id": "d6be18e54d4f51e2", "answer": 7, "note": "log3(6561)-log3(3)=8-1=7"}
+{"id": "b15a692da4b90b00", "answer": 1, "note": "chain rule of logs: product=1"}
+{"id": "0c09c2ca20286ed2", "answer": 3, "note": "log2((x+1)(x-1))=3 => x^2-1=8 => x=3 (x=-3 rejected, x-1>0 domain)"}
+{"id": "82d30d5a6ee7084e", "answer": 2, "note": "let y=2^x: y^2-5y+4=0 => y=1,4 => x=0,2 larger=2"}
+{"id": "0a95771ab3b7c944", "answer": ["a"], "note": "need x-1>0 => x>1, domain (1,infinity)"}

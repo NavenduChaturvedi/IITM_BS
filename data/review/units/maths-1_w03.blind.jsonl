@@ -1,0 +1,15 @@
+{"id": "21e6bd36cbc00fee", "kind": "nat", "stem_md": "Find the y-coordinate of the vertex of $f(x) = - x^{2} + 2 x + 8$."}
+{"id": "8838c16dd0ac9edd", "kind": "nat", "stem_md": "Find the x-coordinate of the vertex of $f(x) = - 2 x^{2} + 12 x - 18$."}
+{"id": "3eb2ef994409f3e3", "kind": "nat", "stem_md": "A farmer fences a rectangular plot along a straight river with 100 m of fence (no fence on the river side). What is the largest possible area in m²?"}
+{"id": "0901f831f868c3d3", "kind": "nat", "stem_md": "A shop's daily profit (in ₹) when it sells a product at ₹$x$ is $P(x) = - 2 x^{2} + 188 x - 152$. What is the maximum daily profit?"}
+{"id": "c45bc8fa7a96db44", "kind": "mcq", "stem_md": "How many real roots does $- x^{2} = 0$ have?", "options": [{"id": "a", "text_md": "Two distinct real roots"}, {"id": "b", "text_md": "Exactly one (repeated) real root"}, {"id": "c", "text_md": "No real roots"}, {"id": "d", "text_md": "Infinitely many roots"}]}
+{"id": "8e045f38cdbdb531", "kind": "nat", "stem_md": "For what positive value of $k$ does $k x^{2} + 12 x + 4 = 0$ have equal roots?"}
+{"id": "f20e0e0d6ba74e8f", "kind": "nat", "stem_md": "If $\\alpha, \\beta$ are the roots of $2 x^{2} - 8 x - 24 = 0$, find $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$. (Correct to 2 decimal places if needed.)"}
+{"id": "a2ba93960ca51e7b", "kind": "nat", "stem_md": "If $\\alpha, \\beta$ are the roots of $x^{2} + 2 x - 8 = 0$, find $\\alpha^2 + \\beta^2$. (Correct to 2 decimal places if needed.)"}
+{"id": "9948877a342752c5", "kind": "nat", "stem_md": "How many integers $x$ with $-10 \\le x \\le 10$ satisfy $x^{2} - 2 x - 24 > 0$?"}
+{"id": "7a59073c3840d4d9", "kind": "nat", "stem_md": "How many integers $x$ with $-10 \\le x \\le 10$ satisfy $x^{2} + 2 x - 8 > 0$?"}
+{"id": "87f089bea8d95c0d", "kind": "mcq", "stem_md": "Which is $f(x) = 2 x^{2} + 16 x + 27$ written in vertex form?", "options": [{"id": "a", "text_md": "$2 \\left(x - 4\\right)^{2} + 5$"}, {"id": "b", "text_md": "$2 \\left(x + 4\\right)^{2} - 5$"}, {"id": "c", "text_md": "$2 \\left(x + 4\\right)^{2} + 5$"}, {"id": "d", "text_md": "$2 \\left(x - 4\\right)^{2} - 5$"}]}
+{"id": "6c71c9c01621aef4", "kind": "mcq", "stem_md": "- P: Every quadratic function is one-one on $\\mathbb{R}$.\n- Q: A quadratic with a negative discriminant has two real roots.\n\nWhich option is correct?", "options": [{"id": "a", "text_md": "Only P is true"}, {"id": "b", "text_md": "Only Q is true"}, {"id": "c", "text_md": "Both P and Q are true"}, {"id": "d", "text_md": "Neither P nor Q is true"}]}
+{"id": "318762e70aca0814", "kind": "nat", "stem_md": "Find the x-coordinate of the vertex.", "shared_stem_md": "Let $f(x) = - 2 x^{2} - 20 x - 41$."}
+{"id": "76382cd306e7fe95", "kind": "mcq", "stem_md": "At the vertex, $f$ attains its", "shared_stem_md": "Let $f(x) = - 2 x^{2} - 20 x - 41$.", "options": [{"id": "a", "text_md": "Minimum value"}, {"id": "b", "text_md": "Maximum value"}, {"id": "c", "text_md": "Neither"}]}
+{"id": "46478680fd2a988f", "kind": "nat", "stem_md": "Find the discriminant of $f$.", "shared_stem_md": "Let $f(x) = - 2 x^{2} - 20 x - 41$."}
