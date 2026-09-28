@@ -13,3 +13,5 @@
 {"id": "9d03697116ac87cb", "answer": 5, "note": "Surat insert commits (5 rows). Agra insert (uncommitted) then Goa insert with duplicate id 5 raises IntegrityError; rollback undoes the uncommitted Agra insert too, leaving 5 rows."}
 {"id": "ab01f086a561e509", "answer": ["b"], "note": "outlet_id 5 was already committed for Surat, so inserting outlet_id 5 again (Goa) violates the primary key."}
 {"id": "41f75d28d109202a", "answer": 7, "note": "With outlet_id 7 for Goa there is no PK conflict; both Agra(6) and Goa(7) commit, giving 4 original + Surat(5) + Agra(6) + Goa(7) = 7 rows."}
+{"id": "2bc3ee6d181ea02b", "answer": 3, "note": "Baristas: Bilal 24000 (not >24000, not NULL, skip), Chitra 26000 (>24000, count), Esha NULL (count), Hari 25000 (>24000, count) -> n=3."}
+{"id": "c8ea3fd04a0c431d", "answer": 78000, "note": "First UPDATE (+1000, committed) sets baristas to Bilal=25000, Chitra=27000, Esha=NULL(NULL+1000 stays NULL), Hari=26000. Second UPDATE (+500) is rolled back, so state stays at the committed values. SUM skips NULL: 25000+27000+26000=78000."}

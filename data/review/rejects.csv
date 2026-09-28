@@ -19,3 +19,5 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T17:13:31,dbms,10,16420dbae89a62a2,dw10-recoverable,dedupe: near-duplicate of 8d7de5afe64b323f
 2026-09-28T17:16:48,dbms,7,97319d1922310e89,dw7-program-output,"blind re-solve disagrees: got 50000, computed 75000"
 2026-09-28T17:16:48,dbms,7,f0b99acff1183638,dw7-prepared,dedupe: near-duplicate of 2a45036e28161b4e
+2026-09-28T17:18:29,dbms,7,97319d1922310e89,dw7-program-output,"blind re-solve disagrees: got 50000, computed 75000"
+2026-09-28T17:18:29,dbms,7,f0b99acff1183638,dw7-prepared,dedupe: near-duplicate of 2a45036e28161b4e

@@ -1,0 +1,15 @@
+{"id": "ac0af595ed288153", "answer": ["a"], "note": "DNS resolves the hostname (shop.example.in) to an IP; port, path, scheme are not resolved by DNS."}
+{"id": "e69e3f8fa3307381", "answer": 80, "note": "http:// with no explicit port uses the default HTTP port 80."}
+{"id": "aef9a9d1f5d3ffd2", "answer": 2, "note": "Query string 'q=flask+routing&lang=en' has 2 params: q and lang."}
+{"id": "5f9f97e28b29f941", "answer": 2, "note": "Path '/guide/intro' has 2 non-empty segments: guide, intro."}
+{"id": "92a86839ee3bd4c8", "answer": ["d"], "note": "A successful POST that creates a resource returns 201 Created."}
+{"id": "3de0dad9c338aff7", "answer": ["b"], "note": "Permanent move to a new URL is 301 Moved Permanently."}
+{"id": "fe2cec036579b2c5", "answer": ["e"], "note": "5xx codes are Server error; 500 is Internal Server Error, a server error."}
+{"id": "47f1e4779d5409a2", "answer": ["a", "b"], "note": "RFC 9110 idempotent methods: GET, HEAD, PUT, DELETE, OPTIONS, TRACE. PATCH and POST are not guaranteed idempotent."}
+{"id": "0ebc59b097812f69", "answer": ["d"], "note": "Safe methods: GET, HEAD, OPTIONS, TRACE. Of the options, only HEAD is safe; PATCH, DELETE, PUT are not."}
+{"id": "d9b607ab216a5739", "answer": 1150, "note": "Setup 2 RTT=100ms + 1 RTT request/first-byte=50ms + transfer 250000B=2,000,000 bit / 2,000,000 bit/s = 1000ms => 100+50+1000=1150ms."}
+{"id": "916f27919d4dd2bc", "answer": 320, "note": "Each worker serves 1/0.025s = 40 req/s; 8 workers => 8*40 = 320 req/s."}
+{"id": "ffcefd29a4570b69", "answer": ["d"], "note": "GET normally has no body (uses query string, not form-encoded body) and the URL fragment is never sent to the server. Both P and Q are false."}
+{"id": "b1f8fd7bc600b22b", "answer": 1, "note": "Query string 'ref=home' has 1 parameter."}
+{"id": "fe4d21273373a915", "answer": 443, "note": "URL explicitly specifies port 443 (https default), matching the scheme's usual port."}
+{"id": "625079f75a1f52da", "answer": ["c"], "note": "GET request line uses method + path+query (no scheme/host/port) + HTTP version: GET /guide/intro?ref=home HTTP/1.1."}

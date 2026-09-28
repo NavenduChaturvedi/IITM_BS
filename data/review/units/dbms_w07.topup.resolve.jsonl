@@ -1,0 +1,1 @@
+{"id": "c8ea3fd04a0c431d", "answer": 78000, "note": "First UPDATE (+1000, committed) sets baristas to Bilal=25000, Chitra=27000, Esha=NULL(NULL+1000 stays NULL), Hari=26000. Second UPDATE (+500) is rolled back, so state stays at the committed values. SUM skips NULL: 25000+27000+26000=78000."}

@@ -4,3 +4,6 @@ sympy
 numpy
 scipy
 pytest
+flask
+beautifulsoup4
+soupsieve
