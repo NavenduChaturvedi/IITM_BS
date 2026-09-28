@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gold Review</title>
+<title>Maths 2 Question Review</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
@@ -53,7 +53,7 @@ ol.opts .para{display:inline;margin:0}td,th{border-bottom:1px solid var(--line);
 <body>
 <main>
 <header>
-  <h1>Gold review</h1>
+  <h1>Question review</h1>
   <div>
     <label class="file small">Load sample<input id="file" type="file" accept=".jsonl,.json,application/json"></label>
     <button class="small" id="export">Export CSV</button>
@@ -101,7 +101,7 @@ function math(el){ if(window.renderMathInElement) renderMathInElement(el,{delimi
 function ansText(q){
   const a=q.answer||{};
   if(a.type==="options") return (a.option_ids||[]).join(", ");
-  if(a.type==="numeric") return `${a.value}${a.tolerance!=null?" ± "+a.tolerance:""}`;
+  if(a.type==="numeric") return `${a.value}${a.tolerance?" ± "+a.tolerance:""}`;
   if(a.type==="range") return `[${a.min}, ${a.max}]`;
   return a.type||"none";
 }
@@ -169,7 +169,7 @@ function render(){
       <dt>Topic</dt><dd>${esc((q.topic_ids||[]).join(", "))}${q.week?` (wk ${q.week})`:""}</dd>
       <dt>Methods</dt><dd>${esc((q.methods||[]).join(", ")||"—")}</dd>
       <dt>Answer</dt><dd>${esc(ansText(q))} <span class="meta">(${esc(q.answer_source)}/${esc(q.answer_verified)})</span></dd>
-      <dt>Confidence</dt><dd>${q.confidence??"—"}</dd>
+      ${q.confidence!=null?`<dt>Confidence</dt><dd>${q.confidence}</dd>`:""}
       ${q.tagger_rationale?`<dt>Why</dt><dd>${esc(q.tagger_rationale)}</dd>`:""}
       ${q.sub_topic?`<dt>Sub-topic</dt><dd>${esc(q.sub_topic)} <span class="meta">(${esc(q.syllabus_confidence||"")})</span></dd>`:""}
       ${q.difficulty?`<dt>Difficulty</dt><dd>${esc(q.difficulty)}${q.trap?` · trap: ${esc(q.trap)}`:""}</dd>`:""}
@@ -223,6 +223,7 @@ $("#export").onclick=()=>{
   a.download=`gold_${new Date().toISOString().slice(0,10)}.csv`; a.click();
 };
 window.addEventListener("load",async()=>{
+  if(window.claude){ $("#export").hidden=true; $("#file").parentElement.hidden=true; } // downloads/file picking are blocked in the artifact viewer
   const qs=new URLSearchParams(location.search), emb=document.getElementById("embedded");
   if(emb && emb.textContent.trim()) return load(emb.dataset.name||"embedded", JSON.parse(emb.textContent));
   if(qs.has("src")){ try{ const r=await fetch(qs.get("src")); return load(qs.get("src"), parse(await r.text())); }catch(e){ $("#view").innerHTML=`<div class="card r">Could not fetch ${esc(qs.get("src"))}: ${esc(e.message)}</div>`; return; } }

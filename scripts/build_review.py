@@ -45,6 +45,15 @@ def sample(items: list[dict], n: int, seed: int) -> list[dict]:
     return [by_id[p] for p in sorted(parents)] + picked
 
 
+def artifact_body(html: str) -> str:
+    """The Artifact publisher wraps pages in its own doctype/head/body: keep <title>, <style>, <script> and the body content."""
+    head = html.split("<head>", 1)[1].split("</head>", 1)[0]
+    head = re.sub(r"<meta[^>]*>\s*", "", head)
+    head = re.sub(r"<!--.*?-->\s*", "", head, flags=re.S)
+    body = html.split("<body>", 1)[1].rsplit("</body>", 1)[0]
+    return head.strip() + "\n" + body.strip() + "\n"
+
+
 def build(course: str, n: int, seed: int, out_dir: Path) -> Path:
     items = [json.loads(l) for l in (ROOT / "data" / "questions" / f"{course}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     chosen = sample(items, n, seed)
@@ -61,6 +70,7 @@ def build(course: str, n: int, seed: int, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"checkpoint_{course}_{date}.html"
     out.write_text(html, encoding="utf-8")
+    (out_dir / f"checkpoint_{course}_{date}.artifact.html").write_text(artifact_body(html), encoding="utf-8")
     (out_dir / f"review_{course}_{date}.jsonl").write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in chosen), encoding="utf-8")
     return out
 
