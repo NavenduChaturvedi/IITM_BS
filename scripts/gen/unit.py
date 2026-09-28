@@ -115,6 +115,24 @@ def markup_lint(q: dict) -> str | None:
     return None
 
 
+def option_clash(q: dict) -> str | None:
+    """MCQ/MSQ options that say the same thing but carry different keys:
+    identical text (whitespace-insensitive), or the same unordered pair written '$a$ and $b$' / '$b$ and $a$'."""
+    pair = re.compile(r"^\$([^$]+)\$ and \$([^$]+)\$$")
+
+    def canon(t: str):
+        t = re.sub(r"\s+", "", t)
+        m = pair.match(re.sub(r"\$and\$", "$ and $", t))
+        return ("pair", frozenset(m.groups())) if m else ("text", t)
+
+    opts = q.get("options") or []
+    for i in range(len(opts)):
+        for j in range(i + 1, len(opts)):
+            if canon(opts[i]["text_md"]) == canon(opts[j]["text_md"]) and bool(opts[i].get("is_correct")) != bool(opts[j].get("is_correct")):
+                return f"options {opts[i]['id']} and {opts[j]['id']} say the same thing but have different keys"
+    return None
+
+
 def log_rows(path: Path, header: list[str], rows: list[list]) -> None:
     new = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,7 +166,7 @@ def finalize(course: str, week: int, force: bool = False) -> int:
         reasons.setdefault(qid, f"validation: {e.split(':', 1)[1].strip()}")
 
     for q in items:
-        why = markup_lint(q)
+        why = markup_lint(q) or option_clash(q)
         if why:
             reasons.setdefault(q["id"], why)
 

@@ -133,3 +133,11 @@ def test_markup_lint():
     assert unit.markup_lint({"stem_md": "Find $\\operatorname{span}$$\\{v\\}$."})
     assert unit.markup_lint({"stem_md": "Solve\n\n$$x = 1$$\n\nnow"}) is None
     assert unit.markup_lint({"stem_md": "odd $x"})
+
+
+def test_option_clash():
+    mk = lambda a, b: {"options": [{"id": "a", "text_md": a, "is_correct": True}, {"id": "b", "text_md": b, "is_correct": False}]}
+    assert unit.option_clash(mk("$3$ and $4$", "$4$ and $3$"))
+    assert unit.option_clash(mk("$x + 1$", "$x+1$"))
+    assert unit.option_clash(mk("$-3$", "$3$")) is None
+    assert unit.option_clash(mk("$\\begin{pmatrix} 1 & 2 \\end{pmatrix}$", "$\\begin{pmatrix} 2 & 1 \\end{pmatrix}$")) is None

@@ -1,3 +1,7 @@
 logged_at,course,week,id,archetype,reason
 2026-09-28T14:40:22,maths-2,1,cb791c7638e8eaf7,m2w1-identities-msq,validation: duplicate normalized stem of f4c6fa3e2af88a68
 2026-09-28T14:40:32,maths-2,1,cb791c7638e8eaf7,m2w1-identities-msq,dedupe: near-duplicate of f4c6fa3e2af88a68
+2026-09-28T15:02:41,maths-2,6,bc64a35868ef27d7,m2w6-one-one-onto,options b and c have the same content but different keys
+2026-09-28T15:02:41,maths-2,6,6beb78dde25664e4,m2w6-one-one-onto,options b and c have the same content but different keys
+2026-09-28T15:02:41,maths-2,6,eb9a15aa03dc6c90,m2w6-inverse-mcq,options c and d have the same content but different keys
+2026-09-28T15:02:41,maths-2,6,169221e266bedfb2,m2w6-mat-basis-mcq,options a and d have the same content but different keys

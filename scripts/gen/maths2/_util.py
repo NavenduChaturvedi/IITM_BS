@@ -72,6 +72,11 @@ def lin_tex(coeffs, names) -> str:
         c = sp.sympify(c)
         if c == 0:
             continue
+        if not c.is_number:
+            t = sp.latex(c)
+            t = f"({t})" if c.is_Add else t
+            out = f"{t}{v}" if not out else f"{out} + {t}{v}"
+            continue
         coef = "" if abs(c) == 1 else fmt(abs(c))
         out = f"{'-' if c < 0 else ''}{coef}{v}" if not out else f"{out} {'-' if c < 0 else '+'} {coef}{v}"
     return out or "0"

@@ -157,7 +157,8 @@ def im_basis(rng, diff):
     cols = [A[:, j] for j in range(A.cols)]
     good = f"${setr([cols[j] for j in piv])}$"
     R = A.rref()[0]
-    wrong = [f"${setr([R[:, j] for j in piv])}$", f"${setr(cols)}$", f"${setr([A[0, :].T, A[1, :].T])}$", f"${setr([cols[piv[0]]])}$"]
+    distinct = list({vt(c): c for c in cols}.values())
+    wrong = [f"${setr([R[:, j] for j in piv])}$", f"${setr(distinct)}$", f"${setr([A[0, :].T, A[1, :].T])}$", f"${setr([cols[piv[0]]])}$"]
     names = "xyzw"[:A.cols]
     stem = f"Which set is a basis of $\\operatorname{{Im}} T$ for ${T_tex(A, names)}$?"
     m = meta(W, "kernel-image", "basis of the image", "m2w6-im-basis", diff,
@@ -300,7 +301,7 @@ def not_injective_k(rng):
         sol = sp.solve(A.det(), k)
         if len(sol) == 1 and abs(sol[0]) <= 15:
             break
-    stem = f"For which value of $k$ is $T(x, y, z) = ({', '.join(sp.latex(sum(A[i, j] * s for j, s in enumerate(sp.symbols('x y z')))) if i == 2 else lin_tex(list(A[i, :]), 'xyz') for i in range(3))})$ NOT one-to-one?"
+    stem = f"For which value of $k$ is ${T_tex(A)}$ NOT one-to-one?"
     m = meta(W, "injective-surjective", "one-to-one with a parameter", "m2w6-not-injective-k", "hard", conf="inferred",
              hint="A linear map R^3 -> R^3 fails to be one-to-one exactly when det = 0.",
              expl=f"$\\det = {sp.latex(sp.expand(A.det()))} = 0$ at $k = {fmt(sol[0])}$; then $\\ker T \\ne \\{{0\\}}$.")
