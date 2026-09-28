@@ -1,0 +1,15 @@
+{"id": "8668146def5783a1", "answer": 400400, "note": "Worst-case tuple-at-a-time NL join: nr*bs + br = 10000*40 + 400 = 400400."}
+{"id": "ecf6b967e59e50e1", "answer": 25200, "note": "Worst-case block NL join (one block each in memory): br*bs + br = 200*125 + 200 = 25200."}
+{"id": "7b1e25d5f1867b48", "answer": 200, "note": "With M-2=50 blocks for the outer, chunks = ceil(100/50)=2; cost = chunks*bs + br = 2*50+100 = 200."}
+{"id": "54598857c750225c", "answer": 572, "note": "Runs created = ceil(br/M) = ceil(12000/21) = 572."}
+{"id": "7d6d1a6ff2735c38", "answer": 400, "note": "Standard selection-size estimate: nr/V(A,r) = 10000/25 = 400."}
+{"id": "8482bbbdf96c7187", "answer": 20000, "note": "Standard join-size estimate: nr*ns/max(V(A,r),V(A,s)) = 1000*2000/100 = 20000."}
+{"id": "4489d85385abb44e", "answer": ["b"], "note": "With r outer: 200*125+200=25200; with s outer: 125*200+125=25125. The smaller relation as outer (s) needs fewer transfers."}
+{"id": "e806e099ab6d130f", "answer": ["a", "b", "c"], "note": "Join commutativity, selection distributing over union, and pushing a selection that uses only E1's attributes past the join all hold generally; set difference is not commutative (d is false)."}
+{"id": "0145d36afe497202", "answer": ["a", "b", "d"], "note": "Join commutativity, cascade of selections, and cascade of projections (when L1 subset L2) all hold; projection does not distribute over set difference in general (c is false)."}
+{"id": "d85029f4971d0a29", "answer": ["a"], "note": "P correctly describes materialized vs. pipelined evaluation. Q is false -- cost-based optimizers use estimates and pruned search spaces, not exhaustive guarantees of optimality."}
+{"id": "7b622d1030c6814b", "answer": ["c"], "note": "Index nested-loop join requires an index on the inner relation's join attribute (P true); hash join is used for equi-joins/natural joins (Q true)."}
+{"id": "f69bc91d02124354", "answer": ["c"], "note": "Pushing selections below joins shrinks intermediate results (P true); an equality lookup on a primary B+-tree key costs about height+1 block reads (Q true)."}
+{"id": "eda23e237d0d5da0", "answer": 600, "note": "Chunks of outer = ceil(100/20)=5 (M-2=20); cost = 5*bs + br = 5*100+100 = 600."}
+{"id": "1be9d49d7bdab96a", "answer": 200, "note": "Merge join on already-sorted relations costs br+bs = 100+100 = 200 (single pass, no sort cost)."}
+{"id": "11c727c21c89a78f", "answer": 600, "note": "Hash join without recursive partitioning, ignoring partly filled blocks: cost = 3*(br+bs) = 3*200 = 600."}
