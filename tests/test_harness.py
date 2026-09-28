@@ -190,3 +190,14 @@ def test_dedupe_letter_heavy_variants_are_not_duplicates():
     c = mk("c", "R(A, B, C, D, E) has F = {BC -> E, A -> B, BE -> AC}. Parts R_1(A, B, C, D), R_2(A, B, C, E). Which of the parts are in BCNF?")
     assert "b" not in find_duplicates([b], [a])
     assert "c" in find_duplicates([c], [a])
+
+
+def test_dedupe_children_compared_in_context():
+    from scripts.verify.dedupe import find_duplicates, in_context
+    p1 = {"id": "p1", "kind": "comprehension_parent", "stem_md": "X has MGF (1/2 + 1/2 e^t)^3."}
+    p2 = {"id": "p2", "kind": "comprehension_parent", "stem_md": "Y has density c x^2 on [0, 3]."}
+    c1 = {"id": "c1", "kind": "nat", "parent_id": "p1", "stem_md": "Find E[X]. (Decimal, 4 places.)"}
+    c1b = {"id": "c1b", "kind": "nat", "parent_id": "p1", "stem_md": "Find Var(X). (Decimal, 4 places.)"}
+    c2 = {"id": "c2", "kind": "nat", "parent_id": "p2", "stem_md": "Find E[X]. (Decimal, 4 places.)"}
+    assert find_duplicates(in_context([p1, c1, c1b]), []) == {}  # siblings share context on purpose
+    assert "c2" not in find_duplicates(in_context([p2, c2]), in_context([p1, c1]))  # same child text, different context

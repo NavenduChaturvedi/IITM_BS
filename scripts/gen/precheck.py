@@ -7,12 +7,13 @@ import sys
 
 from scripts.gen.unit import paths
 from scripts.verify.common import QUESTIONS, load_jsonl
-from scripts.verify.dedupe import find_duplicates
+from scripts.verify.dedupe import find_duplicates, in_context
 
 
 def main(course: str, week: int) -> int:
-    cands = [q for q in load_jsonl(paths(course, week)["candidates"]) if q["kind"] != "comprehension_parent"]
-    others = [q for q in load_jsonl(QUESTIONS / f"{course}.jsonl") if q["week"] != week and q["kind"] != "comprehension_parent"]
+    cand_all = load_jsonl(paths(course, week)["candidates"])
+    cands = in_context(cand_all)
+    others = in_context([q for q in load_jsonl(QUESTIONS / f"{course}.jsonl") if q["week"] != week])
     d = find_duplicates(cands, others)
     arch = {q["id"]: q["archetype"] for q in cands}
     for k, v in d.items():

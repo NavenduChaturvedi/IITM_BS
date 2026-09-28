@@ -23,7 +23,7 @@ from pathlib import Path
 
 from scripts.gen.select import select
 from scripts.verify.common import INTERIM, QUESTIONS, REVIEW, SCHEMA, load_jsonl, write_jsonl
-from scripts.verify.dedupe import find_duplicates
+from scripts.verify.dedupe import find_duplicates, in_context
 from scripts.verify.originality import Corpus
 from scripts.verify.runners import katex_check
 
@@ -231,7 +231,7 @@ def finalize(course: str, week: int, force: bool = False) -> int:
     out = QUESTIONS / f"{course}.jsonl"
     existing = load_jsonl(out)
     others = [q for q in existing if q.get("week") != week]  # a re-run replaces this week's rows
-    for qid, why in find_duplicates([q for q in items if q["kind"] != "comprehension_parent"], others).items():
+    for qid, why in find_duplicates(in_context(items), in_context(others)).items():
         reasons.setdefault(qid, f"dedupe: {why}")
 
     # comprehension groups live or die together

@@ -11,7 +11,7 @@ import random
 
 from scripts.gen.stats2 import w01, w02, w03, w04, w05
 from scripts.verify.common import QUESTIONS, load_jsonl, make_id
-from scripts.verify.dedupe import find_duplicates
+from scripts.verify.dedupe import find_duplicates, in_context
 
 W = 6
 
@@ -46,7 +46,7 @@ def generate(rng: random.Random) -> list[dict]:
     items += w01.comp_group(rng)
     items = relabel(items)
     # drop fresh instances that coincide with an item already stored for weeks 1-5 (small case tables can repeat)
-    earlier = [q for q in load_jsonl(QUESTIONS / "stats-2.jsonl") if q["week"] != W and q["kind"] != "comprehension_parent"]
-    dup = find_duplicates([q for q in items if q["kind"] != "comprehension_parent"], earlier)
+    earlier = [q for q in load_jsonl(QUESTIONS / "stats-2.jsonl") if q["week"] != W]
+    dup = find_duplicates(in_context(items), in_context(earlier))
     bad_parents = {q["parent_id"] for q in items if q["id"] in dup and q.get("parent_id")}
     return [q for q in items if q["id"] not in dup and q["id"] not in bad_parents and q.get("parent_id") not in bad_parents]

@@ -30,13 +30,30 @@ def _sig(q: dict):
     return stem_hash(q), masked(t), tuple(numbers(t)), frozenset(tokens(t)), tuple(tokens(t))
 
 
+def in_context(items: list[dict]) -> list[dict]:
+    """Answerable items, with each comprehension child's shared stem prepended (a child like "Find E[X]." is only
+    a duplicate if its context is too). Parents are dropped; ids are kept."""
+    parents = {q["id"]: q for q in items if q["kind"] == "comprehension_parent"}
+    out = []
+    for q in items:
+        if q["kind"] == "comprehension_parent":
+            continue
+        if q.get("parent_id") in parents:
+            q = {**q, "stem_md": parents[q["parent_id"]]["stem_md"] + "\n" + q["stem_md"]}
+        out.append(q)
+    return out
+
+
 def find_duplicates(new: list[dict], existing: list[dict]) -> dict[str, str]:
-    """Return {new_id: reason} for items in `new` that duplicate `existing` or an earlier `new` item."""
-    seen = [(q["id"], *_sig(q)) for q in existing]
+    """Return {new_id: reason} for items in `new` that duplicate `existing` or an earlier `new` item.
+    Pass items through in_context() first so comprehension children are compared with their shared stem."""
+    seen = [(q["id"], q.get("parent_id"), *_sig(q)) for q in existing]
     out: dict[str, str] = {}
     for q in new:
         h, m, nums, toks, bis = _sig(q)
-        for oid, oh, om, onums, otoks, obis in seen:
+        for oid, opar, oh, om, onums, otoks, obis in seen:
+            if opar and opar == q.get("parent_id"):
+                continue  # siblings share their context on purpose
             if h == oh:
                 out[q["id"]] = f"exact duplicate of {oid}"
             elif m == om and nums == onums:
@@ -46,5 +63,5 @@ def find_duplicates(new: list[dict], existing: list[dict]) -> dict[str, str]:
             if q["id"] in out:
                 break
         if q["id"] not in out:
-            seen.append((q["id"], h, m, nums, toks, bis))
+            seen.append((q["id"], q.get("parent_id"), h, m, nums, toks, bis))
     return out
