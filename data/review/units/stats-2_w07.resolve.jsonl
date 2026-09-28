@@ -2,3 +2,14 @@
 {"id": "7bc384068f2cb352", "answer": 4.5, "note": "Sum of coeffs=3/4+1/2+1/2=1.75; E=1.75*6=10.5; bias=10.5-6=4.5000"}
 {"id": "0e7a725040793a84", "answer": 0.3063, "note": "bias=(3/4-1)*2=-0.5, bias^2=0.25; Var=(3/4)^2*(sigma^2/n)=0.5625*0.1=0.05625; MSE=0.25+0.05625=0.30625≈0.3063"}
 {"id": "31323b00ff1d215e", "answer": 6.5, "note": "bias=(1/2-1)*5=-2.5, bias^2=6.25; Var=(1/2)^2*(4/4)=0.25; MSE=6.25+0.25=6.5000"}
+{"id": "436ed8c2771451e1", "answer": ["b", "c", "d"], "note": "Unbiased iff coefficients sum to 1: a=5/6 (no), b=1 (yes), c=1 (yes), d=1 (yes)."}
+{"id": "2d66be3c3e537ee7", "answer": ["a", "b"], "note": "Unbiased iff coefficients sum to 1: a=1 (yes), b=1 (yes), c=13/12 (no), d=3/2 (no)."}
+{"id": "d016f93196123c4f", "answer": ["b"], "note": "Var = sigma^2*sum(c_i^2): a=0.5sigma^2, b=0.3333sigma^2, c=0.375sigma^2, d=0.625sigma^2; smallest is b (sample mean of all 3)."}
+{"id": "c8b810dc8a15f16d", "answer": 52.7, "note": "Mean=9.2; sum of squared deviations=210.8; s^2=210.8/4=52.7000."}
+{"id": "014f183b5b860b1c", "answer": 12.5714, "note": "Sum=88, n=7, mean=88/7=12.5714."}
+{"id": "61f0ec44edd54ed7", "answer": -3.0, "note": "E[max] for n=3 iid Uniform(0,theta) = (n/(n+1))theta = 0.75*12=9; bias=9-12=-3.0000."}
+{"id": "3ea11e90dab408f6", "answer": ["a"], "note": "P true (sample mean is unbiased). Q false: E[theta_hat^2]=Var(theta_hat)+theta^2 > theta^2 in general (Jensen's inequality), so theta_hat^2 is biased upward unless Var=0."}
+{"id": "f9690630c7424d19", "answer": ["c"], "note": "P true: bias=0 so MSE=Var+0=Var. Q true: an estimator/statistic is by definition a function of the observable sample only, not of unknown parameters."}
+{"id": "62e5c1a670aa725a", "answer": 5.6667, "note": "Sum=34, n=6, mean=34/6=5.6667."}
+{"id": "647923651aba2609", "answer": 6.6667, "note": "Mean=17/3; sum of squared deviations=300/9=33.3333; s^2=33.3333/5=6.6667."}
+{"id": "4a3ac5e4d22e6b74", "answer": 5.5556, "note": "Same sum of squared deviations 33.3333 divided by n=6 gives 5.5556."}

@@ -1,2 +1,0 @@
-{"id": "3782355aa634cfb4", "kind": "nat", "stem_md": "The prior for $\\lambda$ is Gamma with shape 3 and rate 2 (mean $\\frac{3}{2}$). Observed Poisson($\\lambda$) counts: 6, 1, 2, 4, 0. Find the posterior mean of $\\lambda$. (Decimal, 4 places.)"}
-{"id": "dfc6c949461e4f39", "kind": "nat", "stem_md": "The prior for $\\lambda$ is Gamma with shape 1 and rate 1 (mean $1$). Observed Poisson($\\lambda$) counts: 0, 3, 0, 2, 3, 1. Find the posterior mean of $\\lambda$. (Decimal, 4 places.)"}
