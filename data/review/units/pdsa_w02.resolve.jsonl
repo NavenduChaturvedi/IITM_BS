@@ -1,0 +1,9 @@
+{"id": "e7f2b8129bdc2379", "answer": ["d"], "note": "log n < (log n)^2 < n log n < n^2 < 2^n"}
+{"id": "41336de89ef419d2", "answer": ["c"], "note": "log n < sqrt(n) < n log n < n^1.5 < 2^n"}
+{"id": "367bdb71f5ee0e21", "answer": 4, "note": "verified by simulation: probes reach 4 to find 30 at index14"}
+{"id": "d9ab9b315a966ec8", "answer": 5, "note": "worst-case probes = floor(log2(31))+1 = 5"}
+{"id": "e35f8cc4a28a50bd", "answer": 4, "note": "verified by simulating adjacent-swap insertion sort: 4 swaps"}
+{"id": "9ed3c2f4a6d489c2", "answer": 15, "note": "selection sort comparisons are data-independent: n(n-1)/2 = 6*5/2=15"}
+{"id": "5a6c5e9f73e27366", "answer": 448, "note": "inner loop runs 7 times per outer iter (64,32,...,1,0-check); 64*7=448"}
+{"id": "f5fad32b274dbd5d", "answer": 80, "note": "inner loop runs 5 times per outer iter (16,8,4,2,1,0-check); 16*5=80"}
+{"id": "3526227e84f8ec84", "answer": ["d"], "note": "O(f)=O(g) is not symmetric in general; binary search requires sorted input; both false"}

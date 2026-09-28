@@ -1,0 +1,12 @@
+{"id": "df8cf69b49edd5d7", "answer": 21, "note": "gcd(252,105)->gcd(105,42)->gcd(42,21)->gcd(21,0)=21; g=21"}
+{"id": "d8ad2740b5c1303a", "answer": 4, "note": "gcd(1071,462)->gcd(462,147)->gcd(147,21)->gcd(21,0); 4 calls total"}
+{"id": "afd2117ee487ccd5", "answer": ["d"], "note": "f reverses the string; len stays 5; 5+5=10"}
+{"id": "4a9517578bae26af", "answer": ["d"], "note": "fast exponentiation: f(2,7)=2^7=128"}
+{"id": "177384fac1ac7645", "answer": ["a"], "note": "f(8)=8+6+4+2+0=20"}
+{"id": "f083e863884b3d60", "answer": 9, "note": "primes 67,71,73,79,83,89,97,101,103 = 9 primes"}
+{"id": "602c225e7104f56d", "answer": ["d"], "note": "int(\"12a\") raises ValueError -> except prints B, finally prints D -> 'B D'"}
+{"id": "cd5568494135d2aa", "answer": ["b"], "note": "3+100+5+100+7=215 (both 'x' and '' raise ValueError)"}
+{"id": "0b5980a9b6b7311a", "answer": ["a"], "note": "L[3] raises IndexError -> finally prints 'F ' then print(-1) -> 'F -1'"}
+{"id": "ecfd88f571b1bec6", "answer": 19, "note": "prepend-built list ends with the first-inserted value 19 as tail"}
+{"id": "4fefecd8d20e507e", "answer": 89, "note": "sum of all node values regardless of order = 89"}
+{"id": "c1aecb8fc1487677", "answer": ["c"], "note": "both class-variable sharing and Euclid O(log min(m,n)) are true"}

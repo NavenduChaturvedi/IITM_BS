@@ -1636,6 +1636,264 @@
       "note": "Drive folder exists, not opened.",
       "status": "todo",
       "taxonomy_source": "todo"
+    },
+    {
+      "id": "pdsa",
+      "name": "Programming, Data Structures and Algorithms using Python",
+      "level": "diploma",
+      "status": "draft",
+      "taxonomy_source": "official",
+      "course_code": "BSCS2002",
+      "taxonomy_source_note": "Week titles OFFICIAL; topics derived.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Python refresher",
+          "official_text": "Python refresher",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "python-recap",
+              "name": "gcd, primes, recursion, exceptions, classes",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Complexity, notations, sorting and searching algorithms",
+          "official_text": "Complexity, notations, sorting and searching algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "asymptotics",
+              "name": "Big-O, growth ordering, recurrences",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "searching-sorting",
+              "name": "binary search, selection/insertion/merge sort",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Arrays, lists, stacks, queues, hashing",
+          "official_text": "Arrays, lists, stacks, queues, hashing",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "quicksort",
+              "name": "quicksort pivots and worst cases",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "linked-lists-stacks-queues",
+              "name": "linked lists, stacks, queues",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "hashing",
+              "name": "hash tables, probing",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Graph algorithms",
+          "official_text": "Graph algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "graph-basics",
+              "name": "graph counting facts and representations",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "bfs-dfs",
+              "name": "BFS, DFS, edge types",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "dag-toposort",
+              "name": "DAGs, topological sort, longest path",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Graph algorithms (continued)",
+          "official_text": "Graph algorithms (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "shortest-paths",
+              "name": "Dijkstra, Bellman-Ford, Floyd-Warshall",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "mst",
+              "name": "Prim, Kruskal, MST weight",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Union-find data structure, priority queue, heap, binary search tree",
+          "official_text": "Union-find data structure, priority queue, heap, binary search tree",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "union-find",
+              "name": "union-find",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "heaps",
+              "name": "heaps and priority queues",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "bst",
+              "name": "binary search trees and tree counts",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Balanced search tree, greedy algorithms",
+          "official_text": "Balanced search tree, greedy algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "avl",
+              "name": "AVL trees",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "greedy",
+              "name": "interval scheduling, lateness, Huffman",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Divide and conquer",
+          "official_text": "Divide and conquer",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "divide-conquer",
+              "name": "recurrences (master theorem), inversions, selection",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "Dynamic programming",
+          "official_text": "Dynamic programming",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "dynamic-programming",
+              "name": "grid paths, LCS, knapsack, matrix chain",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "String / pattern matching algorithms",
+          "official_text": "String / pattern matching algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "string-matching",
+              "name": "brute force, Boyer-Moore, Rabin-Karp, KMP, tries",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Network flows, linear programming, class of algorithms",
+          "official_text": "Network flows, linear programming, class of algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "lp-flows",
+              "name": "LP formulation, network flow, min cut",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            },
+            {
+              "id": "complexity-classes",
+              "name": "P, NP, reductions, vertex cover vs independent set",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Summary",
+          "official_text": "Summary",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2002",
+          "topics": [
+            {
+              "id": "pdsa-revision",
+              "name": "mixed revision",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: week title + course notes in data/raw/pdsa/notes (exam radar from 6 real papers)"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [],
+      "methods": [
+        {
+          "id": "trace-algorithm",
+          "name": "Run the algorithm by hand"
+        }
+      ]
     }
   ]
 }

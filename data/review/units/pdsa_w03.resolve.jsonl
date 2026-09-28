@@ -1,0 +1,15 @@
+{"id": "6f20e996fa6a88f8", "answer": 83, "note": "simulated linear probing insert order; 83 collides at home slot6 and slot0, lands in slot1"}
+{"id": "cfa8cd4d7f495dfe", "answer": 39, "note": "39 has home slot9 with no collision, inserted first; stays at slot9"}
+{"id": "c773a877abd61cc6", "answer": ["b", "d"], "note": "checked each order against final table {0:49,3:53,4:44,9:59}: only b and d reproduce it exactly"}
+{"id": "9888071642df61aa", "answer": ["a", "c"], "note": "25 and 32 both hash to slot4 and must collide with 25 first (ending at 4) then 32 displaced to 5; only a and c order 25 before 32"}
+{"id": "243c984d995981b4", "answer": ["a", "c"], "note": "value at a position is a valid pivot iff all elements left are <= it and all right are > it; holds for 3 (pos0) and 20 (pos4), fails for 39 and 23"}
+{"id": "eb3cab3f96986427", "answer": ["b", "c"], "note": "holds for 37 (pos7, all left <=37) and 33 (pos6, all left<=33, right {37}>33); fails for 18 and 32"}
+{"id": "49380f5a80be3b5c", "answer": 66, "note": "sorted ascending input gives worst case split (0, n-1) each level; comps sum 11+10+...+1=66, verified by running code"}
+{"id": "b0d69b39807003ae", "answer": 45, "note": "same pattern with n=10: comps sum 9+8+...+1=45, verified by running code"}
+{"id": "f6741e541fa463ff", "answer": 13, "note": "deque used as a stack (append/pop both act on right end); simulated: out=[1,3,5,4], sum=13, len(s)=1"}
+{"id": "a3f4f944b1d87aef", "answer": ["c"], "note": "inserting at index 0 of a Python list requires shifting all existing elements: O(n)"}
+{"id": "2086761349e6dfd0", "answer": ["c"], "note": "with only a head pointer, deleting the last node requires traversing to the second-last node: O(n)"}
+{"id": "2ac4f0bb0abc9198", "answer": ["c"], "note": "stacks do check balanced parentheses; naive slot-emptying deletion under linear probing does break later searches (needs tombstones); both true"}
+{"id": "3650290fb2845074", "answer": 2, "note": "simulated insertion order [16,80,82,54,76,52] into size-11 table: probes=2 (collisions for 82 and 76)"}
+{"id": "44c58bc143a3633e", "answer": 8, "note": "same simulation: 52 lands directly at its home slot 52%11=8 with no collision, T.index(52)=8"}
+{"id": "eee7ef8e7accbb86", "answer": 0.5455, "note": "6 keys inserted into table of size 11: load factor = 6/11 = 0.5454... rounded to 0.5455"}
