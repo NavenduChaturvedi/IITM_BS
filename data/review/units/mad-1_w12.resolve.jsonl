@@ -1,0 +1,15 @@
+{"id": "175b2040b626d5f9", "answer": 120, "note": "3 servers x 4 sync workers = 12 concurrent workers; each finishes a 100ms request in 1/0.1=10 req/s -> 12*10=120 req/s."}
+{"id": "7eee8f33bff2f7fc", "answer": 5, "note": "One worker handles 1/0.04=25 req/s; 120/25=4.8, so 5 workers needed (round up, integer workers)."}
+{"id": "362c9e20bbf54365", "answer": 1, "note": "Pattern: request n -> server (n mod 3)+1 (since req1->2, req2->3, req3->1); n=12: 12 mod 3=0 -> server 1."}
+{"id": "1752465acaafb5b2", "answer": 1, "note": "At t=5 all four in-flight requests (R2,R3,R4,R5) finish exactly at t=5 and are cleared before placement, so all servers show 0 connections; tie goes to lowest number, S1."}
+{"id": "ce2f6503678c03e8", "answer": 216.00, "note": "30-day month = 43200 minutes; 0.5% downtime allowed = 43200*0.005 = 216.00 minutes."}
+{"id": "3364c656b877179a", "answer": 4000, "note": "10% miss ratio: 10000 views * 4MB * 0.10 = 4000 MB/day served by origin."}
+{"id": "c5c8c50d3377ac54", "answer": ["a"], "note": "Secrets like SECRET_KEY belong in environment variables / secret store, never hard-coded or committed."}
+{"id": "1900dc061bb6b840", "answer": ["c"], "note": "DEBUG=True must never be set in production; debug mode must be off in production."}
+{"id": "160a9c3c814955a0", "answer": ["a"], "note": "FLASK_DEBUG=0 disables Flask's debug mode for `flask run`."}
+{"id": "c5a4abdb65dc140f", "answer": ["d"], "note": "gunicorn -w 4 app:app starts 4 worker processes serving the `app` WSGI object defined in app.py."}
+{"id": "e3e59b67484507cc", "answer": ["c"], "note": "Both statements are correct: CDNs cache static files near users; horizontal scaling adds servers, vertical scaling upsizes one server."}
+{"id": "c702751e98848af4", "answer": ["c"], "note": "Both true: env vars suit secrets, and a PaaS (Render/Heroku) abstracts away OS/server management."}
+{"id": "513f27047cc490d4", "answer": 96, "note": "3 servers x 4 workers = 12 concurrent workers; each does 1/0.125=8 req/s -> 12*8=96 req/s max throughput."}
+{"id": "8a82b3b567ccafba", "answer": 62.50, "note": "Max throughput is 96 req/s (from shared stem); 60/96 = 0.625 = 62.50% of capacity."}
+{"id": "62df42225932e993", "answer": ["c"], "note": "In-memory per-process session dict isn't shared across servers/workers, so a user landing on a different process appears logged out."}
