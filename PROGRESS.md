@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). Next: PDSA (BSCS2002) per D21 | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
 | D4 | Merge + readiness report | TODO | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
@@ -26,9 +26,25 @@
 | Date | Phase | What ran | Est. cost | Running total |
 |---|---|---|---|---|
 | 2026-09-28 | D2+D3 | Claude Code usage only (no API key). 11 units, 352 answerable generated, 349 accepted; 11 blind re-solve subagent runs (~70-80k tokens each) | cannot estimate in USD from inside the session; check the usage page | ? |
+| 2026-09-28 | D3 (cont.) | PDSA 12 units + Python bank ingest: 3 blind runs (~85-100k tokens each), 1 opus reviewer (~70k) | USD not estimable in-session | ? |
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / PDSA complete + CHECKPOINT D; Python bank pack
+- **Did:**
+  - PDSA W1-W12 (scripts/gen/pdsa/), relevance from the "Exam radar" in NV's course notes (D31). Answers come from running the algorithms (hashing, quicksort, BFS/DFS/topo, Dijkstra/Bellman-Ford/Floyd/Prim/Kruskal, heaps, union-find, BST/AVL, Huffman, intervals, master theorem, DP tables, KMP/Rabin-Karp, vertex cover, LP corners, Edmonds-Karp). W12 is a revision mix of W2-W11 (no cross-week duplicates). 180/180 blind-verified.
+  - Originality check now has a real corpus (notes + banks, 6 files): 9 textbook-shaped stems were reworded until they passed.
+  - Prim items are tie-free (D33) after a tie-sensitive item.
+  - CHECKPOINT D (delegated): 20 items (seed 20261003), opus reviewer **20/20 -> PASS**, all keys recomputed. Findings fixed: 6 bare-number explanations rewritten in place (explanation only), 1 topic tag added, 1 trap reworded; generators updated to emit the same detail (cut edges, loop counts, example subsequence/block) and to ask probe-table questions about a key that actually probed.
+  - Python: scripts/gen/python/{parse_banks,verify_bank,build_bank}.py. Bank PDFs parsed with indentation rebuilt from x positions; each solution run against its own statement example: 177/260 function problems pass, 2 key conflicts logged, 8 cross-bank repeats dropped -> 169 code_python items, all private_reference_only / third_party_key (D31, D32). New test runs every reference solution against its tests.
+- **Evidence:**
+```
+$ python -m pytest -q                      -> 38 passed
+$ python scripts/validate_questions.py     -> pdsa 191 items (180 answerable), python 169 items: 0 errors
+data/review/qa_agent_pdsa_2026-09-28.csv   -> 20/20 acceptable: PASS
+```
+- **Next:** (1) Python I/O problems (140) and the ~80 function problems without a checkable example: need independent solves (one subagent per ~40 problems) or stdin examples; NV to decide if worth the tokens. (2) Python has no per-week generated set; if wanted, generate 15/week against the official BSCS1002 week titles already in the taxonomy. (3) D4 merge + readiness report.
+
 ### 2026-09-28 (cont.) / stats-2 complete + CHECKPOINT D (delegated); session stops here (one course per session, DATASET_SPEC)
 - **Did:**
   - stats-2 W1-W12 (scripts/gen/stats2/): exact fractions, sympy integrals/MGFs, scipy for normal/t/chi-square/F quantiles (critical values printed in stems). W6 is a revision week: fresh instances of W1-W5 archetypes, filtered against stored items. Relevance from the [seen] Stats 2 list (D28). 180/180 blind-verified.

@@ -129,6 +129,20 @@ def edit_q(rng, diff):
     return nat(m_, f"Insertions, deletions and substitutions each cost 1. What is the edit distance from {a} to {b}?", val)
 
 
+def lis_example(A, L):
+    i = max(range(len(A)), key=lambda k: (L[k], -k))
+    seq = [A[i]]
+    while L[i] > 1:
+        i = next(j for j in range(i) if A[j] < A[i] and L[j] == L[i] - 1)
+        seq.append(A[i])
+    return ", ".join(map(str, reversed(seq)))
+
+
+def common_block(a, b):
+    n = substr_len(a, b)
+    return next(a[i:i + n] for i in range(len(a) - n + 1) if a[i:i + n] in b)
+
+
 def lis_q(rng, diff):
     A = rng.sample(range(1, 40), 9)
     L = [1] * len(A)
@@ -137,7 +151,7 @@ def lis_q(rng, diff):
             if A[j] < A[i]:
                 L[i] = max(L[i], L[j] + 1)
     m_ = meta(W, "dynamic-programming", "longest increasing subsequence", "p9-lis", diff, trap="the subsequence need not be contiguous",
-              hint="L(i) = 1 + max L(j) over j < i with A[j] < A[i].", expl=f"LIS length {max(L)}.")
+              hint="L(i) = 1 + max L(j) over j < i with A[j] < A[i].", expl=f"LIS length {max(L)}, e.g. {lis_example(A, L)}.")
     return nat(m_, f"What is the length of the longest strictly increasing subsequence of {A}?", max(L))
 
 
@@ -160,7 +174,7 @@ def comp_group(rng):
     pm = meta(W, "dynamic-programming", "two strings, three tables", "p9-comp-str", "medium", hint="Fill each DP table.", expl="Computed by the DP tables.")
     shared = f"Let X = {a} and Y = {b}."
     c1 = nat(meta(W, "dynamic-programming", "longest common subsequence", "p9-comp-str-a", "medium", hint="LCS table.", expl=f"LCS {l}."), "Deleting characters (keeping order) from X and from Y, what is the longest string both can reach? Give its length.", l)
-    c2 = nat(meta(W, "dynamic-programming", "longest common substring", "p9-comp-str-b", "medium", trap="contiguous only", hint="Reset to 0 on a mismatch.", expl=f"{s}."),
+    c2 = nat(meta(W, "dynamic-programming", "longest common substring", "p9-comp-str-b", "medium", trap="contiguous only", hint="Reset to 0 on a mismatch.", expl=f"{s}: the block {common_block(a, b)} appears in both."),
              "Longest run of consecutive characters appearing in both X and Y: how long is it?", s)
     c3 = nat(meta(W, "dynamic-programming", "edit distance", "p9-comp-str-c", "hard", hint="Unit costs.", expl=f"Edit distance {e}."), "Edit distance from X to Y (unit costs)?", e)
     return comprehension(pm, shared, [c1, c2, c3])

@@ -44,7 +44,7 @@ def kmp_fail(rng, diff):
             wrong.add(" ".join(map(str, g)))
     m_ = meta(W, "string-matching", "KMP failure function", "p10-kmp-fail", diff, trap="the border must be a PROPER prefix that is also a suffix; fall back through shorter borders on a mismatch",
               hint="fail[i] = length of the longest proper prefix of p[0..i] that is also its suffix.", expl=f"Failure function: {good}.")
-    return mcq(m_, f"For the pattern `{p}`, what is the KMP failure function ? Here fail[i] is the largest k ≤ i for which the first k characters of p[0..i] equal its last k characters; list it for i = 0, 1, ….",
+    return mcq(m_, f"For the pattern `{p}`, what is the KMP failure function? Here fail[i] is the largest k ≤ i for which the first k characters of p[0..i] equal its last k characters; list it for i = 0, 1, ….",
                f"`{good}`", [f"`{w}`" for w in sorted(wrong)], rng)
 
 
@@ -53,7 +53,7 @@ def kmp_cell(rng, diff):
     f = fail(p)
     i = max(range(len(p)), key=lambda j: (f[j], j))
     m_ = meta(W, "string-matching", "KMP failure function", "p10-kmp-cell", diff, hint="Find the longest border of the prefix ending at that index.", expl=f"fail = {f}.")
-    return nat(m_, f"For the pattern `{p}` (0-indexed), what is the KMP failure value fail[{i}] ? (fail[i] is the largest k ≤ i for which the first k and the last k characters of p[0..i] agree.)", f[i])
+    return nat(m_, f"For the pattern `{p}` (0-indexed), what is the KMP failure value fail[{i}]? (fail[i] is the largest k ≤ i for which the first k and the last k characters of p[0..i] agree.)", f[i])
 
 
 def brute(rng, diff, ask):

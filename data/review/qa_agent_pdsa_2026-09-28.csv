@@ -1,0 +1,21 @@
+id,answer_ok,stem_ok,topic_ok,explanation_ok,acceptable,notes
+b0d69b39807003ae,yes,yes,yes,yes,yes,Recomputed 45; sorted input + first-element pivot = n(n-1)/2.
+8269f0cd874702ef,yes,yes,yes,no,yes,"Max flow 10 verified (cut s->t,B->t,D->t = 2+4+4). A and C have no in-edges (harmless distractors). Explanation is bare number; should name the min cut."
+cfa8cd4d7f495dfe,yes,yes,yes,yes,yes,"Table verified (16 wraps to 0). Weak item: 39 is first key and hashes straight to 9, no probing needed to answer."
+ebd9c1fef7c3126b,yes,yes,yes,no,yes,"d(A,D)=15 via A-B-D verified. Explanation gives no path."
+f5fad32b274dbd5d,yes,yes,yes,no,yes,80 = 16 x 5 verified. Explanation only restates output; should say inner loop runs 5 times.
+d38479c2148d29c2,yes,yes,yes,no,yes,"LIS 3 verified (e.g. 10,33,38). Explanation gives no witness subsequence."
+1b9921cdaa7dc3e7,yes,yes,yes,yes,yes,Min 5 at depth 3 (32-27-11-5) verified. Trap text 'not necessarily a leaf's depth' is oddly worded.
+b32bd72ec7d49fa4,yes,yes,yes,yes,yes,KMP fail recomputed 0 1 0 0 1 2 3 4 0; unique correct option. Minor typo: stray space in 'function ?'.
+2dfba48087fbac01,yes,yes,yes,yes,yes,"Prints 8 25; tally read after walk(6) evaluated (left-to-right), so 25 correct."
+f3dcc4437580e196,yes,yes,yes,yes,yes,"P false (not known; P vs NP open), Q true. Correct."
+8d1c8ec6c1e8ec9d,yes,yes,no,yes,yes,"Correct. Q is about 0/1 knapsack (DP/greedy), but topic_ids only lists avl; add greedy."
+a1c3bd46cacd6d4c,yes,yes,yes,no,yes,Longest common substring 3 (CEC) verified. Explanation is just '3.'; should name CEC.
+f2663fe7507b4e24,yes,yes,yes,yes,yes,"Distances recomputed; B=19 via A-C-B (7+12), shorter than A-D-B 21."
+eee7ef8e7accbb86,yes,yes,yes,yes,yes,6/11 = 0.5455 verified; tolerance fine.
+243c984d995981b4,yes,yes,yes,yes,yes,"Possible pivots among options exactly {3,20}; 39 and 23 violate partition."
+34f818a6b563c01b,yes,yes,yes,yes,yes,Order A B F D C E and distances verified; no ties. Week 12 revision fits.
+50e63c7769688f76,yes,yes,yes,yes,yes,LCS 3 verified; common substring 2 also verified.
+addcdb83124181de,yes,yes,yes,yes,yes,Max overlap 3 (at t=10 and t=15) verified with half-open intervals.
+367bdb71f5ee0e21,yes,yes,yes,yes,yes,"mids idx 7,11,13,14 -> 4 probes verified."
+7788dd2eb7a68f1b,yes,yes,yes,no,yes,Min cut 9 verified (s->t 4 + D->t 5). Explanation is just '9.'; should name the cut.

@@ -216,7 +216,7 @@ def comp_group(rng):
     c1 = nat(meta(W, "bst", "BST after insertions", "p6-comp-bst-a", "medium", hint="Longest root-to-leaf path.", expl=f"Height {h}."), "What is the height (in edges)?", h)
     c2 = nat(meta(W, "bst", "BST search cost", "p6-comp-bst-b", "medium", hint="Count comparisons from the root.", expl=f"{x} is at depth {depth[x]}, so {depth[x] + 1} comparisons."),
              f"How many key comparisons does a successful search for {x} make (counting the comparison with {x} itself)?", depth[x] + 1)
-    c3 = nat(meta(W, "bst", "BST minimum", "p6-comp-bst-c", "easy", trap="the minimum is the leftmost node, not necessarily a leaf's depth", hint="Walk left from the root.",
+    c3 = nat(meta(W, "bst", "BST minimum", "p6-comp-bst-c", "easy", trap="the minimum is the leftmost node (keep going left from the root), which need not be the deepest node", hint="Walk left from the root.",
                   expl=f"The minimum {mn} is at depth {depth[mn]}."), "At what depth (root = 0) is the minimum key?", depth[mn])
     return comprehension(pm, shared, [c1, c2, c3])
 

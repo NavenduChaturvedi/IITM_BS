@@ -89,7 +89,7 @@ for i in range(n):
 print(count)"""
     val = int(run_py(code))
     m = meta(W, "asymptotics", "counting loop iterations", "p2-nested-loop", diff, trap="the halving loop runs floor(log2 n) + 1 times" if k == 1 else "stopping at j > 1 runs floor(log2 n) times",
-             hint="Inner loop: how many halvings until j reaches the stop value?", expl=f"The program prints {val}.")
+             hint="Inner loop: how many halvings until j reaches the stop value?", expl=f"The inner loop runs {val // n} times for each of the {n} outer iterations: {n} × {val // n} = {val}.")
     return nat(m, f"{code_md(code)}\n\nWhat does this print?", val)
 
 

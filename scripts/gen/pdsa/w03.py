@@ -31,7 +31,8 @@ def probe_table(rng, diff):
     m = rng.choice([7, 10, 11])
     keys = rng.sample(range(10, 99), rng.randint(5, 6))
     T = probe_insert(keys, m)
-    slot = rng.choice([i for i, v in enumerate(T) if v is not None])
+    moved = [i for i, v in enumerate(T) if v is not None and v % m != i]
+    slot = rng.choice(moved or [i for i, v in enumerate(T) if v is not None])
     m_ = meta(W, "hashing", "linear probing", "p3-probe-table", diff, trap="wrap around to slot 0 after the last slot",
               hint="h(k) = k mod m; on a collision try the next slot.", expl="Final table: " + ", ".join(f"{i}:{v}" for i, v in enumerate(T) if v is not None) + ".")
     return nat(m_, f"Keys {', '.join(map(str, keys))} are inserted in this order into an empty hash table of size {m} with $h(k) = k \\bmod {m}$ and linear probing. "

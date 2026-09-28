@@ -123,9 +123,9 @@ def cap_md(cap):
 
 
 def flow_q(rng, diff):
-    cap, f, _ = net(rng)
+    cap, f, S = net(rng)
     m_ = meta(W, "lp-flows", "maximum flow", "p11-max-flow", diff, trap="the bottleneck is the minimum cut, not the smallest single edge",
-              hint="Augment along paths until none is left (or find the minimum cut).", expl=f"Maximum flow {f}.")
+              hint="Augment along paths until none is left (or find the minimum cut).", expl=f"Maximum flow {f}; a minimum cut is " + ", ".join(f"{'sABCDt'[a]}→{'sABCDt'[b]} ({cap[(a, b)]})" for (a, b) in sorted(cap) if a in S and b not in S) + f", total {f}.")
     return nat(m_, f"Flow network with capacities: {cap_md(cap)}. What is the value of a maximum flow from s to t?", f)
 
 
@@ -146,8 +146,8 @@ def comp_group(rng):
     cut = sorted((a, b) for (a, b) in cap if a in S and b not in S)
     pm = meta(W, "lp-flows", "one flow network", "p11-comp-flow", "medium", hint="Run augmenting paths.", expl=f"Max flow {f}; min cut edges {', '.join(nm[a] + '→' + nm[b] for a, b in cut)}.")
     shared = f"Flow network with capacities: {cap_md(cap)}; source s, sink t."
-    c1 = nat(meta(W, "lp-flows", "maximum flow", "p11-comp-flow-a", "medium", hint="Augmenting paths.", expl=f"{f}."), "What is the maximum flow value?", f)
-    c2 = nat(meta(W, "lp-flows", "minimum cut", "p11-comp-flow-b", "medium", trap="max flow = min cut", hint="Max-flow min-cut.", expl=f"{f}."),
+    c1 = nat(meta(W, "lp-flows", "maximum flow", "p11-comp-flow-a", "medium", hint="Augmenting paths.", expl=pm.explanation), "What is the maximum flow value?", f)
+    c2 = nat(meta(W, "lp-flows", "minimum cut", "p11-comp-flow-b", "medium", trap="max flow = min cut", hint="Max-flow min-cut.", expl=pm.explanation),
              "What is the capacity of a minimum s-t cut?", f)
     c3 = nat(meta(W, "lp-flows", "total capacity out of s", "p11-comp-flow-c", "easy", hint="Add the capacities of edges leaving s.", expl=f"{sum(c for (a, _), c in cap.items() if a == 0)}."),
              "Add up the capacities on every edge that starts at s. What do you get?", sum(c for (a, _), c in cap.items() if a == 0))
