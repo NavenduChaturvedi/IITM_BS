@@ -119,10 +119,12 @@ def preserved_msq(rng, diff, count=False):
     chosen = rng.sample(flags, 4)
     if not any(ok for _, ok in chosen) or all(ok for _, ok in chosen):
         return preserved_msq(rng, diff)
+    spans = [f for f, ok in chosen if ok and not any((f[0] | f[1]) <= p for p in parts)]
     m = meta(W, "dependency-preservation", "dependency preservation", "dw6-preserved", diff, methods=["attribute-closure"],
-             trap="an FD that spans two parts can still be preserved through the others",
+             trap="an FD that spans two parts can still be preserved through the others" if spans else "check every FD against the projected FDs, not only the FDs written in F",
              hint="Take the FDs of $F^+$ that live inside $R_1$ or $R_2$, then test whether each FD of F follows from them.",
-             expl="Preserved: " + (", ".join(f"${fd_tex(f)}$" for f, ok in chosen if ok) or "none") + "; lost: " + (", ".join(f"${fd_tex(f)}$" for f, ok in chosen if not ok) or "none") + ".")
+             expl="Of all of F, preserved: " + (", ".join(f"${fd_tex(f)}$" for f, ok in flags if ok) or "none") + "; lost: " + (", ".join(f"${fd_tex(f)}$" for f, ok in flags if not ok) or "none")
+                  + ". A lost FD's left side, closed under the projected FDs only, does not reach its right side.")
     return msq(m, f"{setup(R, F)}\n\nIt is decomposed into {parts_tex(parts)}. Select all dependencies of $F$ that are **preserved**.",
                [(f"${fd_tex(f)}$", ok) for f, ok in chosen], rng)
 

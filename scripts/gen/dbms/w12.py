@@ -138,7 +138,7 @@ THEORY = [
     ("A materialized evaluation writes intermediate results to disk, while pipelining passes tuples directly to the next operator.", True, "That is the difference."),
     ("The optimizer always finds the cheapest possible plan.", False, "It uses estimates and heuristics; the search space is huge."),
     ("An index nested-loop join needs an index on the inner relation's join attribute.", True, "The index replaces the inner scan."),
-    ("Selection with an equality on a primary B+ tree key costs about (height + 1) block reads.", True, "Traverse the tree, then read one block."),
+    ("An equality selection on the key of a primary B+ tree index costs about (number of tree levels + 1) block reads.", True, "One read per level, then one data block."),
     ("Join is not associative, so $(r \\bowtie s) \\bowtie t$ may differ from $r \\bowtie (s \\bowtie t)$ for natural joins.", False, "Natural join is associative."),
 ]
 
@@ -165,10 +165,11 @@ def comp_group(rng):
     pm = meta(W, "join-algorithms", "comparing join algorithms", "dw12-comp-cost", "medium", hint="Block transfers only.", expl="Computed from the stated formulas.")
     shared = describe(n_r, b_r, n_s, b_s) + f" There are {M} memory blocks. Count block transfers only."
     c1 = nat(meta(W, "join-algorithms", "join cost", "dw12-comp-cost-a", "medium", trap="M - 2 blocks for the outer", hint="$\\lceil b_r/(M-2) \\rceil b_s + b_r$.",
-                  expl=f"{bnl:,}."), "Block nested-loop join, $r$ as the outer relation, M - 2 blocks for the outer: how many block transfers?", bnl)
-    c2 = nat(meta(W, "join-algorithms", "join cost", "dw12-comp-cost-b", "easy", hint="$b_r + b_s$.", expl=f"{merge:,}."),
+                  expl=f"ceil({b_r}/{M - 2}) × {b_s} + {b_r} = {math.ceil(b_r / (M - 2))} × {b_s} + {b_r} = {bnl:,}."), "Block nested-loop join, $r$ as the outer relation, M - 2 blocks for the outer: how many block transfers?", bnl)
+    c2 = nat(meta(W, "join-algorithms", "join cost", "dw12-comp-cost-b", "easy", hint="$b_r + b_s$.", expl=f"Each relation is read once: {b_r} + {b_s} = {merge:,}."),
              "Merge join, both relations already sorted on the join attribute: how many block transfers?", merge)
-    c3 = nat(meta(W, "join-algorithms", "join cost", "dw12-comp-cost-c", "easy", hint="$3(b_r + b_s)$.", expl=f"{hashj:,}."),
+    c3 = nat(meta(W, "join-algorithms", "join cost", "dw12-comp-cost-c", "easy", hint="$3(b_r + b_s)$.",
+                  expl=f"Partitioning reads and writes both relations, the build/probe phase reads them again: 3 × ({b_r} + {b_s}) = {hashj:,} (the small cost of partly filled partitions is ignored)."),
              "Hash join without recursive partitioning (ignore partly filled blocks): how many block transfers?", hashj)
     return comprehension(pm, shared, [c1, c2, c3])
 

@@ -1,0 +1,21 @@
+id,answer_ok,stem_ok,topic_ok,explanation_ok,acceptable,notes
+4c5609b2ca118fb6,yes,yes,yes,no,yes,"n=64 (16n<=1032), leaves ceil(1e6/63)=15874, then 249, 4, 1 gives 4 levels. Correct. Explanation gives only the leaf count and never derives n=64 or the per-level counts."
+3af0cbfb6e48f27d,yes,yes,yes,no,yes,"Record 110 B, bf=floor(2048/110)=18, 45000/18=2500 exactly. Explanation skips the record size and bf derivation. Trap 'round up' does nothing here because the division is exact."
+f69bc91d02124354,yes,yes,yes,yes,yes,"P true; Q matches the Silberschatz A2 cost (h_i+1). 'height' could be read as edges or levels, and 'primary B+ tree key' is awkward wording. Minor."
+1ed6f8981f4389c0,yes,yes,no,yes,yes,"Answer d is right. P is garbled ('every expression ... can express division'); reword to 'Division can be expressed using only select, project and natural join'. It is false under either reading. P is relational algebra, but the only tag is er-model; add a relational-algebra topic."
+3e4ac3299ea14fae,yes,yes,yes,yes,yes,"Both true. The P explanation overstates things a little: parameters are safe from injection, but a prepared statement is not immune to injection in general."
+b80f3bd619788f89,yes,yes,yes,no,yes,"Verified by closure: B->C, A->E and AD->C are preserved; AC->BE and CE->D are lost. The explanation lists only B->C and A->E as preserved and leaves out AD->C, which is in F. The trap (a spanning FD can be preserved) is about AD->C, which is not an option, so the trap is never tested."
+1be9d49d7bdab96a,yes,yes,yes,no,yes,b_r+b_s=200. Explanation is just '200.'
+8ff5156bd4b1dbb1,yes,yes,yes,no,yes,"No lock after unlock(A); X(B) is held past commit, so it is strict 2PL. Correct. The explanation only repeats the option text; it should point out that unlock(A) comes after the last lock and that X(B) is released after commit."
+11c727c21c89a78f,yes,yes,yes,no,yes,"3(b_r+b_s)=600. With M=22 there are about 5 partitions of about 20 blocks, so no recursion is needed. Explanation is just '600.' It could mention that the 4n_h term is dropped."
+c0b67f6a91c631b4,yes,yes,yes,yes,yes,"111112 leaves, then 11112, 1112, 112, 12, 2, 1 gives 7 levels. Correct."
+2e6d9d78967dab2b,yes,yes,yes,yes,yes,Only CREATE INDEX is DDL. Fine.
+d2332c9a94e5f83a,yes,yes,yes,yes,yes,Degree 4. Trivial but fine.
+53c56879c02c3447,yes,yes,yes,yes,yes,"Both false. P is about backup, but the topic is log-based-recovery; a backup topic tag would fit better."
+a9324ef316d36a84,yes,yes,yes,yes,yes,"Keys B and CD; every LHS is a superkey, so BCNF. Correct."
+068f164f7e0e7bcf,yes,yes,yes,yes,yes,"4+1=5. The stem says 'as in the previous part', so it must be shown after 4c5609b2ca118fb6 in the same group."
+a57371c987a9a9a5,yes,no,yes,no,no,"C=50 is correct: after redo C=50; undo T4 gives 70, undo T3 gives 50. The shared log is inconsistent: T1 starts before the checkpoint and never commits, yet <checkpoint {T2, T3}> leaves T1 out of the active list. That is an invalid log and will confuse students, especially in sibling undo/redo-list parts. Explanation is just 'C = 50.' with no trace."
+b482c6eb84c15f7d,yes,yes,yes,yes,yes,"20 rec/block, 5000 blocks, 256 entries/block, ceil(5000/256)=20. Correct."
+fd06e95e31dc0ce8,yes,yes,yes,yes,yes,INSERT and SELECT are DML. Correct.
+18e91dc167b79541,yes,yes,yes,yes,yes,Both false. Correct.
+16420dbae89a62a2,yes,yes,yes,no,yes,"T2 reads A from uncommitted T1 and commits before T1, so the schedule is not recoverable. Correct. The explanation does not name the offending read or the commit order."

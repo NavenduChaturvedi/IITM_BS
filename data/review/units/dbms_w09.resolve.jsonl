@@ -12,4 +12,4 @@
 {"id": "9165fd1d3aef1275", "answer": ["a"], "note": "P true: B+ tree leaves are linked for ordered range scans. Q false: a file can have only one clustering/primary index (physical order is unique)."}
 {"id": "28f5584f5f1394d7", "answer": 64, "note": "Internal: 8n+8(n-1)<=1024 => n<=64.5 => n=64. Leaf: 16(n-1)+8<=1024 => n<=64.5, consistent, n=64."}
 {"id": "4c5609b2ca118fb6", "answer": 4, "note": "Leaves: ceil(1e6/63)=15874. L1=ceil(15874/64)=249. L2=ceil(249/64)=4. L3=ceil(4/64)=1(root). 4 levels total."}
-{"id": "068f164f7e0e7bcf", "answer": 5, "note": "4 index levels (root to leaf) + 1 read to fetch the actual data record via the leaf's record pointer = 5 block reads."}
+{"id": "b78dd60a61117d63", "answer": 5, "note": "4 index levels (root to leaf) + 1 read to fetch the actual data record via the leaf's record pointer = 5 block reads. [carried: wording-only fix]"}

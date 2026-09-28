@@ -9,7 +9,7 @@
 {"id": "0145d36afe497202", "answer": ["a", "b", "d"], "note": "Join commutativity, cascade of selections, and cascade of projections (when L1 subset L2) all hold; projection does not distribute over set difference in general (c is false)."}
 {"id": "d85029f4971d0a29", "answer": ["a"], "note": "P correctly describes materialized vs. pipelined evaluation. Q is false -- cost-based optimizers use estimates and pruned search spaces, not exhaustive guarantees of optimality."}
 {"id": "7b622d1030c6814b", "answer": ["c"], "note": "Index nested-loop join requires an index on the inner relation's join attribute (P true); hash join is used for equi-joins/natural joins (Q true)."}
-{"id": "f69bc91d02124354", "answer": ["c"], "note": "Pushing selections below joins shrinks intermediate results (P true); an equality lookup on a primary B+-tree key costs about height+1 block reads (Q true)."}
+{"id": "c30585ca3bd39851", "answer": ["c"], "note": "Pushing selections below joins shrinks intermediate results (P true); an equality lookup on a primary B+-tree key costs about height+1 block reads (Q true). [carried: wording-only fix]"}
 {"id": "eda23e237d0d5da0", "answer": 600, "note": "Chunks of outer = ceil(100/20)=5 (M-2=20); cost = 5*bs + br = 5*100+100 = 600."}
 {"id": "1be9d49d7bdab96a", "answer": 200, "note": "Merge join on already-sorted relations costs br+bs = 100+100 = 200 (single pass, no sort cost)."}
 {"id": "11c727c21c89a78f", "answer": 600, "note": "Hash join without recursive partitioning, ignoring partly filled blocks: cost = 3*(br+bs) = 3*200 = 600."}

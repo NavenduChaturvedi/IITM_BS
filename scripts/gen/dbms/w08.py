@@ -156,10 +156,11 @@ def comp_group(rng):
     pm = meta(W, "file-organization", "fixed-length records", "dw8-comp-file", "medium", hint="Record size is the sum of field sizes.", expl="Computed from the stated sizes.")
     shared = (f"A `student` file stores {N:,} fixed-length records with fields "
               + ", ".join(f"{n} ({s} bytes)" for n, s in fs) + f". Blocks are {B} bytes and records do not span blocks; there is no block header.")
-    c1 = nat(meta(W, "file-organization", "blocking factor", "dw8-comp-file-a", "easy", hint="floor(B / r).", expl=f"r = {r} bytes; floor({B}/{r}) = {bf}."),
+    c1 = nat(meta(W, "file-organization", "blocking factor", "dw8-comp-file-a", "easy", hint="floor(B / r).",
+                  expl=f"Record size r = " + " + ".join(str(sz) for _, sz in fs) + f" = {r} bytes; floor({B}/{r}) = {bf} records per block."),
              "How many records fit in one block?", bf)
-    c2 = nat(meta(W, "file-organization", "blocks needed", "dw8-comp-file-b", "medium", trap="round up the number of blocks", hint="ceil(N / bf).",
-                  expl=f"ceil({N}/{bf}) = {blocks}."), "How many blocks does the file need?", blocks)
+    c2 = nat(meta(W, "file-organization", "blocks needed", "dw8-comp-file-b", "medium", trap="round up the number of blocks" if N % bf else None, hint="ceil(N / bf).",
+                  expl=f"{bf} records per block (r = {r} bytes), so ceil({N}/{bf}) = {blocks} blocks."), "How many blocks does the file need?", blocks)
     c3 = nat(meta(W, "file-organization", "unused space per block", "dw8-comp-file-c", "medium", hint="B - bf × r.", expl=f"{B} - {bf} × {r} = {wasted} bytes."),
              "How many bytes are left unused in each full block?", wasted)
     return comprehension(pm, shared, [c1, c2, c3])

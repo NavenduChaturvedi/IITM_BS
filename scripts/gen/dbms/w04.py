@@ -220,7 +220,7 @@ THEORY = [
     ("A weak entity set is identified by its discriminator together with the primary key of its identifying entity set.", True, "That combination is its key."),
     ("The participation of a weak entity set in its identifying relationship is always total.", True, "A weak entity cannot exist without its owner."),
     ("A derived attribute must always be stored as a column in the table.", False, "It can be computed from other attributes (for example age from date of birth)."),
-    ("Every relational algebra expression using only select, project and natural join can express division.", False, "Division needs difference (or an equivalent) as well."),
+    ("Division can be expressed using only selection, projection and natural join.", False, "Division needs set difference (or an equivalent) as well."),
     ("In the tuple relational calculus, $\\{t \\mid t \\in R \\wedge t[B] > 5\\}$ is equivalent to $\\sigma_{B > 5}(R)$.", True, "Both return the R tuples with B > 5."),
     ("The natural join of two relations with no common attribute is empty.", False, "It is the Cartesian product."),
     ("A composite attribute becomes one column per simple component when mapped to a table.", True, "Composite attributes are flattened."),
@@ -228,6 +228,17 @@ THEORY = [
     ("Relational algebra operators take relations as input and produce a relation as output.", True, "That closure is what allows nesting."),
     ("$R \\cap S$ can be written as $R - (R - S)$.", True, "Removing from R what is not in S leaves the common tuples."),
 ]
+
+
+def st_topic(stmt: str) -> str:
+    t = stmt[0]
+    if "calculus" in t:
+        return "relational-calculus"
+    if any(k in t for k in ("algebra", "join", "Division", "\\cap", "operators")):
+        return "relational-algebra"
+    if "composite" in t or "table" in t or "column" in t:
+        return "er-to-relational"
+    return "er-model"
 
 
 def theory_pq(rng, diff):
@@ -238,7 +249,7 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in free if s[1] == want[0]])
     q = rng.choice([s for s in free if s[1] == want[1] and s is not p])
     _USED.extend([p, q])
-    m = meta(W, "er-model", "ER and query-language facts", "dw4-theory-pq", diff, source=KNOW, hint="One counterexample makes a statement false.",
+    m = meta(W, list(dict.fromkeys([st_topic(p), st_topic(q)])), "ER and query-language facts", "dw4-theory-pq", diff, source=KNOW, hint="One counterexample makes a statement false.",
              expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?", PQ_OPTIONS, truth_label(p[1], q[1]))
 

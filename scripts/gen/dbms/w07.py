@@ -179,7 +179,7 @@ THEORY = [
     ("Building a query by concatenating user input into the SQL string is safe if the input is short.", False, "Length does not matter; the input can still change the SQL."),
     ("In an ORM, each object of a mapped class typically corresponds to one row of a table.", True, "Class = table, object = row, attribute = column."),
     ("In a 3-tier architecture the client connects directly to the database server.", False, "It connects to the application server."),
-    ("A prepared statement is compiled once and can be executed many times with different parameters.", True, "That also makes it immune to injection through parameters."),
+    ("A prepared statement is compiled once and can be executed many times with different parameters.", True, "Bound parameters are sent as data, so they cannot change the SQL text."),
     ("Embedded SQL needs a preprocessor that turns SQL statements into host-language calls.", True, "EXEC SQL statements are translated before compilation."),
     ("After `rollback()`, changes made before the previous `commit()` are also undone.", False, "Committed work is permanent."),
     ("An ORM removes the need for the database to have a schema.", False, "The ORM maps classes onto an existing (or generated) schema."),

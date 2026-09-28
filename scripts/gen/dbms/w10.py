@@ -112,8 +112,21 @@ def recover(rng, diff, want):
     m = meta(W, "recoverability", "recoverable and cascadeless schedules", "dw10-recoverable", diff,
              trap="recoverable only needs the writer to commit before the reader COMMITS; cascadeless needs it before the reader READS",
              hint="Find each read of an item last written by another uncommitted transaction; compare commit positions.",
-             expl=f"The schedule is {want}.")
+             expl=f"The schedule is {want}. " + reads_expl(S))
     return mcq_fixed(m, f"{show(S)} ($C_i$ = commit of $T_i$)\n\nWhich statement is correct?", list(REC.values()), REC[want])
+
+
+def reads_expl(S) -> str:
+    commit = {t: i for i, (t, o, _) in enumerate(S) if o == "C"}
+    last, notes = {}, []
+    for i, (t, o, x) in enumerate(S):
+        if o == "W":
+            last[x] = t
+        elif o == "R" and x in last and last[x] != t:
+            w = last[x]
+            notes.append(f"$R_{t}({x})$ reads $T_{w}$'s write " + ("after" if commit.get(w, 10 ** 9) < i else "before") + f" $C_{w}$, and $C_{w}$ comes "
+                         + ("before" if commit.get(w, 10 ** 9) < commit.get(t, 10 ** 9) else "after") + f" $C_{t}$")
+    return ("; ".join(notes) + ".") if notes else "No transaction reads a value written by another transaction."
 
 
 def two_pl(rng, diff):
@@ -130,7 +143,8 @@ def two_pl(rng, diff):
     good = opts[0] if strict else opts[1] if is2pl else opts[2]
     m = meta(W, "concurrency-control", "two-phase locking", "dw10-2pl", diff, trap="strict 2PL holds exclusive locks until commit; shared locks may be released earlier",
              hint="2PL: no lock after the first unlock. Strict 2PL: also every exclusive lock is held until commit.",
-             expl=f"{good}.")
+             expl=f"{good}: " + ("every lock comes before the first unlock" if is2pl else "a lock is requested after an unlock, which breaks the growing/shrinking rule")
+                  + ("; every exclusive lock is released only after commit." if strict else "; an exclusive lock is released before commit." if is2pl else "."))
     return mcq_fixed(m, f"{txt}\n\nWhich description fits $T_1$?", opts, good)
 
 

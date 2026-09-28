@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165 = 15 x 11, CHECKPOINT D passed loop 2, delegated review D22); next: DBMS, then MAD I (D21) | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180 = 15 x 12, CHECKPOINT D passed loop 1: 19/20). MAD I in progress (W1-W2 done). Then stats-2 (D21) | CHECKPOINT D per course |
 | D4 | Merge + readiness report | TODO | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
@@ -15,7 +15,7 @@
 | Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
 |---|---|---|---|---|---|
 | dbms (BSCS2001) | 180 | 180 | 180 | 2 | 1,2,3,4,5,6,7,8,9,10,11,12 |
-| mad-1 (BSCS2003) | 180 | 15 | 15 | 0 | 1 |
+| mad-1 (BSCS2003) | 180 | 29 | 29 | 1 | 1,2 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
 | stats-2 (BSMA1004) | 180 | 0 | 0 | 0 | - |
 <!-- COUNTS:END -->
@@ -26,6 +26,23 @@
 | 2026-09-28 | D2+D3 | Claude Code usage only (no API key). 11 units, 352 answerable generated, 349 accepted; 11 blind re-solve subagent runs (~70-80k tokens each) | cannot estimate in USD from inside the session; check the usage page | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / DBMS complete + CHECKPOINT D (delegated), MAD I started
+- **Did:**
+  - DBMS W1-W12 generators (scripts/gen/dbms/w01..w12.py, relevance.py). Every computed answer comes from code: sqlite on 4 original sample DBs (NULL traps real), a set-semantics relational-algebra evaluator, FD algorithms (closure, keys, canonical-cover tests, NF, tableau chase cross-checked vs the binary test on 3000 random cases), schedule analysis, extendible-hashing and recovery-log simulators, textbook cost formulas with conventions stated in stems. Knowledge items (P/Q, classifications) are independent_solve_match.
+  - 12 units: 180 answerable, 15 per week, all blind-verified. Rejected on the way: 2 (W7: one blind disagreement where the solver mis-summed -> dropped per D10; one near-duplicate), both replaced via the new scripts/gen/topup.py.
+  - Harness: select.py ranks by weight minus repeats and drops difficulty caps before format caps (D24); near-duplicate check uses token-sequence similarity (D25, fixed false positives on FD/schedule items); topup.py, pending_blind.py (keep blind answers for unchanged ids after a rebuild), precheck.py (dedupe before the blind pass).
+  - CHECKPOINT D (delegated, D22): 20 random items (seed 20260930), independent opus reviewer: **19/20 = 95% -> PASS**, all 20 keys correct. The reject was a real bug: W11 checkpoint records omitted started-but-uncommitted transactions (fixed; W11 regenerated and re-blind-checked 15/15). All other findings fixed too: bare-number explanations (W8, W9, W10, W12 now show the working), dependency-preservation explanation now lists all of F, garbled W4 P statement reworded, per-statement topic tags for W4/W11 P/Q, a prepared-statement overclaim, an ambiguous "height + 1" wording. Wording-only stem fixes carried blind answers by position (rebuild_carry); explanation-only fixes keep ids.
+  - MAD I: taxonomy drafted (12 official titles, derived sub-topics). W1 (web/HTTP) 15/15, W2 (HTML/CSS; selector matches computed with soupsieve) 14 + 1 pending. W3 (Jinja, rendered with Jinja2 autoescape on) in blind pass. Caught a Jinja precedence trap (`i + j is even` = `i + (j is even)`) before it shipped.
+- **Evidence:**
+```
+$ python -m pytest -q                      -> 36 passed
+$ python scripts/validate_questions.py     -> dbms.jsonl: 192 items, 0 errors (180 answerable + 12 parents); mad-1.jsonl ok
+data/review/unit_log.csv                   -> DBMS blind agreement 100% in 11/12 units (W7 94%: 1 solver slip, dropped)
+data/review/qa_agent_dbms_2026-09-28.csv   -> 19/20 acceptable (>= 90%): PASS
+```
+- **Broken / uncertain:** originality still vacuous (data/raw empty). DBMS/MAD I relevance weights are inferred (QUESTION_STYLES lines are [inferred], no [seen] lists). Blind agreement near 100% means the solver rarely disagrees; the reviewer pass is the stronger check.
+- **Next step:** MAD I W3..W12 the same way (build -> precheck -> blind -> finalize), then CHECKPOINT D for MAD I, then stats-2.
+- **Spend (est.):** ~14 blind-solver runs (~70-90k tokens each) + 1 reviewer run. USD not estimable in-session.
 ### 2026-09-28 (cont.) / maths-2 CHECKPOINT D (delegated) + 15-per-week trim
 - **Did:** NV delegated the 20-item review (D22) and changed scope: 15 most exam-relevant questions per week (D20), DBMS and MAD I next (D21).
   - Review loop 1: Claude 19/20, independent reviewer (opus, fresh context) 15/20 -> FAIL. Causes: P/Q items tagged with one fixed topic per week (now tagged per statement, 17 items retagged), degenerate b = (0, 0, c) in W2, ambiguous "minimum rate" + unreadable unit vectors in W10, generic explanations (W4, W6, W11).

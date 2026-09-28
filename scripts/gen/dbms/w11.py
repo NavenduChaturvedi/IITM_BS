@@ -23,13 +23,13 @@ def gen_log(rng, n_txn=4, items="ABC", checkpoint=True):
     """A log as a list of records; values are integers. Returns (log, initial values)."""
     init = {x: rng.choice(range(10, 100, 10)) for x in items}
     cur = dict(init)
-    active, log = [], []
+    active, idle, log = [], [], []  # idle: finished its writes but never committed (still active for recovery)
     todo = list(range(1, n_txn + 1))
     writes = {t: rng.randint(1, 2) for t in todo}
     cp_at = rng.randint(3, 6) if checkpoint else None
     while todo or active:
         if cp_at is not None and len(log) >= cp_at:
-            log.append(("checkpoint", tuple(sorted(active))))
+            log.append(("checkpoint", tuple(sorted(active + idle))))  # every started, uncommitted transaction
             cp_at = None
             continue
         choices = []
@@ -60,6 +60,8 @@ def gen_log(rng, n_txn=4, items="ABC", checkpoint=True):
             active.remove(t)
             if rng.random() < 0.65:
                 log.append(("commit", t))
+            else:
+                idle.append(t)
             # a transaction without a commit record is treated as still running at the crash
     if cp_at is not None:
         log.insert(min(cp_at, len(log)), ("checkpoint", ()))
@@ -103,6 +105,18 @@ def value_after(log, init, x):
     return val[x]
 
 
+def value_trace(log, init, x) -> str:
+    ups = [r for r in log if r[0] == "update" and r[2] == x]
+    undo, _ = classify(log)
+    after_redo = ups[-1][4] if ups else init[x]
+    undone = [r for r in ups if r[1] in undo]
+    if not undone:
+        return f"Redo leaves {x} = {after_redo}; no uncommitted transaction wrote {x}, so {x} = {after_redo}."
+    first = undone[0]
+    return (f"Redo leaves {x} = {after_redo}. Undo walks back over the updates of " + ", ".join(sorted({f'T{r[1]}' for r in undone}))
+            + f"; the earliest of them restores its old value {first[3]}, so {x} = {value_after(log, init, x)}.")
+
+
 def ok_log(log):
     undo, redo = classify(log)
     return undo and redo and any(r[0] == "checkpoint" and r[1] for r in log)
@@ -138,7 +152,7 @@ def value_q(rng, diff):
     v = value_after(log, init, x)
     m = meta(W, "log-based-recovery", "value after recovery", "dw11-value-after", diff, trap="undo restores the OLD value of the earliest update by an uncommitted transaction",
              hint="Redo all updates in log order, then undo the uncommitted transactions backwards (restore old values).",
-             expl=f"After redo and undo, {x} = {v}.")
+             expl=value_trace(log, init, x))
     return nat(m, f"Each update record is `<T, item, old value, new value>`. Recovery repeats history (redoes every logged update in order) and then undoes, "
                   f"in reverse log order, every transaction without a `commit` record.\n\n{log_md(log)}\n\nWhat is the value of {x} after recovery?", v)
 
@@ -211,7 +225,8 @@ def theory_pq(rng, diff):
     p = rng.choice([s for s in free if s[1] == want[0]])
     q = rng.choice([s for s in free if s[1] == want[1] and s is not p])
     _USED.extend([p, q])
-    m = meta(W, "log-based-recovery", "recovery facts", "dw11-theory-pq", diff, source=KNOW, hint="One counterexample makes a statement false.",
+    tp = lambda st: "backup-strategies" if "backup" in st[0] else "failure-classification" if "crash" in st[0] or "Stable storage" in st[0] else "log-based-recovery"
+    m = meta(W, list(dict.fromkeys([tp(p), tp(q)])), "recovery facts", "dw11-theory-pq", diff, source=KNOW, hint="One counterexample makes a statement false.",
              expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
     return mcq_fixed(m, f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?", PQ_OPTIONS, truth_label(p[1], q[1]))
 
@@ -228,7 +243,7 @@ def comp_group(rng):
              "How many transactions must be undone?", len(undo))
     c2 = nat(meta(W, "log-based-recovery", "redo list after a crash", "dw11-comp-log-b", "medium", trap="only commits after the last checkpoint count",
                   hint="commit after the last checkpoint.", expl=f"Redo: {', '.join(f'T{t}' for t in redo)}."), "How many transactions must be redone?", len(redo))
-    c3 = nat(meta(W, "log-based-recovery", "value after recovery", "dw11-comp-log-c", "hard", hint="Redo all, then undo backwards.", expl=f"{x} = {v}."),
+    c3 = nat(meta(W, "log-based-recovery", "value after recovery", "dw11-comp-log-c", "hard", hint="Redo all, then undo backwards.", expl=value_trace(log, init, x)),
              f"What is the value of {x} after recovery?", v)
     return comprehension(pm, shared, [c1, c2, c3])
 

@@ -3,7 +3,7 @@
 {"id": "dda0bd265afc4e09", "answer": ["c"], "note": "RAID 5 gives good capacity efficiency (only 1 disk worth of parity) and survives 1 disk failure, fitting a read-mostly capacity-focused archive."}
 {"id": "2ddd05deac1e0ffb", "answer": ["b"], "note": "RAID 1 (mirroring) has no parity computation overhead, giving the fastest small writes while surviving 1 disk failure."}
 {"id": "bb45e9838335824f", "answer": 800, "note": "Mean time to first failure among n disks = MTTF/n = 200000/250 = 800 hours."}
-{"id": "423adbe053d38d7b", "answer": 11.10, "note": "Rotation period = 60000/15000 = 4ms, avg rotational latency = 2ms; transfer time = 16KB / (150*1024 KB/s) = 0.104167ms; total = 9 + 2 + 0.104167 = 11.10ms."}
+{"id": "423adbe053d38d7b", "answer": 11.1, "note": "Rotation period = 60000/15000 = 4ms, avg rotational latency = 2ms; transfer time = 16KB / (150*1024 KB/s) = 0.104167ms; total = 9 + 2 + 0.104167 = 11.10ms."}
 {"id": "3ae607fcc0e86d3f", "answer": 3, "note": "floor(1024/300) = 3 records per block (900 bytes used, 124 unused)."}
 {"id": "822ac6ebbbe3df8f", "answer": 1924, "note": "Records/block = floor(4096/300) = 13; blocks = ceil(25000/13) = 1924."}
 {"id": "7f60c1f3e3a1bfa1", "answer": 10910, "note": "Records/block = floor(2048/180) = 11; blocks = ceil(120000/11) = 10910; unsuccessful search in an unordered heap file must scan all blocks."}

@@ -29,6 +29,15 @@ def fanout(B, K, P):
     return (B + K) // (P + K)
 
 
+def level_sizes(leaves, n):
+    out = []
+    x = leaves
+    while x > 1:
+        x = math.ceil(x / n)
+        out.append(x)
+    return out
+
+
 def bplus_order(rng, diff):
     B = rng.choice([512, 1024, 2048, 4096])
     K = rng.choice([8, 10, 12, 16, 20])
@@ -226,12 +235,14 @@ def comp_group(rng):
     shared = (f"A B+ tree index is built on a {K}-byte key. Every node is one {B}-byte block; a pointer is {P} bytes. "
               f"An internal node holds $n$ pointers and $n - 1$ keys; a leaf holds $n - 1$ (key, pointer) pairs and one next-leaf pointer (so both kinds of node have the same $n$). "
               f"The file has {N:,} distinct keys.")
-    c1 = nat(meta(W, "bplus-trees", "B+ tree node capacity", "dw9-comp-idx-a", "easy", hint="$nP + (n-1)K \\le B$.", expl=f"n = {n}."), "What is the largest $n$?", n)
+    c1 = nat(meta(W, "bplus-trees", "B+ tree node capacity", "dw9-comp-idx-a", "easy", hint="$nP + (n-1)K \\le B$.",
+                  expl=f"n·{P} + (n-1)·{K} ≤ {B} gives n ≤ ({B} + {K})/({P} + {K}) = {(B + K) / (P + K):g}, so n = {n}."), "What is the largest $n$?", n)
     c2 = nat(meta(W, "bplus-trees", "B+ tree height", "dw9-comp-idx-b", "medium", hint="Leaves = ceil(N/(n-1)), then divide by n per level.",
-                  expl=f"{leaves:,} leaves, {lv} levels."), "If every node is completely full, how many levels does the tree have (counting the leaves)?", lv)
+                  expl=f"ceil({N:,}/{n - 1}) = {leaves:,} leaves; then " + " → ".join(f"{x:,}" for x in level_sizes(leaves, n)) + f" nodes per level up to the root: {lv} levels."),
+             "If every node is completely full, how many levels does the tree have (counting the leaves)?", lv)
     c3 = nat(meta(W, "bplus-trees", "B+ tree search cost", "dw9-comp-idx-c", "medium", trap="add one access for the record itself",
                   hint="One block read per level, then one for the data record.", expl=f"{lv} index levels + 1 data block = {lv + 1}."),
-             "With the tree as in the previous part and no node cached in memory, how many block reads does an equality search need to fetch the record (index plus data)?", lv + 1)
+             "For this tree with every node full and no node cached in memory, how many block reads does an equality search need to fetch the record (index plus data)?", lv + 1)
     return comprehension(pm, shared, [c1, c2, c3])
 
 

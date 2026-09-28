@@ -1,15 +1,15 @@
-{"id": "ffe7095b99ffa6bd", "answer": ["d"], "note": "Committed by crash: T2, T1, T3; T4 has start but no commit, so only T4 must be undone."}
-{"id": "5dd4487cece607a5", "answer": ["a"], "note": "Only T4 commits; T1, T2, T3 never commit so need undo, not redo. T4's commit is after the checkpoint, so redo T4."}
-{"id": "a63cec841dfc821c", "answer": 40, "note": "Redo all A updates in log order: 40->70->100->110. Undo uncommitted T1,T3 in reverse log order: undo T3's 70->100 (A=70), then undo T1's 40->70 (A=40)."}
-{"id": "58b21f6b6e7b3126", "answer": 70, "note": "Redo all C updates in log order: 70->50->80->90. Undo uncommitted T3,T4's C updates in reverse: undo T4's 80->90 (C=80), undo T4's 50->80 (C=50), undo T3's 70->50 (C=70)."}
-{"id": "b7cb879259cfc93e", "answer": 2, "note": "Differential backups accumulate all changes since the last full backup, so Friday night's differential plus the full backup (2 sets) suffice."}
-{"id": "e26456ba270035b1", "answer": ["a"], "note": "A logic error (division by zero) inside a transaction that prevents it from continuing is a transaction failure."}
-{"id": "27adae3cd588cd43", "answer": ["a"], "note": "A deadlock-victim rollback aborts a single transaction, which is a transaction failure."}
-{"id": "4e6d6f5a26e29ce4", "answer": 1, "note": "Committed: T3 only; uncommitted T1,T2,T4 need undo. Oldest uncommitted start is T1 at line 1; checkpoint is at line 5; min(5,1)=1."}
-{"id": "b266233922e12828", "answer": 1, "note": "Committed: T2,T3; uncommitted T1,T4 need undo. Oldest uncommitted start is T1 at line 1; checkpoint at line 6; min(6,1)=1."}
-{"id": "b6d40b89344ae91f", "answer": ["d"], "note": "P is false (a system crash loses volatile memory contents, not the disks -- that's a disk failure); Q is false (undo processes log records in reverse order). Neither is true."}
-{"id": "53c56879c02c3447", "answer": ["d"], "note": "P describes a differential backup, not an incremental one, so P is false. Q is false because the recovery rule shown needs the start records of transactions active at the checkpoint, which can precede it, so not every record before the checkpoint can be ignored."}
-{"id": "80673692cfc90120", "answer": ["c"], "note": "Deferred modification writes nothing to disk until commit, so no undo is ever needed (P true). Immediate modification writes before commit, so both undo (for aborts) and redo (for commits) may be needed (Q true)."}
-{"id": "148639980b19f26d", "answer": 3, "note": "Only T2 commits; T1, T3, T4 lack a commit record and must all be undone."}
-{"id": "88f2eb1b2cccbf83", "answer": 1, "note": "Only T2 commits, and its commit (line 13) is after the checkpoint (line 7), so only T2 is redone."}
-{"id": "a57371c987a9a9a5", "answer": 50, "note": "Redo all C updates in log order: 40->50 (T2), 50->70 (T3), 70->50 (T4), giving C=50. Undo uncommitted T3,T4 in reverse: undo T4's 70->50 (C=70), then undo T3's 50->70 (C=50); T2's update stays since T2 committed."}
+{"id": "ffe7095b99ffa6bd", "answer": ["d"], "note": "Only T4 has a start record with no commit record; T1,T2,T3 all commit."}
+{"id": "5dd4487cece607a5", "answer": ["a"], "note": "Only T4 committed, and its commit is after the checkpoint, so only T4 is redone."}
+{"id": "a63cec841dfc821c", "answer": 40, "note": "Redo all A updates (40->70->100->110); T1 and T3 are uncommitted, so undo restores A to T1's old value 40 (last undo applied, since T1's update is earliest in the log)."}
+{"id": "58b21f6b6e7b3126", "answer": 70, "note": "Redo all C updates (70->50->80->90); T3 is uncommitted so undo restores C to T3's old value 70 (T2,T4 committed and are skipped)."}
+{"id": "b7cb879259cfc93e", "answer": 2, "note": "Full backup (Sunday) + Friday night's differential (which already covers all changes since Sunday) = 2 sets."}
+{"id": "e26456ba270035b1", "answer": ["a"], "note": "A logic error (divide by zero) aborting one transaction is a transaction failure."}
+{"id": "27adae3cd588cd43", "answer": ["a"], "note": "Deadlock-victim rollback aborts a single transaction, i.e. a transaction failure."}
+{"id": "4e6d6f5a26e29ce4", "answer": 1, "note": "Uncommitted transactions (start, no commit) are T1, T2, T4 (only T3 commits); oldest start is T1's at line 1; min(checkpoint line=4, line 1)=1."}
+{"id": "b266233922e12828", "answer": 1, "note": "Uncommitted transactions are T1 and T4; oldest start among them is T1 at line 1; min(checkpoint line=6, line 1)=1."}
+{"id": "b6d40b89344ae91f", "answer": ["d"], "note": "P is false (disk failure, not system crash, destroys disk contents); Q is false (undo processes records in reverse/backward log order)."}
+{"id": "53c56879c02c3447", "answer": ["d"], "note": "P describes a differential backup, not an incremental one (incremental copies changes since the last backup of any kind); Q is false since active transactions at the checkpoint still require reading back to their start records."}
+{"id": "80673692cfc90120", "answer": ["c"], "note": "Deferred modification writes only at commit so no undo is ever needed; immediate modification can write dirty data early, requiring both undo and redo."}
+{"id": "148639980b19f26d", "answer": 3, "note": "T1, T3, T4 have start records with no commit; only T2 commits, so 3 transactions must be undone."}
+{"id": "88f2eb1b2cccbf83", "answer": 1, "note": "Only T2 commits, and its commit (line 13) is after the checkpoint (line 7), so 1 transaction (T2) is redone."}
+{"id": "a57371c987a9a9a5", "answer": 50, "note": "Redo all C updates in log order (40->50->70->50, final 50); undo of uncommitted T3 and T4 in reverse order last restores C via T3's record to 50 (T2's earlier C update is skipped since T2 committed)."}
