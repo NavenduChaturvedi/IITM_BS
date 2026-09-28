@@ -80,6 +80,10 @@ def build(course: str, week: int, seed: int | None = None) -> int:
     print(f"difficulty {diff} target {TARGET_DIFF}")
     print(f"traps {traps}/{len(blind)} (target ~1/3)")
     print(f"blind file for re-solve: {rel(p['blind'])}")
+    ids = [q["id"] for q in items]
+    dups = sorted({i for i in ids if ids.count(i) > 1})
+    if dups:
+        print(f"WARNING: {len(dups)} duplicate item id(s) {dups}: change the generator before the blind pass")
     return 0
 
 
@@ -151,7 +155,9 @@ def finalize(course: str, week: int, force: bool = False) -> int:
         (dup_items if q["id"] in seen_ids else unique).append(q)
         seen_ids.add(q["id"])
     items = unique
-    resolve = {r["id"]: r.get("answer") for r in load_jsonl(p["resolve"])}
+    resolve: dict = {}
+    for r in load_jsonl(p["resolve"]):  # first occurrence wins, matching the kept copy of a duplicated item
+        resolve.setdefault(r["id"], r.get("answer"))
     if not resolve:
         print(f"FAIL: no blind re-solve file {p['resolve']}")
         return 1

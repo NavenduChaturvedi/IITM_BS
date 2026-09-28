@@ -69,6 +69,8 @@ def grad_component(rng):
 def dir_deriv(rng, diff, as_mcq=False):
     f = rnd_poly(rng)
     a, b = point(rng)
+    if abs(float(sp.diff(f, x).subs({x: a, y: b}))) + abs(float(sp.diff(f, y).subs({x: a, y: b}))) > 60:
+        return dir_deriv(rng, diff, as_mcq)
     while True:
         vx, vy = rng.choice([1, 2, 3, 4, -3]), rng.choice([1, 2, -4, 3])
         if (vx, vy) != (0, 0):
@@ -259,20 +261,20 @@ def domain_mcq(rng, diff):
     return mcq(m, stem, good, rng.sample(wrong, 3), rng)
 
 
-def domain_points_msq(rng, diff):
-    f, desc, pred = rng.choice(DOMAINS)
+def domain_points_msq(rng, diff, which):
+    f, desc, pred = DOMAINS[which]
     pts = []
     while len(pts) < 4:
         a, b = rng.randint(-3, 3), rng.randint(-3, 3)
         if (a, b) not in [p for p, _ in pts]:
             pts.append(((a, b), in_domain(f, a, b)))
     if all(c for _, c in pts) or not any(c for _, c in pts):
-        return domain_points_msq(rng, diff)
+        return domain_points_msq(rng, diff, which)
     stem = f"Select all points in the domain of $f(x, y) = {L(f)}$."
     m = meta(W, "domain-range-level-curves", "domain of a function of two variables", "m2w9-domain-points", diff,
              trap="boundary points: is the inequality strict?", hint="Substitute each point into the restriction.",
              expl=f"The domain is {desc}; in it: " + ", ".join(f"$({a}, {b})$" for (a, b), c in pts if c) + ".")
-    return msq(m, [f"$({a}, {b})$" for (a, b), _ in pts] and stem, [(f"$({a}, {b})$", c) for (a, b), c in pts], rng)
+    return msq(m, stem, [(f"$({a}, {b})$", c) for (a, b), c in pts], rng)
 
 
 LEVELS = [
@@ -297,8 +299,8 @@ def partial_expr(rng, diff):
     f = rnd_poly(rng)
     var = rng.choice([x, y])
     other = y if var == x else x
-    d = sp.simplify(sp.diff(f, var))
-    wrong = [sp.simplify(sp.diff(f, other)), sp.simplify(sp.diff(f, x) + sp.diff(f, y)), sp.simplify(d * 2), sp.simplify(sp.integrate(f, var)), sp.simplify(-d)]
+    d = sp.diff(f, var)
+    wrong = [sp.diff(f, other), sp.expand(sp.diff(f, x) + sp.diff(f, y)), sp.expand(2 * d), sp.expand(-d), sp.expand(sp.diff(f, var).subs(other, 0))]
     stem = f"For $f(x, y) = {L(f)}$, which is $\\dfrac{{\\partial f}}{{\\partial {var}}}$?"
     m = meta(W, "partial-derivatives", "computing partial derivatives", "m2w9-partial-expr", diff,
              hint=f"Hold {other} constant.", expl=f"$f_{var} = {L(d)}$.")
@@ -313,7 +315,7 @@ def gradient_mcq(rng):
     good = f"$({L(g[0])}, {L(g[1])})$"
     wrong = [f"$({L(g[1])}, {L(g[0])})$", f"$({L(-g[0])}, {L(g[1])})$", f"$({L(g[0] + 1)}, {L(g[1])})$", f"$({L(g[0])}, {L(g[1] - 1)})$"]
     stem = f"Find $\\nabla f({a}, {b})$ for $f(x, y) = {L(f)}$."
-    m = meta(W, "gradient", "gradient", "m2w9-gradient-mcq", "medium", hint="(f_x, f_y) evaluated at the point.", expl=f"$\\nabla f({a}, {b}) = {good[1:-1]}$.")
+    m = meta(W, "gradient", "gradient", "m2w9-gradient-mcq", "easy", hint="(f_x, f_y) evaluated at the point.", expl=f"$\\nabla f({a}, {b}) = {good[1:-1]}$.")
     return mcq(m, stem, good, pick(good, wrong), rng)
 
 
@@ -388,7 +390,7 @@ def comp_group(rng):
     c3 = mcq_fixed(meta(W, "continuity-two-variables", "continuity at the origin", "m2w9-comp-origin-c", "medium", methods=["squeeze-theorem"],
                         hint="Is the limit at the origin equal to f(0, 0) = 0?", expl=why + " It equals $f(0, 0)$, so $f$ is continuous there."),
                    "Is $f$ continuous at $(0, 0)$?",
-                   ["Yes, because the limit at the origin is 0", "No, because the limit depends on the path", "No, because f is not differentiable there", "Yes, because both partial derivatives exist"],
+                   ["Yes, because the limit at the origin is 0", "No, because the limit depends on the path", "No, because f is not differentiable there", "No, because f(0, 0) is defined separately"],
                    "Yes, because the limit at the origin is 0")
     return comprehension(pm, shared, [c1, c2, c3])
 
@@ -398,7 +400,7 @@ def generate(rng: random.Random) -> list[dict]:
     items = [
         partial_value(rng, "easy", x), partial_value(rng, "medium", y), grad_component(rng),
         dir_deriv(rng, "medium"), dir_deriv(rng, "hard"),
-        limit_value(rng, "medium"), limit_value(rng, "medium"), limit_sentinel(rng), continuity_const(rng),
+        limit_value(rng, "easy"), limit_value(rng, "medium"), limit_sentinel(rng), continuity_const(rng),
         level_value(rng), partial_value(rng, "easy", y),
         domain_mcq(rng, "easy"), domain_mcq(rng, "medium"), level_mcq(rng),
         limit_mcq(rng, "hard"), limit_mcq(rng, "medium"),
@@ -408,7 +410,7 @@ def generate(rng: random.Random) -> list[dict]:
         discontinuous_mcq(rng),
         limit_msq(rng, "hard"), limit_msq(rng, "medium"),
         partials_msq(rng, "easy"), partials_msq(rng, "medium"),
-        domain_points_msq(rng, "easy"), domain_points_msq(rng, "medium"),
+        domain_points_msq(rng, "easy", rng.choice([0, 4])), domain_points_msq(rng, "medium", rng.choice([1, 3, 5])),
     ]
     items += comp_group(rng)
     return items
