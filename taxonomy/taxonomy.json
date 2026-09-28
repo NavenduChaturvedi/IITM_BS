@@ -1,0 +1,875 @@
+{
+  "version": "0.1.0",
+  "generated_from": "taxonomy/taxonomy.seed.json (P2)",
+  "note": "All maths-2 / stats-2 nodes are derived, not from an official syllabus. Topic ids are stable: never rename, only deprecate.",
+  "subjects": [
+    {
+      "id": "maths-2",
+      "name": "Mathematics for Data Science II",
+      "level": "foundation",
+      "status": "draft",
+      "taxonomy_source": "derived",
+      "taxonomy_source_note": "No official syllabus PDF available (data/raw/maths-2/syllabus/ empty; study.iitm.ac.in blocked from the build container). Weeks 1-11 come from NV's M2 formula sheet. Week 12 unknown. Reconcile against the official syllabus before P5.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Vectors & Matrices, Determinants",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "vector-basics-norm",
+              "name": "Vectors, addition, scalar multiplication, norm",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "matrix-multiplication",
+              "name": "Matrix multiplication (non-commutative)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "determinant-cofactor",
+              "name": "Determinants: 2x2, cofactor expansion",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "determinant-properties",
+              "name": "det(AB), det(A^T), invertibility, det(kA)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Solving Linear Equations",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "det-row-operations",
+              "name": "Effect of row operations on determinant",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "cramers-rule",
+              "name": "Cramer's rule",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "inverse-solve",
+              "name": "Ax=b via A inverse",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "gaussian-elimination",
+              "name": "Gaussian elimination, echelon form",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "system-solution-types",
+              "name": "Consistency; unique / infinite / no solution",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Introduction to Vector Spaces",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "vector-space-axioms",
+              "name": "Vector space definition, closure, axioms",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "subspace-test",
+              "name": "Is this set a subspace?",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "linear-independence",
+              "name": "Linear dependence / independence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Basis and Dimension",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "basis",
+              "name": "Basis: independent + spanning",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "dimension",
+              "name": "Dimension of spaces and subspaces",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "rank-basics",
+              "name": "Rank = pivots = dim(column space) = rank(A^T)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Rank, Nullity & Linear Transformations",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "null-space",
+              "name": "Null space / nullity",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "rank-nullity",
+              "name": "Rank-nullity theorem",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "linear-map-definition",
+              "name": "Linear maps",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "transformation-to-matrix",
+              "name": "Matrix of a linear transformation (standard basis)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Kernel, Image & Matrix Representations",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "kernel-image",
+              "name": "Kernel and image",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "injective-surjective",
+              "name": "One-one / onto via kernel and image",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "matrix-representation-basis",
+              "name": "Matrix representation w.r.t. ordered bases",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "change-of-basis",
+              "name": "Change of basis",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Similar Matrices & Inner Products",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "equivalent-matrices",
+              "name": "Equivalent matrices (same rank)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "similar-matrices",
+              "name": "Similar matrices (same eigenvalues, det, trace)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "inner-product-axioms",
+              "name": "Inner product axioms",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "norm-angle-cauchy-schwarz",
+              "name": "Norm from inner product, angle, Cauchy-Schwarz",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "eigenvalues-2x2",
+              "name": "Eigenvalues of 2x2 (seen in PYQ notes; confirm week)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Orthogonality & Gram-Schmidt",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "orthogonality",
+              "name": "Orthogonal sets, orthogonal matrices",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "orthonormal-basis",
+              "name": "Orthonormal basis, coordinates",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "projection",
+              "name": "Projection onto a vector / subspace",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "gram-schmidt",
+              "name": "Gram-Schmidt process",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "Multivariable Functions & Partial Derivatives",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "domain-range-level-curves",
+              "name": "Domain, range, level curves",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "partial-derivatives",
+              "name": "Partial derivatives",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "gradient",
+              "name": "Gradient",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "directional-derivative",
+              "name": "Directional derivative",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "limits-two-variables",
+              "name": "Limits in 2 variables (path test, squeeze)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "continuity-two-variables",
+              "name": "Continuity in 2 variables",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "Steepest Ascent, Tangent Planes, Critical Points",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "steepest-ascent-descent",
+              "name": "Steepest ascent / descent, max rate",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "tangent-plane",
+              "name": "Tangent plane and normal vector",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "tangent-line-in-direction",
+              "name": "Tangent line to a graph in a direction",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "critical-points",
+              "name": "Finding critical points",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Hessian, Local Extrema, Differentiability",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json",
+          "topics": [
+            {
+              "id": "higher-order-partials",
+              "name": "Higher-order partials, Clairaut",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "hessian",
+              "name": "Hessian matrix",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "second-derivative-test",
+              "name": "Second derivative test (max / min / saddle / inconclusive)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            },
+            {
+              "id": "differentiability",
+              "name": "Differentiability vs continuity vs partials",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: M2 handwritten formula sheet (Weeks 1-11) + PYQ revision notes, via taxonomy.seed.json"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [
+        {
+          "id": "constrained-optimization-lagrange",
+          "name": "Constrained optimization / Lagrange multipliers (appears in exams; week unknown)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: seen in exam papers, week unknown"
+        },
+        {
+          "id": "affine-subspaces",
+          "name": "Affine subspaces of solution sets (appears in exams; week unknown)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: seen in exam papers, week unknown"
+        },
+        {
+          "id": "geometric-transformations",
+          "name": "Rotation / projection as linear maps (appears in exams; week unknown)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: seen in exam papers, week unknown"
+        }
+      ],
+      "methods": [
+        {
+          "id": "cofactor-expansion",
+          "name": "Full cofactor expansion, do not pattern-match"
+        },
+        {
+          "id": "row-proportionality-rank",
+          "name": "Spot proportional rows before eliminating"
+        },
+        {
+          "id": "trace-det-eigen-shortcut",
+          "name": "2x2 eigenvalues via trace and det"
+        },
+        {
+          "id": "spot-dependence",
+          "name": "Spot an obvious combination; more vectors than dimension"
+        },
+        {
+          "id": "transformation-outputs-to-rows",
+          "name": "Each output component becomes a row"
+        },
+        {
+          "id": "check-onto-then-rank-nullity",
+          "name": "Check onto, then rank-nullity gives nullity"
+        },
+        {
+          "id": "unit-vector-then-dot-gradient",
+          "name": "Normalize direction, then gradient dot u"
+        },
+        {
+          "id": "hessian-det-test",
+          "name": "det(H) sign decides; det<0 means saddle"
+        },
+        {
+          "id": "substitute-symmetric-critical-eqs",
+          "name": "Substitute to one variable"
+        },
+        {
+          "id": "lagrange-proportional-shortcut",
+          "name": "Sum of squares + linear constraint: proportional to coefficients"
+        },
+        {
+          "id": "path-test-limit",
+          "name": "Try y=0, y=x for limit DNE"
+        },
+        {
+          "id": "squeeze-theorem",
+          "name": "Bound and squeeze to 0"
+        },
+        {
+          "id": "tangent-plane-formula",
+          "name": "z - z0 = fx(x-x0) + fy(y-y0)"
+        },
+        {
+          "id": "gram-schmidt-projection-subtraction",
+          "name": "Subtract projections on every previous u"
+        }
+      ]
+    },
+    {
+      "id": "stats-2",
+      "name": "Statistics for Data Science II",
+      "level": "foundation",
+      "status": "draft",
+      "taxonomy_source": "derived",
+      "taxonomy_source_note": "No official syllabus PDF available. Week titles/topics come from a third-party formula sheet on NV's Drive, NOT the official syllabus. Its week order (estimation in W7 before MGF in W8) is unconfirmed. Reconcile before P5.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Multiple Random Variables",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "joint-distributions",
+              "name": "Joint PMF/PDF, marginal, conditional, independence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 1: joint PMF, marginal, conditional, Bayes"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Independence & Functions of Random Variables",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "independence-of-rvs",
+              "name": "Independence of random variables (pairwise vs mutual, iid)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 2: independence"
+            },
+            {
+              "id": "functions-of-discrete-rv",
+              "name": "Functions of discrete random variables, PMF of g(X)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 2: Y = g(X)"
+            },
+            {
+              "id": "sum-of-independent-rvs",
+              "name": "Sums of independent RVs (convolution; Poisson and Binomial sums)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 2: convolution"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Expectation, Variance, Covariance, Inequalities",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "expectation-variance-linear",
+              "name": "Expectation/variance of linear combinations (iid)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 3: linearity, Var(aX+b)"
+            },
+            {
+              "id": "covariance",
+              "name": "Covariance and correlation",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 3: Cov, rho"
+            },
+            {
+              "id": "markov-inequality",
+              "name": "Markov inequality",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 3: Markov"
+            },
+            {
+              "id": "chebyshev",
+              "name": "Chebyshev inequality",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 3: Chebyshev"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Continuous Random Variables",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "continuous-rv-pdf-cdf",
+              "name": "PDF, CDF, expectation and variance of continuous RVs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 4: PDF & CDF"
+            },
+            {
+              "id": "conditional-density",
+              "name": "Conditional density",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 4: f(x|A), f(x|y)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Multiple Continuous RVs, Common Models, Limit Theorems",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "joint-continuous-rvs",
+              "name": "Joint/marginal densities of continuous RVs, independence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 5: joint, marginal"
+            },
+            {
+              "id": "standard-distributions",
+              "name": "Normal, uniform, exponential, Poisson, binomial",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 5: common distributions"
+            },
+            {
+              "id": "normal-standardization",
+              "name": "Standardize to Z and use F_Z",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 5: Z=(X-mu)/sigma"
+            },
+            {
+              "id": "lln",
+              "name": "Weak law of large numbers",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 5: LLN"
+            },
+            {
+              "id": "clt",
+              "name": "Central Limit Theorem approximations",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 5: CLT"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Refresher (revision of Weeks 1-5)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [],
+          "kind": "revision",
+          "revises_weeks": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Estimation & Inference I",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "estimators-intro",
+              "name": "Samples, statistics, estimators, standard error",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 7: sample & estimator"
+            },
+            {
+              "id": "bias-risk-mse",
+              "name": "Bias, risk (MSE), consistency of estimators",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 7: bias, MSE"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "MGF, CLT, Sampling from Normal",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "mgf",
+              "name": "Moment generating functions; MGF of a sum of independent RVs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 8: MGF"
+            },
+            {
+              "id": "sampling-distributions",
+              "name": "Sampling distributions: sample mean, chi-square, t, F",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 8: sampling from N(mu, sigma^2)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "MLE, Method of Moments, Confidence Intervals",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "point-estimation-mom-mle",
+              "name": "Method of moments, maximum likelihood",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 9: MLE, MoM"
+            },
+            {
+              "id": "confidence-intervals",
+              "name": "Confidence intervals (known / unknown sigma), width vs n",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 9: CI"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "Bayesian Estimation",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "bayesian-estimation",
+              "name": "Prior, posterior, conjugate priors, posterior mean / MAP",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 10: posterior"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Hypothesis Testing, Z-test",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "hypothesis-testing",
+              "name": "Hypothesis testing: H0/H1, errors, power, p-value, z-test",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 11: setup, errors, Z-test"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Advanced Hypothesis Testing",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+          "topics": [
+            {
+              "id": "t-and-two-sample-tests",
+              "name": "t-test, two-sample and paired t-tests",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 12: t-test"
+            },
+            {
+              "id": "chi-square-and-f-tests",
+              "name": "Chi-square (variance, goodness of fit, independence) and F-tests",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 12: chi-square, F"
+            },
+            {
+              "id": "likelihood-ratio-test",
+              "name": "Likelihood ratio test, Neyman-Pearson",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: 'Statistics 2 Handwritten Formula Sheet W1-12' (Unknown IITians, NV's Drive), week headings + formula groups",
+              "evidence": "Week 12: LRT"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [
+        {
+          "id": "transformations-of-rv",
+          "name": "Transformations of random variables (CDF method)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: taxonomy.seed.json; not placed by the formula sheet"
+        }
+      ],
+      "methods": [
+        {
+          "id": "standardize-to-z",
+          "name": "Rewrite the event in terms of Z"
+        },
+        {
+          "id": "marginalize",
+          "name": "Sum / integrate out the other variable"
+        },
+        {
+          "id": "conditional-is-joint-over-marginal",
+          "name": "f(x|y)=f(x,y)/f(y)"
+        },
+        {
+          "id": "mgf-product-independent-sum",
+          "name": "M_Y = product of M_Xi for independent sums"
+        },
+        {
+          "id": "clt-normal-approx",
+          "name": "Sum of iid: Normal(n mu, n sigma^2)"
+        },
+        {
+          "id": "chebyshev-bound",
+          "name": "P(|Y-mu|<k) >= 1 - var/k^2"
+        },
+        {
+          "id": "log-likelihood-maximize",
+          "name": "Write log-likelihood, differentiate, solve"
+        },
+        {
+          "id": "equate-moments",
+          "name": "Set sample moments equal to population moments"
+        },
+        {
+          "id": "posterior-prior-times-likelihood",
+          "name": "Posterior proportional to prior x likelihood"
+        },
+        {
+          "id": "ci-formula-z",
+          "name": "xbar +/- z * sigma / sqrt(n)"
+        }
+      ]
+    },
+    {
+      "id": "maths-1",
+      "name": "Mathematics for Data Science I",
+      "level": "foundation",
+      "seen_topics_from_file_titles": [
+        "Differentiability & Derivatives",
+        "Limits & Continuity",
+        "Limits for a function of one variable",
+        "Exp & Log functions",
+        "Logarithmic function & properties",
+        "Vertical and horizontal line tests",
+        "Straight lines",
+        "Straight line fit",
+        "Set operations & Venn diagrams"
+      ],
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "stats-1",
+      "name": "Statistics for Data Science I",
+      "level": "foundation",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "python",
+      "name": "Programming in Python / OPPE",
+      "level": "foundation",
+      "seen_sections_oppe2": [
+        "Data Types & Expressions",
+        "Data Processing",
+        "I/O & File Based Problem Solving"
+      ],
+      "mode": "code_python",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "dbms",
+      "name": "Database Management Systems",
+      "level": "diploma",
+      "note": "No source material yet. SQL dojo uses generated problems.",
+      "mode": "sql",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "mad-1",
+      "name": "Modern Application Development I",
+      "level": "diploma",
+      "note": "No source material yet.",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "level": "foundation",
+      "note": "Drive folder exists, not opened.",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    },
+    {
+      "id": "comp-thinking",
+      "name": "Computational Thinking",
+      "level": "foundation",
+      "note": "Drive folder exists, not opened.",
+      "status": "todo",
+      "taxonomy_source": "todo"
+    }
+  ]
+}
