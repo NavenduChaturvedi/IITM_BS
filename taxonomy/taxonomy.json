@@ -1271,9 +1271,355 @@
       "id": "mad-1",
       "name": "Modern Application Development I",
       "level": "diploma",
-      "note": "No source material yet.",
-      "status": "todo",
-      "taxonomy_source": "todo"
+      "status": "draft",
+      "taxonomy_source": "official",
+      "course_code": "BSCS2003",
+      "taxonomy_source_note": "Week titles are OFFICIAL (BSCS2003 page, titles only). Every topic below a title is derived and flagged.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Basic terminologies of the Web",
+          "official_text": "Basic terminologies of the Web",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "web-client-server",
+              "name": "Client-server model, URLs, DNS basics",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "http-basics",
+              "name": "HTTP requests and responses, methods, status codes, headers",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "web-performance-basics",
+              "name": "Latency, bandwidth and simple response-time arithmetic",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Webpages in HTML and CSS",
+          "official_text": "Webpages in HTML and CSS",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "html-structure",
+              "name": "HTML documents, elements, attributes, nesting",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "css-selectors",
+              "name": "CSS selectors, specificity and the cascade",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "css-box-model",
+              "name": "Box model: content, padding, border, margin",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Presentation layer: view",
+          "official_text": "Presentation layer: view",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "mvc-pattern",
+              "name": "Model-View-Controller separation",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "jinja-templates",
+              "name": "Jinja templates: variables, loops, conditionals, filters, inheritance",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "view-accessibility",
+              "name": "Presentation concerns: accessibility and responsive layout",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Models: introduction to databases",
+          "official_text": "Models: introduction to databases",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "sqlite-basics",
+              "name": "Relational storage for apps: SQLite, tables, keys",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "orm-sqlalchemy",
+              "name": "ORM models (Flask-SQLAlchemy): classes, sessions, queries, relationships",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "sql-from-app",
+              "name": "Running SQL from an application",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Controllers: business logic",
+          "official_text": "Controllers: business logic",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "flask-routing",
+              "name": "Flask routes, URL variables, HTTP methods",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "request-response",
+              "name": "Request data (form, args, JSON) and responses, redirects",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "business-logic",
+              "name": "Controllers: validation and business rules",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "APIs and REST APIs",
+          "official_text": "APIs and REST APIs",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "rest-principles",
+              "name": "REST principles: resources, statelessness, uniform interface",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "rest-methods-status",
+              "name": "HTTP methods and status codes for CRUD APIs; idempotence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "json-apis",
+              "name": "JSON request/response bodies, Flask-RESTful style APIs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Backend systems",
+          "official_text": "Backend systems",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "backend-storage",
+              "name": "Backend systems: storage choices, caching, persistence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "sessions-cookies",
+              "name": "Sessions and cookies",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "async-tasks",
+              "name": "Background tasks and message queues (concepts)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Application frontend",
+          "official_text": "Application frontend",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "javascript-basics",
+              "name": "JavaScript basics in the browser",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "dom-events",
+              "name": "DOM manipulation and events",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "fetch-api",
+              "name": "Calling APIs from the frontend (fetch, async)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "Application security",
+          "official_text": "Application security",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "authn-authz",
+              "name": "Authentication vs authorization, password hashing",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "web-attacks",
+              "name": "XSS, CSRF, SQL injection and defences",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "https-tls",
+              "name": "HTTPS / TLS basics",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "Testing of web applications",
+          "official_text": "Testing of web applications",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "testing-levels",
+              "name": "Unit, integration and system testing",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "pytest-basics",
+              "name": "pytest: assertions, fixtures, Flask test client",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "test-coverage",
+              "name": "Test design: boundary values, coverage",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "HTML evolution and beyond HTML",
+          "official_text": "HTML evolution and beyond HTML",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "html5-features",
+              "name": "HTML5 semantic elements, forms and APIs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "web-components-spa",
+              "name": "Beyond HTML: SPAs and component frameworks (concepts)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "markup-formats",
+              "name": "Other markup and data formats (XML, JSON)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Application deployment",
+          "official_text": "Application deployment",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2003 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "deployment-basics",
+              "name": "Deployment: servers, WSGI, environment configuration",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "scaling-caching",
+              "name": "Scaling: load balancing, caching, CDNs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            },
+            {
+              "id": "cloud-platforms",
+              "name": "Cloud / PaaS deployment concepts",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (course notes are not in this repo; contents inferred from the title and the course's stated tools: HTML, CSS, JavaScript, Flask, SQLite)"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [],
+      "methods": [
+        {
+          "id": "trace-template",
+          "name": "Render a Jinja template by hand"
+        },
+        {
+          "id": "specificity-count",
+          "name": "Compare CSS specificity as (ids, classes, elements)"
+        },
+        {
+          "id": "route-matching",
+          "name": "Match a URL and method to a Flask route"
+        },
+        {
+          "id": "status-code-choice",
+          "name": "Pick the HTTP status code for an API outcome"
+        }
+      ]
     },
     {
       "id": "english",
