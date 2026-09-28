@@ -26,3 +26,27 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T17:23:54,mad-1,2,7ef83422c73e64f9,m1w2-selector-count,dedupe: near-duplicate of 6d13a111b485d44d
 2026-09-28T17:25:42,mad-1,2,f16664c960c0a386,m1w2-specificity,"blind re-solve disagrees: got ['c'], computed ['d']"
 2026-09-28T17:37:31,mad-1,10,c3d5110f5a29bc7a,m1w10-theory-pq,"blind re-solve disagrees: got ['b'], computed ['d']"
+2026-09-28T18:21:18,pdsa,1,c097de35c776bda6,p1-comp-rec,originality: 5-gram overlap 0.39
+2026-09-28T18:21:18,pdsa,1,92e66ebaaac3a121,p1-comp-rec-a,comprehension group rejected
+2026-09-28T18:21:18,pdsa,1,2dfba48087fbac01,p1-comp-rec-b,comprehension group rejected
+2026-09-28T18:21:18,pdsa,1,8839ffaf4ce3cd9b,p1-comp-rec-c,comprehension group rejected
+2026-09-28T18:21:19,pdsa,2,4f0bd0d2197827a5,p2-recurrence,originality: 5-gram overlap 0.58
+2026-09-28T18:21:19,pdsa,2,53857cdb03410e0e,p2-recurrence,originality: 5-gram overlap 0.42
+2026-09-28T18:21:19,pdsa,2,019c76254e2b9188,p2-recurrence,originality: 5-gram overlap 0.58
+2026-09-28T18:21:19,pdsa,2,b33de04c26487750,p2-comp-sort,originality: 5-gram overlap 0.34
+2026-09-28T18:21:19,pdsa,2,867b84c06b8035f4,p2-comp-sort-a,comprehension group rejected
+2026-09-28T18:21:19,pdsa,2,b1f4fdc4568bb927,p2-comp-sort-b,comprehension group rejected
+2026-09-28T18:21:19,pdsa,2,2d3f2933d6b8dbc1,p2-comp-sort-c,comprehension group rejected
+2026-09-28T18:21:19,pdsa,3,a3f4f944b1d87aef,p3-linked-list-cost,originality: 5-gram overlap 0.38
+2026-09-28T18:21:24,pdsa,1,c097de35c776bda6,p1-comp-rec,originality: 5-gram overlap 0.39
+2026-09-28T18:21:24,pdsa,1,92e66ebaaac3a121,p1-comp-rec-a,comprehension group rejected
+2026-09-28T18:21:24,pdsa,1,2dfba48087fbac01,p1-comp-rec-b,comprehension group rejected
+2026-09-28T18:21:24,pdsa,1,8839ffaf4ce3cd9b,p1-comp-rec-c,comprehension group rejected
+2026-09-28T18:21:31,pdsa,2,4f0bd0d2197827a5,p2-recurrence,originality: 5-gram overlap 0.58
+2026-09-28T18:21:31,pdsa,2,53857cdb03410e0e,p2-recurrence,originality: 5-gram overlap 0.42
+2026-09-28T18:21:31,pdsa,2,019c76254e2b9188,p2-recurrence,originality: 5-gram overlap 0.58
+2026-09-28T18:21:31,pdsa,2,b33de04c26487750,p2-comp-sort,originality: 5-gram overlap 0.34
+2026-09-28T18:21:31,pdsa,2,867b84c06b8035f4,p2-comp-sort-a,comprehension group rejected
+2026-09-28T18:21:31,pdsa,2,b1f4fdc4568bb927,p2-comp-sort-b,comprehension group rejected
+2026-09-28T18:21:31,pdsa,2,2d3f2933d6b8dbc1,p2-comp-sort-c,comprehension group rejected
+2026-09-28T18:25:35,pdsa,5,f4a6bd96898a3b5a,p5-prim-order,"blind re-solve disagrees: got ['c'], computed ['a']"
