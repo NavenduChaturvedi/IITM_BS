@@ -37,6 +37,7 @@ def check_items(items: list[dict], schema: dict) -> list[str]:
     errs: list[str] = []
     ids, oqids, stems = {}, {}, {}
     parents = {q.get("id") for q in items if q.get("kind") == "comprehension_parent"}
+    parent_stems = {q.get("id"): q.get("stem_md", "") for q in items if q.get("kind") == "comprehension_parent"}
     for n, q in enumerate(items, 1):
         tag = q.get("id", f"line{n}")
         errs += [f"{tag}: schema: {e.message}" for e in v.iter_errors(q)]
@@ -74,7 +75,8 @@ def check_items(items: list[dict], schema: dict) -> list[str]:
                 errs.append(f"{tag}: duplicate official_question_id {oq}")
             oqids[oq] = tag
         if kind != "comprehension_parent" and q.get("stem_md"):
-            h = stem_hash(q["stem_md"] + "|" + "|".join(o.get("text_md", "") for o in opts))
+            ctx = parent_stems.get(q.get("parent_id"), "")  # a child is identified by its shared stem too (D29)
+            h = stem_hash(ctx + "|" + q["stem_md"] + "|" + "|".join(o.get("text_md", "") for o in opts))
             if h in stems:
                 errs.append(f"{tag}: duplicate normalized stem of {stems[h]}")
             stems[h] = tag

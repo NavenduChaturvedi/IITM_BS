@@ -17,13 +17,14 @@
 | dbms (BSCS2001) | 180 | 180 | 180 | 2 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | mad-1 (BSCS2003) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
-| stats-2 (BSMA1004) | 180 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
+| stats-2 (BSMA1004) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 <!-- COUNTS:END -->
 
 ## Cost ledger (estimates, USD)
 | Date | Phase | What ran | Est. cost | Running total |
 |---|---|---|---|---|
 | 2026-09-28 | D2+D3 | Claude Code usage only (no API key). 11 units, 352 answerable generated, 349 accepted; 11 blind re-solve subagent runs (~70-80k tokens each) | cannot estimate in USD from inside the session; check the usage page | ? |
+| 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
 ### 2026-09-28 (cont.) / MAD I complete + CHECKPOINT D (delegated), stats-2 started
