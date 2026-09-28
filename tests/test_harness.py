@@ -141,3 +141,16 @@ def test_option_clash():
     assert unit.option_clash(mk("$x + 1$", "$x+1$"))
     assert unit.option_clash(mk("$-3$", "$3$")) is None
     assert unit.option_clash(mk("$\\begin{pmatrix} 1 & 2 \\end{pmatrix}$", "$\\begin{pmatrix} 2 & 1 \\end{pmatrix}$")) is None
+
+
+def test_identical_items_keep_first(sandbox):
+    unit.build("demo", 1)
+    p = unit.paths("demo", 1)
+    cands = load_jsonl(p["candidates"])
+    write_jsonl(p["candidates"], cands + [dict(cands[0])])
+    blind = load_jsonl(p["blind"])
+    write_jsonl(p["resolve"], [{"id": b["id"], "answer": independent_solve(b)} for b in blind])
+    assert unit.finalize("demo", 1) == 1  # 5/6 = 83% trips the 85% gate on a tiny unit
+    assert unit.finalize("demo", 1, force=True) == 0
+    out = load_jsonl(sandbox / "questions" / "demo.jsonl")
+    assert len(out) == 5 and len({q["id"] for q in out}) == 5

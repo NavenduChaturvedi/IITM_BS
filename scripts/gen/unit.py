@@ -146,12 +146,18 @@ def log_rows(path: Path, header: list[str], rows: list[list]) -> None:
 def finalize(course: str, week: int, force: bool = False) -> int:
     p = paths(course, week)
     items = load_jsonl(p["candidates"])
+    seen_ids, dup_items, unique = set(), [], []
+    for q in items:  # identical generated items share an id: keep the first, log the rest
+        (dup_items if q["id"] in seen_ids else unique).append(q)
+        seen_ids.add(q["id"])
+    items = unique
     resolve = {r["id"]: r.get("answer") for r in load_jsonl(p["resolve"])}
     if not resolve:
         print(f"FAIL: no blind re-solve file {p['resolve']}")
         return 1
     answerable = [q for q in items if q["kind"] != "comprehension_parent"]
     reasons: dict[str, str] = {}
+    n_generated = len(answerable) + len([d for d in dup_items if d["kind"] != "comprehension_parent"])
 
     # 6. blind re-solve
     for q in answerable:
@@ -204,7 +210,7 @@ def finalize(course: str, week: int, force: bool = False) -> int:
 
     accepted = [q for q in items if q["id"] not in reasons]
     acc_ans = [q for q in accepted if q["kind"] != "comprehension_parent"]
-    pass_rate = len(acc_ans) / max(1, len(answerable))
+    pass_rate = len(acc_ans) / max(1, n_generated)
     for q in accepted:
         q["status"] = "verified"
         if q["kind"] != "comprehension_parent":
@@ -212,24 +218,27 @@ def finalize(course: str, week: int, force: bool = False) -> int:
 
     stamp = dt.datetime.now().isoformat(timespec="seconds")
     log_rows(REVIEW / "rejects.csv", ["logged_at", "course", "week", "id", "archetype", "reason"],
-             [[stamp, course, week, q["id"], q.get("archetype"), reasons[q["id"]]] for q in items if q["id"] in reasons])
+             [[stamp, course, week, q["id"], q.get("archetype"), reasons[q["id"]]] for q in items if q["id"] in reasons]
+             + [[stamp, course, week, d["id"], d.get("archetype"), "dedupe: identical to an earlier item in this unit"] for d in dup_items])
     fmt, diff, traps = mix(accepted)
     print(f"blind re-solve agreement: {blind_agree:.1%} ({len(answerable)} answerable)")
     print(f"KaTeX: {katex_blocks - katex_fail}/{katex_blocks} blocks parse")
     print(f"originality: {orig_rejects} rejects; corpus files = {corpus.n_files}" + ("  (WARNING: data/raw empty, check proves nothing)" if corpus.n_files == 0 else ""))
-    print(f"rejected {len(reasons)}; accepted {len(acc_ans)}/{len(answerable)} answerable = pass {pass_rate:.1%}")
+    print(f"rejected {len(reasons) + len(dup_items)}; accepted {len(acc_ans)}/{n_generated} answerable = pass {pass_rate:.1%}")
+    for d in dup_items:
+        print(f"  x {d['id']} (second copy): dedupe: identical to an earlier item in this unit")
     for qid, why in reasons.items():
         print(f"  x {qid}: {why}")
     print(f"accepted mix: format {fmt}, difficulty {diff}, traps {traps}")
     if pass_rate < PASS_MIN and not force:
         print(f"FAIL: pass rate below {PASS_MIN:.0%}; nothing appended. Fix the generator and rebuild.")
         log_rows(REVIEW / "unit_log.csv", ["logged_at", "course", "week", "generated", "accepted", "pass_rate", "blind_agree", "katex_fail", "originality_rejects", "corpus_files", "appended"],
-                 [[stamp, course, week, len(answerable), len(acc_ans), round(pass_rate, 3), round(blind_agree, 3), katex_fail, orig_rejects, corpus.n_files, False]])
+                 [[stamp, course, week, n_generated, len(acc_ans), round(pass_rate, 3), round(blind_agree, 3), katex_fail, orig_rejects, corpus.n_files, False]])
         return 1
     # replace this unit's earlier rows (re-runs), then append
     write_jsonl(out, others + accepted)
     log_rows(REVIEW / "unit_log.csv", ["logged_at", "course", "week", "generated", "accepted", "pass_rate", "blind_agree", "katex_fail", "originality_rejects", "corpus_files", "appended"],
-             [[stamp, course, week, len(answerable), len(acc_ans), round(pass_rate, 3), round(blind_agree, 3), katex_fail, orig_rejects, corpus.n_files, True]])
+             [[stamp, course, week, n_generated, len(acc_ans), round(pass_rate, 3), round(blind_agree, 3), katex_fail, orig_rejects, corpus.n_files, True]])
     print(f"wrote {rel(out)}: {len(others) + len(accepted)} items total")
     return 0
 

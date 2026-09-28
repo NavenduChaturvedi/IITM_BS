@@ -1,0 +1,32 @@
+{"id": "0a2448dfa03b63e8", "answer": 4, "note": "-4+k=0"}
+{"id": "25f2791136917432", "answer": -4, "note": "5k+20=0"}
+{"id": "b424531ba45577ec", "answer": -1.5556, "note": "proj=(14/9,7/9,-14/9)"}
+{"id": "905d919a8ee71c0b", "answer": 0.2727, "note": "proj=(9/11,3/11,3/11)"}
+{"id": "bb7ddd1310c21fa9", "answer": 3.2424, "note": "sum of two projections, w orthogonal"}
+{"id": "a35eb9e5ddea2d48", "answer": 0.6364, "note": "u2=(-16/11,5/11,7/11)"}
+{"id": "bfa22d3069be131f", "answer": 2, "note": "u2=(1,0,2)"}
+{"id": "2c16ab6f7150215b", "answer": -3.6667, "note": "coeff = v.e1 = -11/3"}
+{"id": "e7aeb4d052253530", "answer": -6.1962, "note": "R(300deg)v=(1-2sqrt3,-2-sqrt3)"}
+{"id": "277d7af7f45ac4d8", "answer": 3.1305, "note": "dist=|v-proj_d v|"}
+{"id": "b918514b31911d6e", "answer": 13, "note": "column norm sqrt(25+144)=13"}
+{"id": "c39f55ee5536d4c3", "answer": ["a"], "note": "dot=0, both unit vectors"}
+{"id": "5e58702a69fbc8c9", "answer": ["d"], "note": "dot=0, both unit vectors"}
+{"id": "4a1cb58cb3d9e10b", "answer": ["c"], "note": "proj=(-33/25,0,-44/25)"}
+{"id": "e17fe5cf7c851faa", "answer": ["c"], "note": "proj=(-6/5,-18/5,0)"}
+{"id": "e796be2dabd03528", "answer": ["a"], "note": "e1=(-3/5,4/5), e2=(-4/5,-3/5)"}
+{"id": "5935221114e01b3c", "answer": ["a"], "note": "1/13 scaling gives QtQ=I; others fail"}
+{"id": "5935221114e01b3c", "answer": ["a"], "note": "duplicate id of Q17 w/ options c,d swapped; still a"}
+{"id": "1c43e5ec52283534", "answer": ["d"], "note": "standard CCW rotation matrix form"}
+{"id": "de050a520b95807e", "answer": ["d"], "note": "cross product =(8,3,4)"}
+{"id": "83d0a903530fecd7", "answer": ["d"], "note": "reflection=2proj-v=(-1,2)"}
+{"id": "4e746aafbaa55f23", "answer": ["b"], "note": "P false (proj parallel to u); Q true (Parseval)"}
+{"id": "1dbc21ad037ee9ba", "answer": ["d"], "note": "P false (proj indep of |u|); Q false (detQ=+-1)"}
+{"id": "cd4674fbe1020ec2", "answer": ["a", "b", "c"], "note": "all but d have zero dot product"}
+{"id": "ae92072a5651538c", "answer": ["a"], "note": "only a has unit-norm vectors too"}
+{"id": "2ec767d898fca387", "answer": ["b", "c", "d"], "note": "Q not symmetric; rest true (Q is orthogonal)"}
+{"id": "d202b0cdcc010d6a", "answer": ["b", "c", "d"], "note": "det=1 not 5; rest true"}
+{"id": "d617e6068f336d0e", "answer": ["a", "d"], "note": "a,d give zero dot with both vectors"}
+{"id": "7f3cbf65e883744e", "answer": ["a", "c"], "note": "a,c give zero dot with both vectors"}
+{"id": "0db34dc3842f998f", "answer": -1, "note": "u2=(-1,1,-1)"}
+{"id": "c57e8d4c6a347c5b", "answer": 3, "note": "||u2||^2=1+1+1=3"}
+{"id": "d77f652805c516d9", "answer": -3.3333, "note": "projW=(-10/3,10/3,-10/3)"}
