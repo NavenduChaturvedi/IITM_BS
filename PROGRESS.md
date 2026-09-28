@@ -3,7 +3,7 @@
 ## Status
 | Phase | Name | State | Gate result |
 |---|---|---|---|
-| P0 | NV setup | **BLOCKED on NV** | FAIL: data/raw empty; repo is PUBLIC (SETUP.md assumes private); no API key in env |
+| P0 | NV setup | **BLOCKED on NV** | FAIL: data/raw empty; no API key in env (repo now private, D5 resolved) |
 | P1 | Inventory | Code done, tested | NOT PASSED: `--check` exits 1 because data/raw is empty |
 | P2 | Taxonomy | Done (maths-2, stats-2), all nodes `derived` | PASS (validator exit 0) |
 | P3 | Pilot ingestion | **BLOCKED** (no files, copyright question D5, no API key). Data-free tooling built. | CHECKPOINT A not reached |
@@ -71,7 +71,7 @@ review.html headless smoke test (390px wide, ?demo): 3 items clicked through, CS
 - **Spend this session (est.):**
 
 ## Open questions for NV
-1. **The repo is PUBLIC.** SETUP.md assumes a private repo holding `data/raw/`. Pick one:
+1. ~~RESOLVED 2026-09-28: repo made private, data/raw un-ignored (D5).~~ **The repo was PUBLIC.** SETUP.md assumes a private repo holding `data/raw/`. Pick one:
    (a) make `NavenduChaturvedi/IITM_BS` private (GitHub -> Settings -> Danger Zone -> Change visibility), then remove `data/raw/` from `.gitignore` (recommended: simplest, and matches SETUP.md);
    (b) keep it public and put `data/raw/` plus all ingested outputs (`data/questions/*.jsonl` from PDFs, review samples) in a separate private repo. Extracted stems are copyrighted text too, not just the PDFs.
    Until you answer, nothing ingested gets committed (D5).
