@@ -28,6 +28,8 @@ def weight(archetype: str) -> int:
     for tail in ("-a", "-b", "-c", "-d"):
         if suffix.endswith(tail) and suffix[:-2].startswith("comp-"):
             base = suffix[:-2]
+    if base.startswith("rev-"):  # week 6 revision items weigh like their originals
+        base = base[4:]
     if base in SEEN:
         return 3
     if base in PERIPHERAL:
