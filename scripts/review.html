@@ -175,16 +175,21 @@ function summary(){
   const rows=stats().map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="meta">${r[2]}</td></tr>`).join("");
   $("#view").innerHTML=`<div class="card"><h1>Done</h1><p class="meta">Tap <b>Export CSV</b> and put the file in <code>data/review/</code>.</p>
     <table><tr><th>Metric</th><th>You</th><th>Need</th></tr>${rows}</table>
-    <div class="nav"><button id="back">← Back to last item</button></div></div>`;
+    <p class="meta">If the download does not work on your phone: tap <b>Show CSV</b>, copy everything, and paste it to Claude or into <code>data/review/gold_&lt;date&gt;.csv</code>.</p>
+    <div class="nav"><button id="back">← Back to last item</button><button id="show">Show CSV</button></div>
+    <textarea id="csvout" style="display:none;min-height:180px;margin-top:8px" readonly></textarea></div>`;
   $("#back").onclick=()=>{i=items.length-1; render()};
+  $("#show").onclick=()=>{const t=$("#csvout"); t.style.display="block"; t.value=csvText(); t.focus(); t.select();};
 }
 function csvCell(v){v=String(v??""); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
-$("#export").onclick=()=>{
-  if(!items.length) return;
+function csvText(){
   const head=["id","stem_preview","model_topic","model_methods","model_answer","topic_ok","methods_ok","answer_ok","notes"];
   const rows=items.map(q=>{const m=marks[q.id]||{}; return [q.id,(q.stem_md||"").replace(/\s+/g," ").slice(0,80),(q.topic_ids||[]).join("|"),(q.methods||[]).join("|"),ansText(q),m.topic||"",m.methods||"",m.answer||"",m.notes||""]});
-  const csv=[head,...rows].map(r=>r.map(csvCell).join(",")).join("\n")+"\n";
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  return [head,...rows].map(r=>r.map(csvCell).join(",")).join("\n")+"\n";
+}
+$("#export").onclick=()=>{
+  if(!items.length) return;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csvText()],{type:"text/csv"}));
   a.download=`gold_${new Date().toISOString().slice(0,10)}.csv`; a.click();
 };
 window.addEventListener("load",async()=>{
