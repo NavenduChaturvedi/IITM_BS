@@ -1,0 +1,15 @@
+{"id": "c68169f4c8bcd164", "answer": 101, "note": "Non-null amounts sorted desc: 610(106),450(101),300,300,220,120,90; first fetchone=106, second=101."}
+{"id": "97319d1922310e89", "answer": 50000, "note": "UPDATE is rolled back so unchanged; barista salaries 24000+26000, Esha's NULL salary ignored by SUM."}
+{"id": "2a45036e28161b4e", "answer": 2, "note": "Query becomes (name='bilal' AND pwd='') OR role='staff'; matches bilal and chitra (both role='staff')."}
+{"id": "fb401e8ca7ea28cf", "answer": 4, "note": "Query becomes name='' OR ('1'='1' AND pwd='') OR '1'='1', which is true unconditionally (via the trailing OR '1'='1'), returning all rows."}
+{"id": "cb69fe8dc53cbccf", "answer": ["b", "c"], "note": "b and c are SQL-injection bypasses returning rows without the true password; a returns 0 rows; d actually uses the correct password."}
+{"id": "f0b99acff1183638", "answer": 0, "note": "Parameterized query treats input as literal data; no user named 'x' exists, so 0 rows."}
+{"id": "b5b1f7e82d90bdb7", "answer": ["b"], "note": "Client -> app/API server -> database server is 3-tier."}
+{"id": "8f380e3aa06bd977", "answer": ["a"], "note": "Client sends SQL directly to the DB server with no middle tier: 2-tier."}
+{"id": "eebb600b4771979a", "answer": ["c"], "note": "Standard ORM mapping for a many-to-one (Order belongs to Customer) uses a foreign key customer_id on the order table."}
+{"id": "3e4ac3299ea14fae", "answer": ["c"], "note": "Both statements are standard, correct descriptions of prepared statements and cursors."}
+{"id": "05a87a134679cb66", "answer": ["c"], "note": "Embedded SQL requires a precompiler, and ORM objects typically map one-to-one to rows; both true."}
+{"id": "e41c4715e82e8e50", "answer": ["d"], "note": "ORMs still rely on an underlying schema, and string concatenation of user input is never safe regardless of length; both false."}
+{"id": "9d03697116ac87cb", "answer": 5, "note": "Surat insert commits (5 rows). Agra insert (uncommitted) then Goa insert with duplicate id 5 raises IntegrityError; rollback undoes the uncommitted Agra insert too, leaving 5 rows."}
+{"id": "ab01f086a561e509", "answer": ["b"], "note": "outlet_id 5 was already committed for Surat, so inserting outlet_id 5 again (Goa) violates the primary key."}
+{"id": "41f75d28d109202a", "answer": 7, "note": "With outlet_id 7 for Goa there is no PK conflict; both Agra(6) and Goa(7) commit, giving 4 original + Surat(5) + Agra(6) + Goa(7) = 7 rows."}

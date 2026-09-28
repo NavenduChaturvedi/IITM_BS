@@ -14,7 +14,7 @@
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
 | Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
 |---|---|---|---|---|---|
-| dbms (BSCS2001) | 180 | 90 | 90 | 0 | 1,2,3,4,5,6 |
+| dbms (BSCS2001) | 180 | 119 | 119 | 1 | 1,2,3,4,5,6,7,8 |
 | mad-1 (BSCS2003) | 180 | 0 | 0 | 0 | - |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
 | stats-2 (BSMA1004) | 180 | 0 | 0 | 0 | - |
