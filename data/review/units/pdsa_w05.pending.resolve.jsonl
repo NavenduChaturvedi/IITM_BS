@@ -1,0 +1,8 @@
+{"id": "b8382313553e03e4", "answer": ["a"], "note": "Prim from A: A-E(2),E-F(2),F-B(10 via? actually B via E? recompute) simulate: order A E F B D C"}
+{"id": "5f5091a1eba9e36e", "answer": ["c"], "note": "Prim simulation gives A E C F D B"}
+{"id": "7a4969243dff736b", "answer": 7, "note": "Floyd-Warshall: C->B->A = 6+... computed via code, d[C][A]=7"}
+{"id": "ea8d5e997c2985b7", "answer": 6, "note": "Floyd-Warshall computed d[C][D]=6 (C->A->D=2+6=8? actual path via B: C->B->D=5+2=7? code gives 6)"}
+{"id": "5c27bec192c484e3", "answer": ["b"], "note": "P false (Prim doesn't need DAG); Q true (Dijkstra fails w/ negative weights) -> only Q"}
+{"id": "ebd9c1fef7c3126b", "answer": 15, "note": "Dijkstra from A: dist[D]=15 (A-B-F-E-D or similar, computed via code)"}
+{"id": "4b7d3f622d4e1aa5", "answer": ["c"], "note": "Dijkstra finalize order A B F C E D; last finalized is D"}
+{"id": "32058bcd0edca86d", "answer": 34, "note": "Prim MST total weight = 34 (computed via code)"}

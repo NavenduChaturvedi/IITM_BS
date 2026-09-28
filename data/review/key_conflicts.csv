@@ -1,2 +1,4 @@
 logged_at,subject,source_file,question_ref,key_says,verified_answer,method,status,notes
 2026-09-28,maths-1,Limits & Continuity (Maths 1),Q16,x^2 sin(1/x) is NOT differentiable at 0,differentiable at 0 with f'(0)=0,"limit of h*sin(1/h) as h->0 is 0 (squeeze), sympy check below",confirmed_key_wrong,Known example from CLAUDE.md rule 6; file not yet in data/raw
+2026-09-28,python,data/raw/python/banks (oppe2),Q13 kth_longest_word,"example (['apple', 'banana', 'cherry', 'date'], 2) => 'apple'",bank reference solution gives a different output,ran the bank's own solution on the stated example,conflict_excluded,item not used
+2026-09-28,python,data/raw/python/banks (oppe2),Q89 word_length_histogram,"example ('the cat sat on a mat',) => {3: 3, 2: 1, 1: 1}",bank reference solution gives a different output,ran the bank's own solution on the stated example,conflict_excluded,item not used

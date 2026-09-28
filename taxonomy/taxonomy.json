@@ -844,16 +844,216 @@
     },
     {
       "id": "python",
-      "name": "Programming in Python / OPPE",
+      "name": "Programming in Python",
       "level": "foundation",
-      "seen_sections_oppe2": [
-        "Data Types & Expressions",
-        "Data Processing",
-        "I/O & File Based Problem Solving"
-      ],
+      "status": "draft",
+      "taxonomy_source": "official",
+      "course_code": "BSCS1002",
       "mode": "code_python",
-      "status": "todo",
-      "taxonomy_source": "todo"
+      "taxonomy_source_note": "Week titles OFFICIAL; topics derived. Bank items (OPPE sections) are filed under unplaced_topics, week null.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Introduction to algorithms",
+          "official_text": "Introduction to algorithms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "variables-expressions",
+              "name": "variables, types, expressions",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Conditionals",
+          "official_text": "Conditionals",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "conditionals",
+              "name": "if / elif / else",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Conditionals (continued)",
+          "official_text": "Conditionals (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "conditionals-nested",
+              "name": "nested conditions, boolean logic",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Iterations and ranges",
+          "official_text": "Iterations and ranges",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "loops-ranges",
+              "name": "for, while, range",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Iterations and ranges (continued)",
+          "official_text": "Iterations and ranges (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "loops-nested",
+              "name": "nested loops, patterns",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Basic collections in Python",
+          "official_text": "Basic collections in Python",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "lists-strings",
+              "name": "lists and strings",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Basic collections (continued)",
+          "official_text": "Basic collections (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "dicts-sets-tuples",
+              "name": "dictionaries, sets, tuples",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Basic collections (continued)",
+          "official_text": "Basic collections (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "functions-collections",
+              "name": "functions over collections",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "File operations",
+          "official_text": "File operations",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "file-io",
+              "name": "reading and writing files",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "File operations (continued)",
+          "official_text": "File operations (continued)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "file-processing",
+              "name": "processing file data",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Module system in Python",
+          "official_text": "Module system in Python",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "modules",
+              "name": "import, standard modules",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Basic Pandas and NumPy processing of data",
+          "official_text": "Basic Pandas and NumPy processing of data",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS1002",
+          "topics": [
+            {
+              "id": "pandas-numpy",
+              "name": "basic pandas and numpy",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: official week title (syllabus/official_syllabus.json BSCS1002)"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [
+        {
+          "id": "oppe-basics",
+          "name": "OPPE: data types, expressions and basics",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: section headings of the third-party OPPE banks in data/raw/python/banks"
+        },
+        {
+          "id": "oppe-data-processing",
+          "name": "OPPE: data processing",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: section headings of the third-party OPPE banks in data/raw/python/banks"
+        },
+        {
+          "id": "oppe-io",
+          "name": "OPPE: I/O and file based problem solving",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: section headings of the third-party OPPE banks in data/raw/python/banks"
+        }
+      ],
+      "methods": []
     },
     {
       "id": "dbms",

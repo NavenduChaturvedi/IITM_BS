@@ -22,7 +22,7 @@ TAX = ROOT / "taxonomy" / "taxonomy.json"
 SEED = ROOT / "taxonomy" / "taxonomy.seed.json"
 SCHEMA = ROOT / "schema" / "taxonomy.schema.json"
 KEBAB = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-ACTIVE = {"maths-2", "stats-2", "dbms", "mad-1", "pdsa"}
+ACTIVE = {"maths-2", "stats-2", "dbms", "mad-1", "pdsa", "python"}
 
 
 def all_topics(subj: dict) -> list[dict]:
