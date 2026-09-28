@@ -171,7 +171,7 @@ def finalize(course: str, week: int, force: bool = False) -> int:
     for q in accepted:
         q["status"] = "verified"
         if q["kind"] != "comprehension_parent":
-            q["answer_verified"] = "computed_match"
+            q["answer_verified"] = "computed_match" if q["answer_source"] == "computed" else "independent_solve_match"
 
     stamp = dt.datetime.now().isoformat(timespec="seconds")
     log_rows(REVIEW / "rejects.csv", ["logged_at", "course", "week", "id", "archetype", "reason"],

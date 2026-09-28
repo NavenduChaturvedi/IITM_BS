@@ -31,6 +31,7 @@ class Meta:
     hint: str | None = None
     explanation: str | None = None
     marks: float | None = None
+    answer_source: str = "computed"  # "independent_solve_match" for theory items whose key is not fully code-proved
 
 
 def _base(m: Meta, kind: str, stem: str) -> dict:
@@ -39,7 +40,7 @@ def _base(m: Meta, kind: str, stem: str) -> dict:
     return {
         "id": None, "subject": m.subject, "level": LEVEL.get(m.subject, "foundation"), "kind": kind,
         "parent_id": None, "order_in_parent": None, "stem_md": stem, "options": None,
-        "answer": None, "answer_source": "computed", "answer_verified": "unverified",
+        "answer": None, "answer_source": m.answer_source, "answer_verified": "unverified",
         "marks": m.marks, "topic_ids": m.topic_ids, "week": m.week, "methods": m.methods,
         "difficulty": m.difficulty, "confidence": None, "tagger_rationale": None,
         "hint_md": m.hint, "explanation_md": m.explanation,

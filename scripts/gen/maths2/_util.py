@@ -10,10 +10,82 @@ from scripts.gen.lib import Meta
 SUBJECT = "maths-2"
 
 
-def meta(week, topic, sub_topic, arch, diff, *, conf="official", methods=None, trap=None, hint, expl, marks=None) -> Meta:
+def meta(week, topic, sub_topic, arch, diff, *, conf="official", methods=None, trap=None, hint, expl, marks=None, source="computed") -> Meta:
     return Meta(subject=SUBJECT, week=week, topic_ids=[topic] if isinstance(topic, str) else topic, sub_topic=sub_topic,
                 archetype=arch, difficulty=diff, methods=methods or [], syllabus_confidence=conf, trap=trap,
-                hint=hint, explanation=expl, marks=marks)
+                hint=hint, explanation=expl, marks=marks, answer_source=source)
+
+
+def row_op_tex(op) -> str:
+    kind = op[0]
+    if kind == "swap":
+        return f"R_{op[1] + 1} \\leftrightarrow R_{op[2] + 1}"
+    if kind == "scale":
+        c = op[2]
+        return f"R_{op[1] + 1} \\to {'-' if c == -1 else c}R_{op[1] + 1}"
+    c = op[3]
+    return f"R_{op[1] + 1} \\to R_{op[1] + 1} {'+' if c > 0 else '-'} {'' if abs(c) == 1 else abs(c)}R_{op[2] + 1}"
+
+
+def apply_op(A: sp.Matrix, op) -> sp.Matrix:
+    B = A.copy()
+    if op[0] == "swap":
+        B.row_swap(op[1], op[2])
+    elif op[0] == "scale":
+        B[op[1], :] = op[2] * B[op[1], :]
+    else:
+        B[op[1], :] = B[op[1], :] + op[3] * B[op[2], :]
+    return B
+
+
+def is_ref(M: sp.Matrix) -> bool:
+    """Row echelon form: zero rows at bottom, each leading entry strictly right of the one above."""
+    last = -1
+    seen_zero = False
+    for i in range(M.rows):
+        nz = [j for j in range(M.cols) if M[i, j] != 0]
+        if not nz:
+            seen_zero = True
+            continue
+        if seen_zero or nz[0] <= last:
+            return False
+        last = nz[0]
+    return True
+
+
+def is_rref(M: sp.Matrix) -> bool:
+    if not is_ref(M):
+        return False
+    for i in range(M.rows):
+        nz = [j for j in range(M.cols) if M[i, j] != 0]
+        if nz:
+            j = nz[0]
+            if M[i, j] != 1 or any(M[r, j] != 0 for r in range(M.rows) if r != i):
+                return False
+    return True
+
+
+def system_tex(A: sp.Matrix, b, names=("x", "y", "z", "w")) -> str:
+    eqs = []
+    for i in range(A.rows):
+        terms = ""
+        for j in range(A.cols):
+            c = sp.sympify(A[i, j])
+            if c == 0:
+                continue
+            if not c.is_number:  # symbolic coefficient such as k or a
+                t = sp.latex(c)
+                t = f"({t})" if c.is_Add else t
+                terms = f"{terms} + {t}{names[j]}" if terms else f"{t}{names[j]}"
+                continue
+            coef = "" if abs(c) == 1 else fmt(abs(c))
+            if not terms:
+                terms = f"{'-' if c < 0 else ''}{coef}{names[j]}"
+            else:
+                terms += f" {'-' if c < 0 else '+'} {coef}{names[j]}"
+        rhs = sp.sympify(b[i])
+        eqs.append(f"{terms or '0'} &= {fmt(rhs) if rhs.is_number else sp.latex(rhs)}")
+    return "$$\\begin{aligned} " + " \\\\ ".join(eqs) + " \\end{aligned}$$"
 
 
 def rmat(rng: random.Random, r: int, c: int, lo: int = -4, hi: int = 5, nonzero: bool = False) -> sp.Matrix:
