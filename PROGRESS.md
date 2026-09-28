@@ -14,7 +14,7 @@
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
 | Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
 |---|---|---|---|---|---|
-| maths-2 (BSMA1003) | 350 | 63 | 63 | 1 | 1,2 |
+| maths-2 (BSMA1003) | 350 | 95 | 95 | 1 | 1,2,3 |
 | stats-2 (BSMA1004) | 350 | 0 | 0 | 0 | - |
 <!-- COUNTS:END -->
 
