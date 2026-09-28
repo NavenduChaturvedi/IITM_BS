@@ -1,0 +1,32 @@
+{"id": "d10677015408e91b", "answer": 2, "note": "rank=2, cols=4, nullity=2"}
+{"id": "d6467879330e6125", "answer": 2, "note": "rank=3, cols=5, nullity=2"}
+{"id": "ff32d8450b39c95f", "answer": 6, "note": "nullity = 9-3"}
+{"id": "e676bae2939ab96c", "answer": 2, "note": "onto -> rank=2, nullity=4-2"}
+{"id": "b1723759c8cf0fea", "answer": 18, "note": "(3,-3)=9(0,-1)+3(1,2), T=(-36,18)"}
+{"id": "b051f2784edfd105", "answer": 20, "note": "(4,3)=4(1,-2)+11(0,1), T=(-27,20)"}
+{"id": "859e11a48cc4282f", "answer": 4, "note": "row1 col3 coefficient of z"}
+{"id": "3b1d7db1514ad72c", "answer": -12, "note": "T(2,3)=(11,10), S(11,10)=(7,-12)"}
+{"id": "40213927d9d011c4", "answer": 5, "note": "det=120-24k=0 => k=5"}
+{"id": "deb9a1f4a8e2a966", "answer": 0, "note": "nullspace vector (1,0,-1)"}
+{"id": "f2f9f748a105a678", "answer": 1, "note": "rank of A computed via sympy"}
+{"id": "3d35037b9ab869ce", "answer": ["c"], "note": "only c has no constant/nonlinear term"}
+{"id": "b28e78c3cdc913c5", "answer": ["c"], "note": "only c is linear"}
+{"id": "f279ff40cacf9ff9", "answer": ["b"], "note": "only b is linear"}
+{"id": "3ef0516f348f0eee", "answer": ["a"], "note": "rows match T's coefficients directly"}
+{"id": "cac0cb26a88c8418", "answer": ["d"], "note": "rows match T's coefficients directly"}
+{"id": "b8bdfb6bbb13b506", "answer": ["c"], "note": "nullspace basis {(-2,1,0),(2,0,1)}"}
+{"id": "8c4ec32ace76677c", "answer": ["b"], "note": "nullspace basis {(-2,4,3,0),(1,0,0,1)}"}
+{"id": "8f88240c59f1b8d3", "answer": ["c"], "note": "both P and Q true"}
+{"id": "298bcb27bdd96273", "answer": ["d"], "note": "neither: dim too small/large respectively"}
+{"id": "7347d53acbce7f35", "answer": ["d"], "note": "T(4,1,-1)=(-1,9)"}
+{"id": "6008dc98d0619632", "answer": ["d"], "note": "nullity>=5-3=2, so 1 impossible"}
+{"id": "26e349aaa7c20374", "answer": ["b"], "note": "T(0,0)=(5,0) not zero vector"}
+{"id": "baa97923ca198a28", "answer": ["c"], "note": "only (0,y) is linear"}
+{"id": "15d7df24a7dedb5f", "answer": ["b"], "note": "only (0,-2y) is linear"}
+{"id": "b6478a4fd9bdd9b0", "answer": ["a", "c"], "note": "checked Av=0 for each option"}
+{"id": "a86befa1f178eaab", "answer": ["a", "b"], "note": "checked Av=0 for each option"}
+{"id": "d36238e41ed80437", "answer": ["a", "c"], "note": "rank=2 so nullity=2, not onto"}
+{"id": "90b35feedf1adb37", "answer": ["a", "b"], "note": "rank=3, onto R3, nullity=1"}
+{"id": "2ba8d71c7c84f05f", "answer": 2, "note": "rank of shared matrix A computed"}
+{"id": "3c57e65a634c01e0", "answer": 2, "note": "nullity=4-rank=4-2"}
+{"id": "b34618b16b2c7df0", "answer": ["b"], "note": "only (-6,3,3,3) gives Av=0"}

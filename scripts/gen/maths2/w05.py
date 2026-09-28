@@ -113,7 +113,7 @@ def std_matrix(rng):
     exprs = [lin_tex(list(A[i, :]), "xyz") for i in range(3)]
     stem = f"Let $T(x, y, z) = ({', '.join(exprs)})$. Which matrix $A$ satisfies $T(v) = Av$ (vectors as columns)?"
     m = meta(W, "transformation-to-matrix", "matrix of a linear map (standard basis)", "m2w5-std-matrix", "easy", conf="inferred",
-             methods=["transformation-outputs-to-rows"], trap="writing the coefficients as columns",
+             methods=["transformation-outputs-to-rows"],
              hint="Output component i becomes row i.",
              expl=f"Row $i$ of $A$ holds the coefficients of $x, y, z$ in component $i$: $A = {mat(A)}$.")
     return mcq(m, stem, f"${mat(A)}$", pick(f"${mat(A)}$", [f"${mat(A.T)}$", f"${mat(A[::-1, :])}$", f"${mat(-A)}$", f"${mat(A[:, ::-1])}$"]), rng)
@@ -148,13 +148,15 @@ def from_basis_values(rng, diff):
     Tb = rmat(rng, 2, 2, -4, 5)  # columns: T(b1), T(b2)
     A = Tb * B.inv()
     v = rvec(rng, 2, -4, 5)
+    while any(x == 0 for x in B.solve(v)):  # input must genuinely mix both given vectors
+        v = rvec(rng, 2, -4, 5)
     w = A * v
     k = rng.randrange(2)
     stem = (f"$T: \\mathbb{{R}}^2 \\to \\mathbb{{R}}^2$ is linear with $T{vt(B[:, 0])} = {vt(Tb[:, 0])}$ and $T{vt(B[:, 1])} = {vt(Tb[:, 1])}$. "
             f"Find component {k + 1} of $T{vt(v)}$.")
     c = B.solve(v)
     m = meta(W, "transformation-to-matrix", "a linear map from its values on a basis", "m2w5-from-basis", diff, conf="inferred",
-             trap="the given vectors are not the standard basis" if not B.equals(sp.eye(2)) else None,
+             trap="the given vectors are not the standard basis" if diff == "hard" else None,
              hint="Write the input as a combination of the given vectors, then use linearity.",
              expl=f"${vt(v)} = {fmt(c[0])}{vt(B[:, 0])} + ({fmt(c[1])}){vt(B[:, 1])}$, so $T{vt(v)} = {fmt(c[0])}{vt(Tb[:, 0])} + ({fmt(c[1])}){vt(Tb[:, 1])} = {vt(w)}$.")
     return nat(m, stem, w[k])
@@ -265,7 +267,7 @@ def null_basis_mcq(rng, diff):
              "$\\{" + ", ".join(vt(M[i, :]) for i in range(M.rows) if any(M[i, :])) + "\\}$",
              "$\\{" + ", ".join(vt(v) for v in ns + [ns[0] + ns[-1]]) + "\\}$"]
     stem = f"Which set is a basis of the null space of ${mat(M)}$?"
-    m = meta(W, "null-space", "basis of a null space", "m2w5-null-basis", diff, trap="the rows of A span the row space, not the null space",
+    m = meta(W, "null-space", "basis of a null space", "m2w5-null-basis", diff,
              hint="Solve Ax = 0: one basis vector per free variable.",
              expl=f"Nullity $= {len(ns)}$ and {good} is an independent set of solutions of $Ax = 0$.")
     return mcq(m, stem, good, pick(good, wrong), rng)
