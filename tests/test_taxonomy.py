@@ -39,6 +39,11 @@ def test_catches_unflagged_derived_node():
     assert any("not flagged derived" in e for e in vt.validate(t, SEED, SCHEMA))
 
 
-def test_nothing_claims_official():
-    blob = json.dumps(TAX)
-    assert '"taxonomy_source": "official"' not in blob
+def test_official_nodes_cite_the_official_syllabus():
+    """CLAUDE.md rule 9: a node may only be official if it comes from syllabus/official_syllabus.json."""
+    for s in TAX["subjects"]:
+        for w in s.get("weeks", []):
+            nodes = [w] + w.get("topics", [])
+            for n in nodes:
+                if n.get("taxonomy_source") == "official":
+                    assert n.get("derived_from", "").startswith("official: syllabus/official_syllabus.json"), n

@@ -3,64 +3,188 @@
   "$id": "taxonomy.schema.json",
   "title": "Taxonomy",
   "type": "object",
-  "required": ["version", "subjects"],
+  "required": [
+    "version",
+    "subjects"
+  ],
   "definitions": {
     "topic": {
       "type": "object",
-      "required": ["id", "name", "taxonomy_source"],
+      "required": [
+        "id",
+        "name",
+        "taxonomy_source"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-        "name": {"type": "string", "minLength": 1},
-        "taxonomy_source": {"enum": ["official", "derived"]},
-        "derived_from": {"type": "string"},
-        "evidence": {"type": "string"},
-        "deprecated": {"type": "boolean"}
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_source": {
+          "enum": [
+            "official",
+            "derived"
+          ]
+        },
+        "derived_from": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "deprecated": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     },
     "method": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-        "name": {"type": "string", "minLength": 1}
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
     "week": {
       "type": "object",
-      "required": ["week", "title", "taxonomy_source", "topics"],
+      "required": [
+        "week",
+        "title",
+        "taxonomy_source",
+        "topics"
+      ],
       "properties": {
-        "week": {"type": "integer", "minimum": 1, "maximum": 12},
-        "title": {"type": "string"},
-        "taxonomy_source": {"enum": ["official", "derived"]},
-        "derived_from": {"type": "string"},
-        "kind": {"enum": ["content", "revision"]},
-        "revises_weeks": {"type": "array", "items": {"type": "integer"}},
-        "topics": {"type": "array", "items": {"$ref": "#/definitions/topic"}}
+        "week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "title": {
+          "type": "string"
+        },
+        "taxonomy_source": {
+          "enum": [
+            "official",
+            "derived"
+          ]
+        },
+        "derived_from": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "content",
+            "revision"
+          ]
+        },
+        "revises_weeks": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/topic"
+          }
+        },
+        "official_text": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     }
   },
   "properties": {
-    "version": {"type": "string"},
-    "generated_from": {"type": "string"},
-    "note": {"type": "string"},
+    "version": {
+      "type": "string"
+    },
+    "generated_from": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
     "subjects": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "level", "status", "taxonomy_source"],
+        "required": [
+          "id",
+          "name",
+          "level",
+          "status",
+          "taxonomy_source"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-          "name": {"type": "string"},
-          "level": {"enum": ["foundation", "diploma", "degree"]},
-          "status": {"enum": ["todo", "draft", "reviewed"]},
-          "taxonomy_source": {"enum": ["official", "derived", "todo"]},
-          "taxonomy_source_note": {"type": "string"},
-          "weeks": {"type": "array", "items": {"$ref": "#/definitions/week"}},
-          "unplaced_topics": {"type": "array", "items": {"$ref": "#/definitions/topic"}},
-          "methods": {"type": "array", "items": {"$ref": "#/definitions/method"}}
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "foundation",
+              "diploma",
+              "degree"
+            ]
+          },
+          "status": {
+            "enum": [
+              "todo",
+              "draft",
+              "reviewed"
+            ]
+          },
+          "taxonomy_source": {
+            "enum": [
+              "official",
+              "derived",
+              "todo"
+            ]
+          },
+          "taxonomy_source_note": {
+            "type": "string"
+          },
+          "weeks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/week"
+            }
+          },
+          "unplaced_topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/topic"
+            }
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/method"
+            }
+          },
+          "course_code": {
+            "type": "string"
+          }
         }
       }
     }
