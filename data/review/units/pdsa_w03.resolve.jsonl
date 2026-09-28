@@ -1,5 +1,4 @@
 {"id": "6f20e996fa6a88f8", "answer": 83, "note": "simulated linear probing insert order; 83 collides at home slot6 and slot0, lands in slot1"}
-{"id": "cfa8cd4d7f495dfe", "answer": 39, "note": "39 has home slot9 with no collision, inserted first; stays at slot9"}
 {"id": "c773a877abd61cc6", "answer": ["b", "d"], "note": "checked each order against final table {0:49,3:53,4:44,9:59}: only b and d reproduce it exactly"}
 {"id": "9888071642df61aa", "answer": ["a", "c"], "note": "25 and 32 both hash to slot4 and must collide with 25 first (ending at 4) then 32 displaced to 5; only a and c order 25 before 32"}
 {"id": "243c984d995981b4", "answer": ["a", "c"], "note": "value at a position is a valid pivot iff all elements left are <= it and all right are > it; holds for 3 (pos0) and 20 (pos4), fails for 39 and 23"}
@@ -13,3 +12,5 @@
 {"id": "3650290fb2845074", "answer": 2, "note": "simulated insertion order [16,80,82,54,76,52] into size-11 table: probes=2 (collisions for 82 and 76)"}
 {"id": "44c58bc143a3633e", "answer": 8, "note": "same simulation: 52 lands directly at its home slot 52%11=8 with no collision, T.index(52)=8"}
 {"id": "eee7ef8e7accbb86", "answer": 0.5455, "note": "6 keys inserted into table of size 11: load factor = 6/11 = 0.5454... rounded to 0.5455"}
+{"id": "1f7cb8036908fd9c", "answer": 16, "note": "h(k)=k%10: 39->9, 28->8, 36->6, 37->7, 16->6(taken)->7(taken)->8(taken)->9(taken)->0. Slot 0 holds 16."}
+{"id": "09d6bcdc980945c6", "answer": 11, "note": "deque: append 1,2,3,4; pop() removes rightmost=4; append 5,6,7; pop() removes 7. out=[4,7], sum=11, s=[1,2,3,5,6] len=5. First printed=11 (verified by running the code)."}

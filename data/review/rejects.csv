@@ -50,3 +50,4 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T18:21:31,pdsa,2,b1f4fdc4568bb927,p2-comp-sort-b,comprehension group rejected
 2026-09-28T18:21:31,pdsa,2,2d3f2933d6b8dbc1,p2-comp-sort-c,comprehension group rejected
 2026-09-28T18:25:35,pdsa,5,f4a6bd96898a3b5a,p5-prim-order,"blind re-solve disagrees: got ['c'], computed ['a']"
+2026-09-28T18:39:40,pdsa,3,a3f4f944b1d87aef,p3-linked-list-cost,originality: 5-gram overlap 0.38

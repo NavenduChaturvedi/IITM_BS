@@ -174,4 +174,4 @@ def generate(rng: random.Random) -> list[dict]:
     items = [probe_table(rng, "easy"), probe_table(rng, "medium"), probe_orders(rng, "hard"), probe_orders(rng, "hard"), qs_pivot(rng, "medium"), qs_pivot(rng, "hard"),
              qs_worst(rng, "medium"), qs_worst(rng, "hard"), stack_queue(rng, "easy"), ll_cost(rng, "easy"), ll_cost(rng, "medium"),
              wk.theory_pq(rng, "easy", THEORY, "quicksort", "list and sorting facts", "p3-theory-pq")]
-    return items + comp_group(rng)
+    return items + comp_group(rng) + [stack_queue(rng, "medium")]  # spare added after a W3 originality reject (appended so earlier items are unchanged)

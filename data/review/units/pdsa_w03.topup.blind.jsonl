@@ -1,0 +1,1 @@
+{"id": "09d6bcdc980945c6", "kind": "nat", "stem_md": "```python\nfrom collections import deque\ns = deque()\nout = []\nfor op in [1, 2, 3, 4, 'pop', 5, 6, 7, 'pop']:\n    if op == \"pop\":\n        out.append(s.pop())\n    else:\n        s.append(op)\nprint(sum(out), len(s))\n```\n\nWhat is the first number printed?"}

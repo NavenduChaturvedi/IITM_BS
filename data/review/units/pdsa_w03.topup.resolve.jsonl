@@ -1,0 +1,1 @@
+{"id": "09d6bcdc980945c6", "answer": 11, "note": "deque: append 1,2,3,4; pop() removes rightmost=4; append 5,6,7; pop() removes 7. out=[4,7], sum=11, s=[1,2,3,5,6] len=5. First printed=11 (verified by running the code)."}

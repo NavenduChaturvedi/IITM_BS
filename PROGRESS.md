@@ -3,11 +3,11 @@
 ## Status
 | Phase | Name | State | Gate |
 |---|---|---|---|
-| D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
+| D0 | Prereqs (NV) | Repo private: done. data/raw has PDSA notes + Python banks only; no papers yet for maths-2, stats-2, dbms, mad-1 (see docs/READINESS.md) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
 | D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
-| D4 | Merge + readiness report | TODO | |
+| D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
 ## Dataset counts (update every unit)
@@ -17,7 +17,7 @@
 | dbms (BSCS2001) | 180 | 180 | 180 | 2 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | mad-1 (BSCS2003) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
-| pdsa (?) | ? | 179 | 179 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
+| pdsa (?) | ? | 180 | 180 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | python (?) | ? | 169 | 169 | 0 | - |
 | stats-2 (BSMA1004) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 <!-- COUNTS:END -->
@@ -30,6 +30,21 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / D4 merge + readiness report
+- **Did:**
+  - `scripts/build_index.py` merges all question files into `data/index.json` and writes `docs/READINESS.md`: per-course counts, answer provenance, format/difficulty mix, topic coverage with gaps and thin topics, publish check, originality evidence. Exits 1 if the publish check fails; test added.
+  - Found while merging: PDSA W3 had 14 answerable (an originality reject I missed). Added a spare item at the end of the W3 generator (earlier items byte-identical), blind-solved it plus the probe-table item the reviewer fix changed; W3 back to 15.
+  - `recheck_originality` now checks publishable items only (private bank items match their own source by definition, D35).
+- **Evidence:**
+```
+$ python scripts/build_index.py            -> index 1112 records; publish check PASS
+$ python -m scripts.gen.recheck_originality -> checked 943 publishable items against 6 raw files: 0 fail
+$ python -m pytest -q                      -> 40 passed
+```
+- **Readiness in one line:** 1054 answerable (885 public across maths-2/stats-2/dbms/mad-1/pdsa, 169 private Python). Public set is verified and passes the publish check.
+- **Before any public release (NV):** originality for maths-2, stats-2, dbms and mad-1 was only checked against the PDSA/Python corpus: put their past papers/notes in data/raw/<course>/ and re-run `python -m scripts.gen.recheck_originality`. Topic gaps are listed in READINESS.md (e.g. maths-2 change-of-basis, eigenvalues-2x2; stats-2 lln).
+- **Next:** App phase (PLAN: re-plan engine + SQL dojo now that the dataset exists). CHECKPOINT: NV to confirm starting the app.
+
 ### 2026-09-28 (cont.) / PDSA complete + CHECKPOINT D; Python bank pack
 - **Did:**
   - PDSA W1-W12 (scripts/gen/pdsa/), relevance from the "Exam radar" in NV's course notes (D31). Answers come from running the algorithms (hashing, quicksort, BFS/DFS/topo, Dijkstra/Bellman-Ford/Floyd/Prim/Kruskal, heaps, union-find, BST/AVL, Huffman, intervals, master theorem, DP tables, KMP/Rabin-Karp, vertex cover, LP corners, Edmonds-Karp). W12 is a revision mix of W2-W11 (no cross-week duplicates). 180/180 blind-verified.
