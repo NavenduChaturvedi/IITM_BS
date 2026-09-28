@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "question.schema.json",
+  "title": "Question",
+  "type": "object",
+  "required": [
+    "id",
+    "subject",
+    "level",
+    "kind",
+    "stem_md",
+    "source",
+    "license_status",
+    "answer",
+    "answer_source",
+    "answer_verified",
+    "topic_ids",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable id: first 16 hex of sha1(subject|source_key|official_question_id OR normalized_stem)."
+    },
+    "subject": {
+      "type": "string",
+      "description": "Taxonomy subject id, e.g. maths-2, stats-2, dbms, python."
+    },
+    "level": {
+      "enum": [
+        "foundation",
+        "diploma",
+        "degree"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "mcq",
+        "msq",
+        "nat",
+        "match",
+        "comprehension_parent",
+        "code_python",
+        "sql"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "For comprehension children: id of the comprehension_parent."
+    },
+    "order_in_parent": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "stem_md": {
+      "type": "string",
+      "description": "Markdown with $...$ / $$...$$ LaTeX for KaTeX."
+    },
+    "stem_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text_md"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text_md": {
+            "type": "string"
+          },
+          "is_correct": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "options",
+            "numeric",
+            "range",
+            "text",
+            "code",
+            "sql",
+            "none"
+          ]
+        },
+        "option_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reference_solution": {
+          "type": "string"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "reference_query": {
+          "type": "string"
+        },
+        "schema_id": {
+          "type": "string"
+        },
+        "order_matters": {
+          "type": "boolean"
+        }
+      }
+    },
+    "answer_source": {
+      "enum": [
+        "official_key",
+        "computed",
+        "independent_solve_match",
+        "third_party_key",
+        "llm_solved",
+        "manual",
+        "none"
+      ]
+    },
+    "answer_verified": {
+      "enum": [
+        "unverified",
+        "official",
+        "computed_match",
+        "independent_solve_match",
+        "manual"
+      ]
+    },
+    "marks": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "topic_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "week": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Solution approach / framework ids from taxonomy."
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard",
+        null
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "tagger_rationale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hint_md": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "explanation_md": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "official_exam",
+            "third_party_bank",
+            "own_notes",
+            "generated",
+            "contributed"
+          ]
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "term": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_question_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_seed_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "license_status": {
+      "enum": [
+        "private_reference_only",
+        "publishable"
+      ],
+      "description": "Ingested = private_reference_only. Only generated/contributed items may be publishable."
+    },
+    "extraction": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "text",
+            "vision",
+            "manual",
+            "generated"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost_usd_est": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "raw",
+        "tagged",
+        "verified",
+        "needs_review",
+        "rejected",
+        "published"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

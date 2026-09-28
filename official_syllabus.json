@@ -1,0 +1,719 @@
+{
+ "fetched": "2026-09-28",
+ "source": "https://study.iitm.ac.in/ds/course_pages/<CODE>.html",
+ "courses": {
+  "BSMA1001": {
+   "name": "Mathematics for Data Science I",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Set Theory: number system, sets and operations; relations and functions (types)",
+    "Rectangular coordinate system, straight lines: slope, parallel/perpendicular, representations, general equation, straight-line fit",
+    "Quadratic functions: minima, maxima, vertex, slope; quadratic equations",
+    "Algebra of polynomials: +,-,x,/ ; algorithms; graphs: x-intercepts, multiplicities, end behavior, turning points; graphing and polynomial creation",
+    "Functions: horizontal and vertical line tests; exponential; composite; inverse functions",
+    "Logarithmic functions: properties, graphs, exponential equations, logarithmic equations",
+    "Sequences and limits; function of one variable: graphs and tangents, limits for sequences, limits for functions, limits and continuity",
+    "Derivatives, tangents, critical points: differentiability and the derivative, computing derivatives and L'Hopital's rule, tangents and linear approximation, local maxima/minima",
+    "Integral of a function of one variable: areas, area under a curve, integral; derivatives and integrals",
+    "Graph theory: representation, BFS, DFS, applications; DAGs; complexity of BFS/DFS; topological sorting",
+    "Longest path, transitive closure, matrix multiplication; shortest paths (Dijkstra, Bellman-Ford), all-pairs (Floyd-Warshall), minimum spanning trees (Prim, Kruskal)",
+    "Revision"
+   ],
+   "learning_outcomes": [
+    "Recall basics of sets and number systems",
+    "Use coordinate system, plot straight lines",
+    "Properties/differences of linear, quadratic, polynomial, exponential, logarithmic functions",
+    "Find roots, maxima and minima of polynomials algorithmically",
+    "Represent sets/relations as graphs",
+    "Formulate and solve common real-life problems on graphs"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMA1001.html",
+   "notes": "",
+   "status": "complete"
+  },
+  "BSMA1003": {
+   "name": "Mathematics for Data Science II",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [
+    "BSMA1001"
+   ],
+   "corequisites": [],
+   "weeks_official": 11,
+   "weeks": [
+    "Vectors and matrices: vectors; matrices; systems of linear equations; determinants (parts 1, 2)",
+    "Solving linear equations: determinants (part 3); Cramer's rule; solutions with invertible coefficient matrix; echelon form; row reduction; Gaussian elimination",
+    "Introduction to vector spaces: properties; linear dependence; linear independence (parts 1, 2)",
+    "Basis and dimension: what is a basis; finding bases; rank/dimension; rank and dimension using Gaussian elimination",
+    "Rank and nullity of a matrix; introduction to linear transformation: null space (finding nullity and a basis); linear mapping; linear transformation",
+    "Linear transformation, kernel and images: linear transformations, ordered bases and matrices; image and kernel; examples of bases for kernel and image",
+    "Equivalent and similar matrices; introduction to inner products: equivalence and similarity; affine subspaces and affine mappings; lengths and angles; inner products and norms",
+    "Orthogonality, orthonormality, Gram-Schmidt: orthogonality and linear independence; orthonormal basis; projections using inner products; Gram-Schmidt; orthogonal transformations and rotations",
+    "Multivariable functions, partial derivatives, limit, continuity, directional derivatives: visualization; partial derivatives; directional derivatives; limits; continuity; directional derivative via gradient",
+    "Directional ascent and descent, tangent (hyper)plane, critical points: steepest ascent/descent; tangents; tangent hyperplane; critical points",
+    "Higher-order partial derivatives, Hessian and local extrema (f(x,y) and f(x,y,z)); differentiability for multivariable functions; review of Maths 2"
+   ],
+   "learning_outcomes": [
+    "Matrix algebra and elementary row operations",
+    "Gaussian elimination: solve systems, test linear independence, write dependencies, find subspaces with bases and ranks",
+    "Distances and angles using norms and inner products",
+    "Orthonormal basis via Gram-Schmidt",
+    "Maxima/minima of single-variable functions via derivatives",
+    "Maxima/minima of multivariate functions via vector calculus"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMA1003.html",
+   "notes": "Course page states 11 weeks of coursework. Lagrange multipliers / constrained optimisation are NOT in the listed weeks but appear in past exams: treat as possible bonus/exam topic, flag for review.",
+   "status": "complete"
+  },
+  "BSCS1001": {
+   "name": "Computational Thinking",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Variables, initialization, iterators, filtering, datatypes, flowcharts, sanity of data",
+    "Iteration, filtering, selection, pseudocode, finding max and min, AND operator",
+    "Multiple iterations (non-nested), three prizes problem, procedures, parameters, side effects, OR operator",
+    "Nested iterations, birthday paradox, binning",
+    "List, insertion sort",
+    "Table, dictionary",
+    "Graph, matrix",
+    "Adjacency matrix, edge-labelled graph",
+    "Backtracking, tree, depth first search (DFS), recursion",
+    "Object oriented programming: class, object, encapsulation, abstraction, information hiding, access specifiers",
+    "Message passing, RPC, cache memory, parallelism, concurrency, polling, preemption, multithreading, producer-consumer, atomicity, consistency, race condition, deadlock, broadcasting",
+    "Top-down and bottom-up approach, decision tree, numerical prediction, behaviour analysis, classification"
+   ],
+   "learning_outcomes": [
+    "Procedural approach to real-life problems",
+    "Flowcharts and pseudo-code",
+    "Abstractions: variables, iteration, accumulation, filtering, parametrised procedures, polymorphism, state",
+    "Data structures: lists, trees, matrices, graphs",
+    "Algorithmic techniques: searching, sorting, indexing, matching",
+    "Decomposition: recursion, divide and conquer",
+    "Predict behaviour, design tests, simple debugging"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS1001.html",
+   "notes": "",
+   "status": "complete"
+  },
+  "BSCS2002": {
+   "name": "Programming, Data Structures and Algorithms using Python",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Python refresher",
+    "Complexity, notations, sorting and searching algorithms",
+    "Arrays, lists, stacks, queues, hashing",
+    "Graph algorithms",
+    "Graph algorithms (continued)",
+    "Union-find data structure, priority queue, heap, binary search tree",
+    "Balanced search tree, greedy algorithms",
+    "Divide and conquer",
+    "Dynamic programming",
+    "String / pattern matching algorithms",
+    "Network flows, linear programming, class of algorithms",
+    "Summary"
+   ],
+   "learning_outcomes": [
+    "Asymptotic upper bounds, big O",
+    "Standard data structures: lists, arrays, stacks, queues, heaps",
+    "Compare sorting and searching algorithms",
+    "Represent, manipulate, analyse graphs",
+    "Divide and conquer, dynamic programming",
+    "Linear programming and network flows"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2002.html",
+   "notes": "",
+   "status": "complete"
+  },
+  "BSMA1002": {
+   "name": "Statistics for Data Science I",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Introduction and types of data; descriptive vs inferential statistics; scales of measurement",
+    "Describing categorical data: frequency distribution, graphing best practices, mode and median for categorical variable",
+    "Describing numerical data: frequency tables; mean, median, mode; quartiles, percentiles; range, variance, SD, IQR; five-number summary",
+    "Association between two variables: contingency tables and relative frequencies; scatterplot, covariance, Pearson correlation, point bi-serial correlation",
+    "Basic principles of counting: addition rule, multiplication rule, factorials",
+    "Permutations and combinations",
+    "Probability: basic definitions, events, properties of probability",
+    "Conditional probability: multiplication rule, independence, law of total probability, Bayes' theorem",
+    "Random variables: random experiment, sample space; discrete and continuous; PMF, CDF",
+    "Expectation and variance of a discrete random variable; standard deviation",
+    "Binomial and Poisson random variables: Bernoulli trials, iid, binomial (expectation, variance), Poisson",
+    "Introduction to continuous random variables: area under curve, properties of PDF, uniform, exponential"
+   ],
+   "learning_outcomes": [
+    "Create, download, manipulate, analyse data sets",
+    "Frame questions in terms of variables and cases",
+    "Numerical summaries and visual representations",
+    "Estimate chance via laws of probability",
+    "Translate problems into probability models",
+    "Expectation and variance of a random variable",
+    "Binomial and Normal distributions"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMA1002.html",
+   "notes": "Official page lists Normal distribution among outcomes but the weekly table ends at uniform/exponential; Normal likely appears in Stats 2 / late Stats 1. Reconcile with exam papers.",
+   "status": "complete"
+  },
+  "BSMA1004": {
+   "name": "Statistics for Data Science II",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [
+    "BSMA1002",
+    "BSMA1001"
+   ],
+   "corequisites": [
+    "BSMA1003"
+   ],
+   "weeks_official": 12,
+   "weeks": [
+    "Multiple random variables: two random variables, multiple random variables and distributions",
+    "Multiple random variables: independence; functions of random variables (visualization, functions of multiple RVs)",
+    "Expectations: expected value, variance and SD, covariance and correlation, inequalities",
+    "Continuous random variables: discrete vs continuous, density functions, expectations",
+    "Multiple continuous random variables: two continuous RVs, averages of RVs, limit theorems, jointly Gaussian RVs; probability models for data",
+    "Refresher week",
+    "Estimation and inference I",
+    "Estimation and inference II",
+    "Bayesian estimation",
+    "Hypothesis testing I",
+    "Hypothesis testing II",
+    "Revision week"
+   ],
+   "learning_outcomes": [
+    "Statistical modeling, description of data",
+    "Apply probability distributions to data sets",
+    "Estimation of parameters",
+    "Point and interval estimation",
+    "Testing of hypothesis for mean and variance",
+    "Simple regression models and hypothesis tests"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMA1004.html",
+   "notes": "Weeks 7-11 are titles only on the official page. Sub-topics (MoM, MLE, bias/risk, confidence intervals, z/t tests, regression) inferred from exam papers; flag derived.",
+   "status": "complete"
+  },
+  "BSCS2005": {
+   "name": "Programming Concepts using Java",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Basic OOP: class hierarchy",
+    "Basic OOP: inheritance, overriding",
+    "Basic OOP: polymorphism",
+    "Basic OOP: abstract classes",
+    "Collections, iterators",
+    "Generics, callbacks",
+    "Cloning, I/O serialization, packages",
+    "Cloning, I/O serialization, packages (continued)",
+    "Exception handling",
+    "Concurrent programming",
+    "Concurrent programming (continued)",
+    "Concurrent programming (continued)"
+   ],
+   "learning_outcomes": [
+    "Simple OO programs in Java",
+    "Encapsulation; interface vs implementation",
+    "Abstraction via class/object hierarchy",
+    "Errors and exceptions",
+    "Concurrent access control: locks, semaphores, monitors"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2005.html",
+   "notes": "",
+   "status": "complete"
+  },
+  "BSCS2001": {
+   "name": "Database Management Systems",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Course overview",
+    "Relational model and basic SQL",
+    "Intermediate and advanced SQL",
+    "Relational query languages and database design",
+    "Functional dependency and normal forms",
+    "Functional dependency and normal forms (cont.)",
+    "Application development",
+    "Storage management",
+    "Indexing and hashing",
+    "Transactions",
+    "Backup and recovery",
+    "Query optimization and conclusion"
+   ],
+   "learning_outcomes": [
+    "Intro to databases, database management, security, integrity, concurrency, data warehousing"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2001.html",
+   "notes": "Weeks from official page snippet (instructor: Prof. Partha Pratim Das; textbook Silberschatz-Korth-Sudarshan). Sub-topics inside weeks not listed officially.",
+   "status": "complete"
+  },
+  "BSCS2003": {
+   "name": "Modern Application Development I",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [
+    "BSCS2001"
+   ],
+   "weeks_official": 12,
+   "weeks": [
+    "Basic terminologies of the Web",
+    "Webpages in HTML and CSS",
+    "Presentation layer: view",
+    "Models: introduction to databases",
+    "Controllers: business logic",
+    "APIs and REST APIs",
+    "Backend systems",
+    "Application frontend",
+    "Application security",
+    "Testing of web applications",
+    "HTML evolution and beyond HTML",
+    "Application deployment"
+   ],
+   "learning_outcomes": [
+    "Design a web application",
+    "Distinguish frontend, backend, database activities",
+    "Create such an application with Python and MySQL"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2003.html",
+   "notes": "Project course BSCS2003P (2 credits): HTML, CSS, JavaScript, Flask, API implementation, SQLite. Project is not question-bank material.",
+   "status": "complete"
+  },
+  "BSCS1002": {
+   "name": "Programming in Python",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "prerequisites": [
+    "BSCS1001"
+   ],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Introduction to algorithms",
+    "Conditionals",
+    "Conditionals (continued)",
+    "Iterations and ranges",
+    "Iterations and ranges (continued)",
+    "Basic collections in Python",
+    "Basic collections (continued)",
+    "Basic collections (continued)",
+    "File operations",
+    "File operations (continued)",
+    "Module system in Python",
+    "Basic Pandas and NumPy processing of data"
+   ],
+   "learning_outcomes": [
+    "Variables, expressions, loops, conditionals, functions",
+    "Lists, tuples, dictionaries",
+    "Libraries: random, math, datetime, scipy, matplotlib, pandas",
+    "Cast real-life activities as programming problems",
+    "Readable code and debugging",
+    "Small applications"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS1002.html",
+   "notes": "Assessments include OPPE-style programming exams (see question styles).",
+   "status": "complete"
+  },
+  "BSCS2004": {
+   "name": "Machine Learning Foundations",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "prerequisites": [],
+   "corequisites": [],
+   "weeks_official": 12,
+   "weeks": [
+    "Introduction to machine learning",
+    "Calculus",
+    "Linear algebra: least squares regression",
+    "Linear algebra: eigenvalues and eigenvectors",
+    "Linear algebra: symmetric matrices",
+    "Linear algebra: singular value decomposition; PCA in image processing",
+    "Unconstrained optimisation",
+    "Convex sets, functions, and optimisation problems",
+    "Constrained optimisation and Lagrange multipliers; logistic regression as an optimisation problem",
+    "Examples of probabilistic models in ML",
+    "Exponential family of distributions",
+    "Parameter estimation; expectation maximization"
+   ],
+   "learning_outcomes": [
+    "Recognise ML problems",
+    "Break ML problems into calculus/linear algebra/probability/optimisation",
+    "Equation solving, projection, least squares",
+    "Eigenvalues/vectors, dimensionality reduction",
+    "Gradient descent: use, failure modes, programming, debugging",
+    "Gaussian mixture models"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2004.html",
+   "notes": "",
+   "status": "complete"
+  },
+  "BSHS1001": {
+   "name": "English I",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Sounds and words (vowel and consonant sounds)",
+    "Parts of speech",
+    "Sentences (phrases and idioms)",
+    "Speaking skills (spoken English preliminaries)",
+    "Tenses and agreement in English sentences",
+    "Reading skills (skimming, scanning, comprehension)",
+    "Listening skills",
+    "Aspiration, word stress and syllabification",
+    "Speaking skills (presentation and group discussion)",
+    "Grammar (common errors) and writing skills",
+    "Writing skills (basics of writing)",
+    "Writing skills (professional writing)"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+   "notes": "Text-testable weeks: 1,2,3,5,6,8,10,11,12. Weeks 4,7,9 (speaking, listening, presentation) can only be tested through text scenarios (etiquette, phonetic symbols, purpose of skills). Prescribed: Oxford Modern English Grammar, English Grammar in Use, Short Fiction from South India, English and Soft Skills.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Wide vocabulary and linguistic competence",
+    "Basic sentence types and structural accuracy",
+    "Conventions of language use in speaking and listening",
+    "Creative reading and writing with precision"
+   ],
+   "prerequisites": [],
+   "corequisites": []
+  },
+  "BSHS1002": {
+   "name": "English II",
+   "level": "foundation",
+   "track": "foundation",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Patterns in sentences",
+    "Patterns in sentences (continued)",
+    "Patterns in sentences (continued)",
+    "Listening skills",
+    "Listening skills (continued)",
+    "Speaking skills",
+    "Speaking skills (continued)",
+    "Reading skills",
+    "Writing skills",
+    "Writing skills (continued)",
+    "Social skills",
+    "Social skills (continued)"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+   "notes": "Week titles only on the official page. Original reading passages (short literary pieces) are needed: generate original passages, never reproduce published texts.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Advanced language skills for clear, detailed writing",
+    "Advanced vocabulary; socio-linguistic competence",
+    "Grammatical accuracy and fluent viewpoint expression",
+    "Comprehending underlying meaning in spoken discourse"
+   ],
+   "prerequisites": [
+    "BSHS1001"
+   ],
+   "corequisites": []
+  },
+  "BSCS2006": {
+   "name": "Modern Application Development II",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Basics of JavaScript",
+    "Advanced JavaScript",
+    "Introduction to web frontend",
+    "Introduction to VueJS",
+    "Vue with APIs",
+    "Advanced Vue.js",
+    "Advanced state management",
+    "Authentication and designing APIs",
+    "Asynchronous jobs",
+    "Inter-service messaging and webhooks",
+    "Performance",
+    "Project"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2006.html",
+   "notes": "Week 12 is the project; no question bank for it. Project course BSCS2006P is separate.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Highly interactive frontends using Vue",
+    "Integrate Vue frontend with backend via APIs",
+    "Best practices for designing web APIs; authentication mechanisms",
+    "Handle asynchronous backend jobs",
+    "Caching and performance measurement",
+    "Distinguish frontend, backend and database activities"
+   ],
+   "prerequisites": [
+    "BSCS2003"
+   ],
+   "corequisites": []
+  },
+  "BSSE2001": {
+   "name": "System Commands",
+   "level": "diploma",
+   "track": "programming",
+   "credits": 3,
+   "status": "complete",
+   "weeks": [
+    "GNU/Linux intro; setting up environment; command line; hardware info commands (hwinfo, lshw, df, free); OS/software info; installed/available packages; input/output redirection",
+    "Packages and repositories; apt; file types and commands; file permissions and access modes (symbolic and numeric); environment variables ($HOME, $USER, $PATH)",
+    "Shell variables; prompt strings; symbolic and hard links, inode numbers; root file system; shell shortcuts; slicing output; managing running programs; local/remote shell access",
+    "Redirection to script/variable/logging; pipes; regex and egrep; find and -exec; command line editors (nano, vi, emacs); simple Bash scripts",
+    "How scripts are interpreted; variables in scripts; command-line arguments; conditionals if/else/fi; loops; functions; startup/periodic/recurring tasks",
+    "AWK: statistics on data files, regex in awk, awk as a language; sed: line-by-line replacement, placeholders for matched regex",
+    "make: targets, dependencies, actions, conditional compilation, shell variables to make; packaging: compress, tar, zip, gzip, bzip2, xz; networking: IP, localhost, intranet/public, ports/services, DNS, diagnostics; scripting log analysis",
+    "RAID; Git: workflow, branches, repositories, forks, pull requests, personal access tokens, local vs remote changes; team collaboration on private repositories, issues"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSSE2001.html",
+   "notes": "Official course page states 8 weeks of coursework, 3 credits.",
+   "weeks_official": 8,
+   "learning_outcomes": [
+    "System command line use",
+    "Shell scripting",
+    "Text processing: grep/awk/sed",
+    "make, packaging, networking basics",
+    "Git workflow"
+   ],
+   "prerequisites": [],
+   "corequisites": []
+  },
+  "BSMS2001": {
+   "name": "Business Data Management",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Introduction to economics; basic concepts",
+    "Demand and supply: curves, demand elasticity, supply elasticity",
+    "Business basics; B2C vs B2B; services; organisational buying behaviour; B2B buying situations; decision-making unit; sales techniques",
+    "Excel live sessions: basics to advanced",
+    "Finance and accounts: basic concepts; balance sheet asset/liability side; capital and accounting equation; income statement; timing concepts and dividends; case study",
+    "Financial statements: types of accounts; recording transactions; classification; inventory valuation; depreciation; income statement, balance sheet, cash flow; impact of transactions",
+    "Financial statement analysis: ratio analysis; liquidity and solvency; efficiency and profitability; market valuation ratios",
+    "Case study on financial statement analysis",
+    "Management accounting: applications; classification of costs and profits",
+    "7 steps of B2B professional selling: prospecting, approach, needs analysis, offer, objections/negotiation, conclusion, after-sales",
+    "Negotiation in business: negotiation traps, dashboard ownership and KPI control, managing conflict, data protection and trust",
+    "Service failure and recovery: B2C vs B2B"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+   "notes": "Official page (fetched 2026-09-28) shows an updated syllabus; older snippets differed (case-study style). Trust this list.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Economics, business basics and terminology",
+    "Financial accounting, statements, statement analysis, management accounting",
+    "MS Excel basics",
+    "7-step B2B selling process",
+    "Negotiation in business",
+    "Service failure and recovery, B2C vs B2B"
+   ]
+  },
+  "BSCS2007": {
+   "name": "Machine Learning Techniques",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Introduction; unsupervised learning: representation learning, PCA",
+    "Kernel PCA",
+    "Clustering: K-means, kernel K-means",
+    "Estimation: MLE recap, Bayesian estimation; Gaussian mixture model, EM algorithm",
+    "Supervised regression: least squares; Bayesian view",
+    "Regression: Ridge / LASSO",
+    "Classification: K-NN, decision tree",
+    "Classification: generative models, Naive Bayes",
+    "Discriminative models: perceptron; logistic regression",
+    "Support vector machines",
+    "Ensemble methods: bagging, boosting (AdaBoost)",
+    "Artificial neural networks; multiclass classification"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2007.html",
+   "notes": "Older snippets showed a different week order (Ashish Tendulkar version). Current official page (Arun Rajkumar) is used here.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Model, loss, optimisation, evaluation of ML algorithms",
+    "Underfitting/overfitting remedies",
+    "Choosing among algorithms",
+    "Unsupervised learning techniques"
+   ],
+   "prerequisites": [],
+   "corequisites": [
+    "BSCS2004"
+   ]
+  },
+  "BSCS2008": {
+   "name": "Machine Learning Practice",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "End-to-end ML project on scikit-learn",
+    "End-to-end ML project on scikit-learn (continued)",
+    "Regression on scikit-learn: linear regression, gradient descent (batch and stochastic)",
+    "Polynomial regression; regularized models",
+    "Logistic regression",
+    "Classification: binary classifier",
+    "Classification: multiclass classifier",
+    "Support vector machines using scikit-learn",
+    "Decision trees, ensemble learning, random forests",
+    "Decision trees, ensemble learning, random forests (continued)",
+    "Neural network models in scikit-learn",
+    "Unsupervised learning"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSCS2008.html",
+   "notes": "Companion of MLT. Week 2 of the /ds page shows a copy-paste glitch ('Graph Theory (VOL 3)'); the /diploma page says 'End-to-end ML project (continued)'. Using the latter. Code/practice-heavy: best served by code-reading and output-prediction questions.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "ML project life cycle and tools",
+    "Solve practical problems with scikit-learn and TensorFlow",
+    "Regularization, feature selection, better models",
+    "Evaluate ML algorithms and decide next steps"
+   ],
+   "prerequisites": [
+    "BSCS2004",
+    "BSCS2007"
+   ],
+   "corequisites": []
+  },
+  "BSSE2002": {
+   "name": "Tools in Data Science",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 3,
+   "status": "complete",
+   "weeks": [
+    "Module 1: Discover the data",
+    "Module 2: Get the data",
+    "Module 3: Prepare the data",
+    "Module 4: Model the data",
+    "Module 5: Modern tools to simplify deep learning models",
+    "Module 6: Design your output",
+    "Module 7: Narrate a story",
+    "Module 8: Deploy the results"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSSE2002.html",
+   "notes": "Module-based (8 modules over 12 weeks), 3 credits per the academics page. Public course site (tds.s-anand.net) is challenge-based, LLM-graded and changes every term: LOW priority for a generated question bank. If generated at all, keep to conceptual/tool-knowledge questions (bash, git, curl/APIs, SQL, pandas, regex, Docker, FastAPI basics) rather than mirroring course challenges. Content changes each term; do not claim it is official.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Source, transform, model, visualize, deploy data science work with practical tools"
+   ],
+   "prerequisites": [],
+   "corequisites": [
+    "BSCS2004"
+   ]
+  },
+  "BSMS2002": {
+   "name": "Business Analytics (Option 1)",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "Data dashboarding; insights from data summary",
+    "Can summarizing the data provide insights?",
+    "Do people in different cities prefer different brands? (hypothesis / association tests)",
+    "Predicting stock returns: regression basics",
+    "Regression diagnostics; path variables",
+    "Logistic regression; connection with classification",
+    "Repeated measures ANOVA",
+    "Time series modelling"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+   "notes": "8 weeks. Option 1 of the Data Science diploma. Week titles are question-style headings on the official page; underlying methods (summary stats, chi-square/t/ANOVA, regression, logistic, time series) are inferred.",
+   "weeks_official": 8,
+   "learning_outcomes": [
+    "Apply statistical techniques to business problems",
+    "Extrapolate with statistical robustness",
+    "Build data-centric business models"
+   ],
+   "prerequisites": [
+    "BSMS2001"
+   ],
+   "corequisites": []
+  },
+  "BSDA2001": {
+   "name": "Introduction to Deep Learning and Generative AI (Option 2)",
+   "level": "diploma",
+   "track": "data-science",
+   "credits": 4,
+   "status": "complete",
+   "weeks": [
+    "ANN theory: intro to deep learning, artificial neurons, networks, layers, activation functions, loss metrics",
+    "ANN practice: simple networks in TensorFlow/Keras; activation functions and optimisation experiments",
+    "Vision CNN theory: convolution, pooling, architecture basics",
+    "CNN practice: image classification (MNIST, CIFAR-10)",
+    "Sequential data theory: sequence models, RNN, LSTM",
+    "Sequential data practice: sentiment analysis with LSTM, text generation, time series prediction",
+    "Generative AI for vision: autoencoders, VAEs, GANs",
+    "Diffusion models: probabilistic models, training and inference",
+    "Generative vision practice: GANs and pretrained diffusion models",
+    "LLMs: transformer architecture, word embeddings, tokenization, attention",
+    "LLMs: encoder, decoder, encoder-decoder; BERT-like models; text generation; machine translation; fine-tuning (PEFT, LoRA)",
+    "LLMs practice: prompting techniques, prompt fine-tuning"
+   ],
+   "source_url": "https://study.iitm.ac.in/ds/course_pages/BSDA2001.html",
+   "notes": "Option 2 of the Data Science diploma. Project course BSDA2001P is separate.",
+   "weeks_official": 12,
+   "learning_outcomes": [
+    "Build, train, evaluate neural networks for vision and NLP",
+    "CNNs, RNNs/LSTMs",
+    "Autoencoders, VAEs, GANs, diffusion, LLMs"
+   ],
+   "prerequisites": [],
+   "corequisites": [
+    "BSCS2008"
+   ]
+  }
+ },
+ "projects_not_question_banks": [
+  "BSCS2003P",
+  "BSCS2006P",
+  "BSCS2008P",
+  "BSMS2001P",
+  "BSDA2001P"
+ ],
+ "assessment_facts": {
+  "source": "https://study.iitm.ac.in/ds/academics.html#AC4",
+  "weekly_assignments": "online graded assignments; average of best 5 of first 9 weeks must be >= 40/100 for end-term eligibility",
+  "quizzes": "two in-person invigilated quizzes: Quiz 1 covers weeks 1-4, Quiz 2 covers weeks 1-8",
+  "end_term": "in-person, 1.5 hours; 50% of total course score",
+  "pass": "total T = quiz average (out of 50) + end term (out of 50) >= 50/100",
+  "extras": "depending on course: programming exams (OPPE), mini projects, vivas, take-home assignments"
+ }
+}

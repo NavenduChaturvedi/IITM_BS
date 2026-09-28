@@ -5,9 +5,7 @@ D1. [PROPOSED, needs NV OK] Ingested papers and banks (official IITM exports, "U
 D2. [ACCEPTED] Three modes (mcq/msq/nat, code_python, sql). Why: Python OPPE and SQL need executable checking, not option picking.
 D3. [ACCEPTED] Answer trust order: official_key > computed > independent_solve_match > third_party_key > llm_solved.
 D4. [ACCEPTED] Content is pre-generated and static; live LLM only for a rate-limited "explain my mistake" button. Why: protects the credit budget.
-D5. [ACCEPTED, NV 2026-09-28] Repo made private by NV. data/raw/ is committed again as SETUP.md intends. Review samples stay gitignored (not needed in history). Before any open-sourcing, follow SETUP.md: move data/raw to a separate private repo and scrub history.
-D6. [ACCEPTED, agent] Moved docs from the repo root into docs/ prompts/ schema/ taxonomy/ as SETUP.md describes. Why: the upload flattened them; scripts expect the documented paths.
-D7. [ACCEPTED, agent] inventory.py uses PyMuPDF, and poppler only when installed (it is not in this container). Why: same data, no system package needed.
-D8. [ACCEPTED, agent] Files with similar titles but different bytes are reported as `similar_title`, never auto-marked duplicate. Why: the four Sem2 Maths2 files share a name but are different sittings.
-D9. [ACCEPTED, agent] stats-2 weeks come from the third-party "Statistics 2 Handwritten Formula Sheet W1-12"; every node is `derived`. Week 6 there is a refresher, so the taxonomy marks it `kind: revision` (exempt from "at least one topic") instead of inventing topics for it.
-D10. [ACCEPTED, agent] review.html embeds no questions; it loads a local sample file picked on the phone. Why: the repo is public and samples are private_reference_only.
+
+D5. [ACCEPTED by NV, 2026-09-28] Build a large ORIGINAL generated question database FIRST (hundreds per course, all courses, Foundation + Diploma). Not extracted from PDFs at runtime. Supersedes the extraction pilot. Copyright risk is handled by originality checks, not by hiding sources.
+D6. [ACCEPTED] Credit pool = Claude Code usage. No API key. Work is unit-based with a clean stop point.
+D7. [DONE] All 21 non-project course syllabi filled from official pages on 2026-09-28. Known soft spots: Stats 2 weeks 7-11 and Business Analytics week titles are headings only; Maths 2 has no Lagrange multipliers in its official weeks but exams use them; BDM and MLT pages were updated vs older snippets; TDS is challenge-based and low priority.
