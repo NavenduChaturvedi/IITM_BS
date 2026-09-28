@@ -15,6 +15,8 @@ EXAM = {
     "jinja-output", "jinja-loop", "jinja-filter", "jinja-inherit", "jinja-escape", "jinja-nested", "comp-jinja",
     # W4-W6
     "orm-query", "orm-relationship", "session", "sql-orm", "constraints", "comp-orm", "route-match", "route-method", "request-data", "status", "body", "url-for", "methods", "comp-flask", "rest-status", "rest-method", "idempotent", "comp-rest", "seq-count", "seq-status", "repeat", "repeat-codes",
+    # W7-W8
+    "session", "lru", "eff-time", "js-output", "event-order", "dom-count", "fetch", "comp-js",
     # W9
     "xss", "csrf", "sqli", "hashing", "comp-sec",
 }

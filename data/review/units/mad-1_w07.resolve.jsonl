@@ -1,0 +1,15 @@
+{"id": "bc082a1b09b8380f", "answer": 2, "note": "Simulated with separate Flask test_client() cookie jars: B->1,2; A->1; B reset,reset; B->1; A last visit ->2."}
+{"id": "c75e9d7f9baccd71", "answer": 2, "note": "Simulated: A visits ->1,2,3; reset; visit->1; last visit ->2."}
+{"id": "601430ac99174082", "answer": 5, "note": "LRU cap2 over A,C,C,C,C,A,C,B: misses at first A, first C, and B (eviction of A); all other 5 requests are hits."}
+{"id": "8a1104d754812d00", "answer": 3, "note": "LRU cap3 over B,C,E,B,A,A,C,C,E: hits are the 2nd B, 2nd A, 2nd C = 3 hits, 6 misses."}
+{"id": "9892e5628b1f683b", "answer": 15, "note": "avg = 0.75*5 + 0.25*(5+40) = 3.75+11.25 = 15 ms."}
+{"id": "5287598f5d5c80e5", "answer": 200, "note": "240 jobs / 6 workers = 40 jobs/worker * 5s = 200s (perfectly balanced, ignoring overhead)."}
+{"id": "2cf56a67d1670fc6", "answer": ["b"], "note": "Secure attribute restricts cookie transmission to HTTPS."}
+{"id": "a24b375af6e5e26a", "answer": ["b"], "note": "SameSite=Strict blocks the cookie on cross-site-initiated requests."}
+{"id": "ff300998d2951ca4", "answer": ["c"], "note": "Orders/payments with strong relational consistency belong in a relational database."}
+{"id": "7a984f548ef5a2ca", "answer": ["b"], "note": "Bulk async email sending without blocking requests is the classic background task queue use case."}
+{"id": "e65b2f0ed3925886", "answer": ["c"], "note": "Both statements are standard, correct facts about HTTP sessions/cookies and Redis."}
+{"id": "943f2fd20a72671d", "answer": ["b"], "note": "P is false (cookies are scoped by domain/SameSite rules, not sent to every site); Q is true (Flask's default session is a signed but client-readable cookie)."}
+{"id": "839b6c2a54107ae1", "answer": 2, "note": "LRU cap3 over A,B,C,A,D,B,E,A,B: only the 2nd A and 2nd B are hits (both get evicted before their repeat except these two); simulated exactly, 2 hits, 7 misses."}
+{"id": "5217973f65f17200", "answer": ["d"], "note": "Eviction order simulated: B is evicted first (when D is requested with cache full of A,B,C, A was just reused making B the LRU)."}
+{"id": "244360681863be9a", "answer": 33.11, "note": "(2 hits*2ms + 7 misses*42ms)/9 = 298/9 = 33.111... -> 33.11 ms."}

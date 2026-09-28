@@ -1,0 +1,15 @@
+{"id": "7eec1167dd769d1f", "answer": 2, "note": "Simulated with Flask test_client: POST creates id2(Rusty,3); PUT /books/4 404 (no-op); POST creates id3(Rusty,1); DELETE 1 removes Guide; PUT /books/3 200 replaces id3 with New,4. Final books = {2,3} -> 2 books."}
+{"id": "e05b16fa7c553370", "answer": 3, "note": "Simulated: DELETE/books/4 404 no-op; two POSTs create id2(Swami),id3(Rusty); POST with no title -> 400, not created. Final books = {1(Guide),2(Swami),3(Rusty)} -> 3 books."}
+{"id": "eb19cf1ffdd6df5d", "answer": 200, "note": "Simulated: POST creates id2; PUT /books/1 (exists) -> 200; PUT /books/1 again (still exists) -> 200. Last request status = 200."}
+{"id": "467408df73d8aaba", "answer": 404, "note": "Simulated: POST with no title -> 400 (not created, next_id stays 2); DELETE/books/2 -> 404 (2 never created); POST with no title -> 400 again; DELETE/books/3 -> 404 (3 never created). Last status = 404."}
+{"id": "0dd8a3ffa878fa52", "answer": ["b"], "note": "Book 1 exists throughout; each PUT replaces it and returns 200, so [200, 200, 200], confirmed by test_client simulation."}
+{"id": "9ba9552660bdc1ef", "answer": ["a"], "note": "First DELETE /books/1 succeeds (204); book already gone on second DELETE -> 404. Confirmed by simulation: [204, 404]."}
+{"id": "8512c9d19d0d1a89", "answer": ["a"], "note": "Successful DELETE with no body to return is the canonical 204 No Content response."}
+{"id": "84b69b7c3a4788af", "answer": ["d"], "note": "Requesting a resource that does not exist is 404 Not Found."}
+{"id": "2a7f4c5d035ce0c7", "answer": ["b"], "note": "Retrieving a single resource by id uses GET on its URI: GET /orders/7."}
+{"id": "4062820e51d5e221", "answer": ["b"], "note": "Partially updating one field of a resource is the PATCH semantics on that resource's URI: PATCH /orders/7."}
+{"id": "be2e37654a79caf2", "answer": 5, "note": "sum of qty across items = 2 + 2 + 1 = 5."}
+{"id": "32a9fe47a5f07eaf", "answer": ["d"], "note": "Per RFC 9110, POST is not idempotent (P false) and GET must be safe/not change server state (Q false); neither statement is true."}
+{"id": "23d653282a2e099a", "answer": 400, "note": "Request 2 is POST /books with body {\"qty\":1} (no title) -> 400 Bad Request, confirmed by simulation."}
+{"id": "eea2169420af376d", "answer": 404, "note": "Request 4 is PUT /books/1 after book 1 was deleted in request 3, so bid not in books -> 404, confirmed by simulation."}
+{"id": "c32cb553813b3aeb", "answer": 3, "note": "Only requests 1 and 5 successfully create books (req2 failed with 400 title-required, so next_id stayed at 3 after req1); request 5 creates id=3, confirmed by simulation."}
