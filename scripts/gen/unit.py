@@ -70,7 +70,11 @@ def blind_view(q: dict, parents: dict) -> dict:
 def build(course: str, week: int, seed: int | None = None, n: int = PER_WEEK) -> int:
     mod = importlib.import_module(f"scripts.gen.{course.replace('-', '')}.w{week:02d}")
     rng = random.Random(seed if seed is not None else f"{course}:{week}")
-    pool = mod.generate(rng)
+    pool, seen = [], set()
+    for q in mod.generate(rng):  # identical generated items share an id: keep the first (they would skew selection)
+        if q["id"] not in seen:
+            pool.append(q)
+            seen.add(q["id"])
     p = paths(course, week)
     write_jsonl(p["pool"], pool)
     items = select(pool, course, n) if n else pool  # keep the n most exam-relevant (D20)

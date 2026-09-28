@@ -1,0 +1,21 @@
+id,answer_ok,stem_ok,topic_ok,explanation_ok,acceptable,notes
+adb8f5ae36af0e30,yes,yes,yes,yes,yes,det=9 verified; triangular product. Easy but fine.
+d3cfabaa62462ba2,yes,yes,yes,yes,yes,rank 2 pivots cols 1-2 verified; only option d is a basis.
+86675c12efcfc282,yes,yes,yes,yes,yes,Inverse verified; distractors are plausible slips.
+c39f55ee5536d4c3,yes,yes,yes,yes,yes,Only (a) orthonormal; (b) parallel; (c) unnormalised; (d) neither.
+462d97ae201b8d89,yes,yes,yes,yes,yes,det A=-9; det A1=18; x=-2 verified.
+b9eb0d3b776b4853,yes,yes,yes,yes,yes,f(1;0)=-2 verified. Stem already says local min so the second-derivative test is not actually exercised.
+6e06b17c0e73b7e3,yes,yes,yes,no,yes,det A(-2)=8; 64 verified. Hint states det(kM^T)=k^3 det M: gives away the trap.
+e9873c874b06e508,yes,yes,yes,no,yes,Plane through origin verified (rank 2). Hint nearly states answer; 'plane not through origin' is a throwaway distractor.
+a7c94bfb506182e2,yes,yes,yes,no,yes,Trace-0 correct; A^2=A; det0; sum1 all fail. Explanation cites irrelevant 'not invertible' and never addresses options b and d.
+cac0cb26a88c8418,yes,yes,yes,yes,yes,Matrix verified; transposed/negated/reordered distractors are good.
+2c7aa29f5c02c41a,yes,yes,yes,no,yes,DNE correct (3/2 on y=x^2). Hint names the y=x^2 path. Sentinel -1 is a legal limit value: risky convention.
+d202b0cdcc010d6a,yes,no,yes,no,no,det Q=1 exactly; option 'det Q = ±1' is sloppy/ambiguous; 3 of 4 true. Explanation cites absent options (symmetric; lengths).
+0d9eef79bcf0d391,yes,yes,no,yes,no,36/13 verified. Topic is unplaced in taxonomy (week unknown) but tagged week 11: invented placement.
+920e505278435914,yes,yes,yes,yes,yes,det=a+1; a=-1 verified.
+d10677015408e91b,yes,yes,yes,yes,yes,rank 2; nullity 2 verified.
+e676bae2939ab96c,yes,yes,yes,yes,yes,Nullity 2 correct. Could also tag injective-surjective (wk6).
+e79c357ece1e71e3,yes,yes,yes,yes,yes,Dim 2 and particular solution verified. Method row-proportionality and trap 'redundant equations' do not apply: rows not proportional.
+b6e606b59c991083,yes,yes,yes,yes,yes,Roots 2 and -3; sum -1 verified.
+be696721a5609375,yes,yes,yes,no,yes,c;d correct; a;b false (example verified: eigenvectors differ). Explanation mentions 'commuting' which is not an option.
+bb59c73993f0e7c4,yes,yes,yes,yes,yes,Both vectors satisfy equation and independent; (a) fails equation; (d) dependent.

@@ -298,7 +298,7 @@ def orth_matrix_props(rng, diff):
     facts = [
         ("$Q^T Q = I$", Q.T * Q == sp.eye(n)),
         ("$Q^{-1} = Q^T$", Q.inv() == Q.T),
-        ("$\\det Q = \\pm 1$", abs(Q.det()) == 1),
+        (f"$\\det Q = {fmt(Q.det())}$", True),
         ("$Q$ is symmetric", Q == Q.T),
         ("$\\|Qx\\| = \\|x\\|$ for every $x$", True),
         (f"$\\det Q = {k}$", Q.det() == k),
@@ -309,8 +309,8 @@ def orth_matrix_props(rng, diff):
         return orth_matrix_props(rng, diff)
     stem = f"Let $Q = \\tfrac{{1}}{{{k}}}{mat(M)}$. Select all true statements."
     m = meta(W, "orthogonality", "orthogonal matrices", "m2w8-orth-props", diff,
-             hint="An orthogonal matrix preserves lengths and has Q^{-1} = Q^T.",
-             expl=f"$Q^TQ = I$ (checked), so $Q^{{-1}} = Q^T$, $\\det Q = {fmt(Q.det())}$, rows are orthonormal and lengths are preserved; $Q$ is {'' if Q == Q.T else 'not '}symmetric.")
+             hint="Check Q^T Q first; decide each remaining statement from it or by direct computation.",
+             expl=f"$Q^TQ = I$ (checked) and $\\det Q = {fmt(Q.det())}$. " + "; ".join(f"{t}: {'true' if c else 'false'}" for t, c in opts) + ".")
     return msq(m, stem, opts, rng)
 
 

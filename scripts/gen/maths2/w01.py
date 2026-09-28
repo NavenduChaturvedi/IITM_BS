@@ -402,7 +402,7 @@ def comp_group(rng):
     k = 2
     val = (k * A.subs(t, t0).T).det()
     c3 = mcq(meta(W, "determinant-properties", "det(kA^T)", "m2w1-comp-param-c", "medium", conf="inferred", trap="using k instead of k^3",
-                  hint="det(kM^T) = k^3 det M for a 3 x 3 matrix.", expl=f"$\\det(2A({t0})^T) = 2^3 \\cdot {fmt(d0)} = {fmt(val)}$."),
+                  hint="How does multiplying every entry of a 3 x 3 matrix by 2 change its determinant?", expl=f"$\\det(2A({t0})^T) = 2^3 \\cdot {fmt(d0)} = {fmt(val)}$."),
              f"Find $\\det\\big(2\\,A({t0})^T\\big)$.", dollars(val), pick(dollars(val), [dollars(2 * d0), dollars(-val), dollars(4 * d0), dollars(d0)]), rng)
     return comprehension(pm, shared, [c1, c2, c3])
 

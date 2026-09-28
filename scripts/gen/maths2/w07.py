@@ -181,7 +181,8 @@ def similar_msq(rng):
              trap="similar matrices need not have the same eigenvectors",
              hint="B = P^{-1}AP: which quantities survive conjugation?",
              expl="det, trace, characteristic polynomial (so eigenvalues) and rank are invariant (checked symbolically for generic $A$, $P$); "
-                  "$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ shows equality, commuting and equal eigenvectors can fail.")
+                  "$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$, $P = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ gives $B = P^{-1}AP = \\operatorname{diag}(1, 2)$, a counterexample to: "
+                  + (", ".join(t for t, c in opts if not c) or "none of the listed statements") + ".")
     return msq(m, stem, opts, rng)
 
 
@@ -196,8 +197,9 @@ def affine_dim(rng):
     eqs = ", ".join(f"{lin_tex(list(A[i, :]), ('x', 'y', 'z', 'w'))} = {fmt(b[i])}" for i in range(A.rows))
     d = 4 - A.rank()
     stem = f"The solution set of ${eqs}$ in $\\mathbb{{R}}^4$ is an affine subspace. Find its dimension."
-    m = meta(W, "affine-subspaces", "dimension of an affine subspace", "m2w7-affine-dim", "medium", methods=["row-proportionality-rank"],
-             trap="redundant equations",
+    redundant = A.rank() < A.rows
+    m = meta(W, "affine-subspaces", "dimension of an affine subspace", "m2w7-affine-dim", "medium", methods=["row-proportionality-rank"] if redundant else [],
+             trap="redundant equations" if redundant else None,
              hint="Affine solution set = particular solution + null space; its dimension is the nullity.",
              expl=f"The system is consistent (e.g. ${vt(x0)}$ solves it) and the coefficient matrix has rank {A.rank()}, so the dimension is $4 - {A.rank()} = {d}$.")
     return nat(m, stem, d)

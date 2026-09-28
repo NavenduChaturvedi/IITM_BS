@@ -9,3 +9,5 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T15:11:09,maths-2,9,ae7e33f055a46540,m2w9-limit-mcq,dedupe: identical to an earlier item in this unit
 2026-09-28T16:36:28,maths-2,8,5935221114e01b3c,m2w8-orth-matrix,dedupe: identical to an earlier item in this unit
 2026-09-28T16:36:32,maths-2,9,ae7e33f055a46540,m2w9-limit-mcq,dedupe: identical to an earlier item in this unit
+2026-09-28T16:46:19,maths-2,8,5935221114e01b3c,m2w8-orth-matrix,"blind re-solve disagrees: got None, computed ['a']"
+2026-09-28T16:46:19,maths-2,9,ae7e33f055a46540,m2w9-limit-mcq,"blind re-solve disagrees: got None, computed ['a']"

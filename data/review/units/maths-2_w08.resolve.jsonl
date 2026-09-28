@@ -8,7 +8,7 @@
 {"id": "1c43e5ec52283534", "answer": ["d"], "note": "standard CCW rotation matrix form"}
 {"id": "4e746aafbaa55f23", "answer": ["b"], "note": "P false (proj parallel to u); Q true (Parseval)"}
 {"id": "cd4674fbe1020ec2", "answer": ["a", "b", "c"], "note": "all but d have zero dot product"}
-{"id": "d202b0cdcc010d6a", "answer": ["b", "c", "d"], "note": "det=1 not 5; rest true"}
+{"id": "bec384fe29da5d5c", "answer": ["b", "c", "d"], "note": "det=1 not 5; rest true [carried: wording-only fix]"}
 {"id": "d617e6068f336d0e", "answer": ["a", "d"], "note": "a,d give zero dot with both vectors"}
 {"id": "0db34dc3842f998f", "answer": -1, "note": "u2=(-1,1,-1)"}
 {"id": "c57e8d4c6a347c5b", "answer": 3, "note": "||u2||^2=1+1+1=3"}

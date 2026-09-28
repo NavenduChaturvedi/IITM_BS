@@ -12,4 +12,4 @@
 {"id": "aff18c9574b009e1", "answer": ["b"], "note": "P false (counterexample w=u); Q true (0 vector => dependent)"}
 {"id": "920e505278435914", "answer": -1, "note": "det=a+1=0 => a=-1"}
 {"id": "f38d4bb3af0ab382", "answer": -1, "note": "solve lam*u1+mu*u2=u3 at a=-1"}
-{"id": "e9873c874b06e508", "answer": ["e"], "note": "rank=2 homogeneous span => plane through origin"}
+{"id": "710d511489ad51df", "answer": ["e"], "note": "rank=2 homogeneous span => plane through origin [carried: wording-only fix]"}

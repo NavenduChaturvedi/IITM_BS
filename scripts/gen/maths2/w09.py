@@ -160,7 +160,7 @@ def limit_sentinel(rng):
     f, ex, val, why = rng.choice(cands)
     stem = f"Find $\\displaystyle\\lim_{{(x, y) \\to (0, 0)}} {L(f)}$. Enter $-1$ if the limit does not exist."
     m = meta(W, "limits-two-variables", "limits that do not exist (sentinel)", "m2w9-limit-sentinel", "hard", methods=["path-test-limit"],
-             trap="the limit along the axes is 0, but that is not enough", hint="Try y = 0 and then y = x (or y = x^2).", expl=why)
+             trap="the limit along the axes is 0, but that is not enough", hint="Compare the limit along several different paths into the origin.", expl=why)
     return nat(m, stem, -1)
 
 

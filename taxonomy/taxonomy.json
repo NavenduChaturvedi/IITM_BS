@@ -400,19 +400,18 @@
               "name": "Differentiability vs continuity vs partials",
               "taxonomy_source": "official",
               "derived_from": "official: syllabus/official_syllabus.json BSMA1003 (study.iitm.ac.in course page, fetched 2026-09-28)"
+            },
+            {
+              "id": "constrained-optimization-lagrange",
+              "name": "Constrained optimization / Lagrange multipliers (appears in exams; week unknown)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: not in the official BSMA1003 weeks; placed in W11 (extrema, review week) because past end-term papers use it"
             }
           ],
           "official_text": "Higher-order partial derivatives, Hessian and local extrema (f(x,y) and f(x,y,z)); differentiability for multivariable functions; review of Maths 2"
         }
       ],
-      "unplaced_topics": [
-        {
-          "id": "constrained-optimization-lagrange",
-          "name": "Constrained optimization / Lagrange multipliers (appears in exams; week unknown)",
-          "taxonomy_source": "derived",
-          "derived_from": "derived: seen in exam papers, week unknown"
-        }
-      ],
+      "unplaced_topics": [],
       "methods": [
         {
           "id": "cofactor-expansion",
@@ -860,10 +859,413 @@
       "id": "dbms",
       "name": "Database Management Systems",
       "level": "diploma",
-      "note": "No source material yet. SQL dojo uses generated problems.",
-      "mode": "sql",
-      "status": "todo",
-      "taxonomy_source": "todo"
+      "status": "draft",
+      "taxonomy_source": "official",
+      "course_code": "BSCS2001",
+      "taxonomy_source_note": "Week titles are OFFICIAL (BSCS2001 page, titles only). Every topic below a title is derived from the course textbook's standard content and flagged.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "Course overview",
+          "official_text": "Course overview",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "dbms-intro",
+              "name": "DBMS vs file systems, database users and applications",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "data-abstraction",
+              "name": "Levels of abstraction, schema vs instance, data independence",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "ddl-dml",
+              "name": "DDL vs DML, database architecture",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Relational model and basic SQL",
+          "official_text": "Relational model and basic SQL",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "relational-model",
+              "name": "Relations, tuples, attributes, domains, NULL",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "keys",
+              "name": "Superkey, candidate key, primary key, foreign key",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-basic-select",
+              "name": "SELECT-FROM-WHERE, DISTINCT, ORDER BY, set operations",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-aggregates",
+              "name": "Aggregates, GROUP BY, HAVING, NULL handling",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Intermediate and advanced SQL",
+          "official_text": "Intermediate and advanced SQL",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "sql-joins",
+              "name": "Inner, natural and outer joins",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-subqueries",
+              "name": "Nested and correlated subqueries, IN / EXISTS / ALL / ANY",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-views-constraints",
+              "name": "Views, integrity constraints, referential actions",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-functions-triggers",
+              "name": "Functions, procedures, triggers",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Relational query languages and database design",
+          "official_text": "Relational query languages and database design",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "relational-algebra",
+              "name": "Relational algebra operators and expressions",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "relational-calculus",
+              "name": "Tuple and domain relational calculus",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "er-model",
+              "name": "ER model: entities, relationships, cardinality, participation",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "er-to-relational",
+              "name": "ER to relational schema mapping",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Functional dependency and normal forms",
+          "official_text": "Functional dependency and normal forms",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "functional-dependencies",
+              "name": "Functional dependencies, Armstrong's axioms",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "attribute-closure",
+              "name": "Attribute closure, candidate keys from FDs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "canonical-cover",
+              "name": "Canonical (minimal) cover",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "normal-forms",
+              "name": "1NF, 2NF, 3NF, BCNF",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Functional dependency and normal forms (cont.)",
+          "official_text": "Functional dependency and normal forms (cont.)",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "lossless-decomposition",
+              "name": "Lossless-join decomposition",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "dependency-preservation",
+              "name": "Dependency preservation",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "normalization-algorithms",
+              "name": "3NF synthesis and BCNF decomposition",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "mvd-4nf",
+              "name": "Multivalued dependencies and 4NF",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Application development",
+          "official_text": "Application development",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "app-architecture",
+              "name": "Application architectures: 2-tier, 3-tier, web",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "sql-from-programs",
+              "name": "SQL from programs: connections, cursors, prepared statements, injection",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "orm-basics",
+              "name": "Object-relational mapping basics",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Storage management",
+          "official_text": "Storage management",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "storage-hierarchy",
+              "name": "Storage hierarchy and disk access time",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "raid",
+              "name": "RAID levels",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "file-organization",
+              "name": "File and record organization, buffer management",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "title": "Indexing and hashing",
+          "official_text": "Indexing and hashing",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "ordered-indices",
+              "name": "Dense vs sparse, primary vs secondary, multilevel indices",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "bplus-trees",
+              "name": "B+ tree structure, order, height, insert/delete",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "hashing",
+              "name": "Static and dynamic (extendible) hashing",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "bitmap-indices",
+              "name": "Bitmap indices",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "title": "Transactions",
+          "official_text": "Transactions",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "acid-transactions",
+              "name": "Transactions and ACID properties",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "serializability",
+              "name": "Conflict and view serializability, precedence graphs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "recoverability",
+              "name": "Recoverable and cascadeless schedules",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "concurrency-control",
+              "name": "Lock-based protocols, 2PL, deadlocks, timestamps",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "title": "Backup and recovery",
+          "official_text": "Backup and recovery",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "failure-classification",
+              "name": "Failure types and stable storage",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "log-based-recovery",
+              "name": "Log-based recovery: undo, redo, WAL, checkpoints",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "backup-strategies",
+              "name": "Backup types, shadow paging, remote backup",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "title": "Query optimization and conclusion",
+          "official_text": "Query optimization and conclusion",
+          "taxonomy_source": "official",
+          "derived_from": "official: syllabus/official_syllabus.json BSCS2001 (study.iitm.ac.in course page, fetched 2026-09-28)",
+          "topics": [
+            {
+              "id": "query-processing-cost",
+              "name": "Query processing and cost measures",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "join-algorithms",
+              "name": "Selection and join algorithms and their costs",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            },
+            {
+              "id": "query-optimization",
+              "name": "Equivalence rules, heuristic and cost-based optimization",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: standard content under the official week title (Silberschatz-Korth-Sudarshan, named as the course text on the official page)"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [],
+      "methods": [
+        {
+          "id": "closure-algorithm",
+          "name": "Compute X+ by repeatedly applying FDs"
+        },
+        {
+          "id": "key-from-closure",
+          "name": "A key is a minimal set whose closure is all attributes"
+        },
+        {
+          "id": "precedence-graph",
+          "name": "Draw conflict edges; a cycle means not conflict-serializable"
+        },
+        {
+          "id": "trace-sql-on-table",
+          "name": "Evaluate the query row by row on the given table"
+        },
+        {
+          "id": "null-three-valued-logic",
+          "name": "NULL comparisons are UNKNOWN; WHERE keeps only TRUE"
+        },
+        {
+          "id": "bplus-fanout-arithmetic",
+          "name": "Fan-out from block and pointer sizes, then height"
+        },
+        {
+          "id": "join-cost-formula",
+          "name": "Block transfers and seeks for join algorithms"
+        },
+        {
+          "id": "lossless-common-attribute-key",
+          "name": "Lossless iff common attributes are a key of one side"
+        }
+      ]
     },
     {
       "id": "mad-1",

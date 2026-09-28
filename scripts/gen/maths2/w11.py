@@ -115,7 +115,7 @@ def extreme_value(rng, diff):
     val = f.subs({x: p[0], y: p[1]})
     word = "minimum" if cls == "Local minimum" else "maximum"
     stem = f"$f(x, y) = {L(f)}$ has exactly one critical point, and it is a local {word}. Find the value of $f$ there."
-    m = meta(W, "second-derivative-test", "local extrema", "m2w11-extreme-value", diff, methods=["hessian-det-test"],
+    m = meta(W, "critical-points", "local extrema", "m2w11-extreme-value", diff, methods=[],
              hint="Solve f_x = f_y = 0, then evaluate f.", expl=f"The critical point is $({L(p[0])}, {L(p[1])})$ with $D = {L(D)} > 0$ and $f_{{xx}} = {L(H[0, 0])}$; $f = {L(val)}$ there.")
     return nat(m, stem, val)
 

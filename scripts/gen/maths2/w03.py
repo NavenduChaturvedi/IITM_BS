@@ -137,7 +137,11 @@ def matrix_subspace_mcq(rng):
     m = meta(W, "subspace-test", "subspaces of matrix spaces", "m2w3-matrix-subspace", "medium", conf="inferred",
              trap="det(A) = 0 matrices contain 0 but are not closed under addition",
              hint="Try adding two simple members, e.g. diag(1, 0) and diag(0, 1).",
-             expl=f"The set of {good} is closed under addition and scaling (checked on generic members); e.g. diag(1,0) + diag(0,1) = I shows 'det = 0' is not closed, and the zero matrix is not invertible.")
+             expl=f"The set of {good} is closed under addition and scaling (checked on generic members). The others fail: " + "; ".join(
+                 {"all $2 \\times 2$ matrices with determinant $0$": "diag(1,0) + diag(0,1) = I has det 1",
+                  "all invertible $2 \\times 2$ matrices": "it does not contain the zero matrix",
+                  "all $2 \\times 2$ matrices whose entries add up to $1$": "the zero matrix is missing (entries add to 0)",
+                  "all $2 \\times 2$ matrices $A$ with $A^2 = A$": "I is in it but (2I)^2 = 4I is not 2I"}[b] for b in bad) + ".")
     return mcq(m, stem, f"The set of {good}", [f"The set of {b}" for b in bad], rng)
 
 
@@ -472,9 +476,9 @@ def comp_group(rng):
              "For that value of $a$, $u_3 = \\lambda u_1 + \\mu u_2$. Find $\\lambda$.", s)
     dim = M.subs(a, a0).rank()
     c3 = mcq(meta(W, "linear-independence", "dimension of a span", "m2w3-comp-dep-c", "easy",
-                  hint="u1 and u2 are clearly independent.", expl=f"rank$[u_1\\ u_2\\ u_3] = {dim}$ at $a = {a0}$, so the span is a plane through 0."),
+                  hint="Find the rank of [u1 u2 u3] at that value of a.", expl=f"rank$[u_1\\ u_2\\ u_3] = {dim}$ at $a = {a0}$, so the span is a plane through 0."),
              "For that value of $a$, what is $\\operatorname{span}\\{u_1, u_2, u_3\\}$?",
-             "A plane through the origin", ["A line through the origin", "All of $\\mathbb{R}^3$", "Only the zero vector", "A plane not through the origin"], rng)
+             "A plane through the origin", ["A line through the origin", "All of $\\mathbb{R}^3$", "Only the zero vector", "Two different planes through the origin"], rng)
     return comprehension(pm, shared, [c1, c2, c3])
 
 

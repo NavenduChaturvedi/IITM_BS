@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 generated (11/11 units); **CHECKPOINT D waiting on NV** | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165 = 15 x 11, CHECKPOINT D passed loop 2, delegated review D22); next: DBMS, then MAD I (D21) | CHECKPOINT D per course |
 | D4 | Merge + readiness report | TODO | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
@@ -26,6 +26,23 @@
 | 2026-09-28 | D2+D3 | Claude Code usage only (no API key). 11 units, 352 answerable generated, 349 accepted; 11 blind re-solve subagent runs (~70-80k tokens each) | cannot estimate in USD from inside the session; check the usage page | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / maths-2 CHECKPOINT D (delegated) + 15-per-week trim
+- **Did:** NV delegated the 20-item review (D22) and changed scope: 15 most exam-relevant questions per week (D20), DBMS and MAD I next (D21).
+  - Review loop 1: Claude 19/20, independent reviewer (opus, fresh context) 15/20 -> FAIL. Causes: P/Q items tagged with one fixed topic per week (now tagged per statement, 17 items retagged), degenerate b = (0, 0, c) in W2, ambiguous "minimum rate" + unreadable unit vectors in W10, generic explanations (W4, W6, W11).
+  - Selection: scripts/gen/select.py + maths2/relevance.py keep 15 of each ~32 pool; maths-2 trimmed 349 -> 165. W2 and W10 regenerated with the fixes and re-blind-checked (15/15 each).
+  - Review loop 2 (new sample, seed 20260929): independent reviewer 18/20 = 90% -> PASS. All 20 keys correct. Its findings were fixed anyway (sloppy det Q = +-1 option, Lagrange week tag -> W11 derived topic, three hints that gave too much away, explanations that named options not shown, a stray method/trap tag).
+  - build now dedupes identical items before selection (found when W8/W9 selection drifted).
+- **Evidence:**
+```
+$ python -m pytest -q tests                      -> 34 passed
+$ python scripts/validate_questions.py           -> data/questions/maths-2.jsonl: 176 items, 0 errors (165 answerable + 11 parents)
+data/review/qa_agent_maths-2_2026-09-28.csv      -> loop 1: 15/20 acceptable (fail)
+data/review/qa_agent_maths-2_loop2.csv           -> loop 2: 18/20 acceptable (pass, >= 90%)
+data/review/gold_2026-09-28.csv                  -> Claude's own loop-1 marks (19/20)
+```
+- **Broken / uncertain:** wording-only fixes after the blind pass carried blind answers by position (scripts/gen/rebuild_carry.py refuses if any draw or answer changed). Originality still vacuous (data/raw empty).
+- **Next step:** DBMS (BSCS2001) W1..W12: taxonomy drafted (12 official titles, derived sub-topics), SQL sample DBs in scripts/gen/dbms/schemas.py. Write scripts/gen/dbms/wNN.py + relevance.py, build -> blind -> finalize per week, then delegated CHECKPOINT D.
+- **Spend (est.):** 2 reviewer runs + 1 blind run (~80k tokens each). USD not estimable in-session.
 ### 2026-09-28 / D1 check, D2 harness, D3 maths-2 -> stopped at CHECKPOINT D
 - **Did:**
   - D1: all 21 courses already `complete` in syllabus/official_syllabus.json; nothing to fill. The optional spot-check re-fetch of study.iitm.ac.in is blocked by the network policy (403) (D8).
@@ -62,6 +79,6 @@ mix (all 349): about 38% MCQ / 19% MSQ / 34% NAT / 9% comprehension children; di
 - **Spend this session (est.):**
 
 ## Open questions for NV
-1. CHECKPOINT D: review the 20 items at https://claude.ai/artifact/34Eg8EYarsvRu7EZU9PBf8 (~15 min, phone OK). Need >= 90% acceptable.
+1. (Resolved: CHECKPOINT D delegated to an independent reviewer agent, D22.)
 2. Put the sample papers into data/raw/<subject>/ (they can stay uncommitted if you prefer) so the originality check means something.
 3. Optional: allow study.iitm.ac.in in the environment's network settings so syllabi can be re-checked before each course.
