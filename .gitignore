@@ -6,3 +6,9 @@ __pycache__/
 .pytest_cache/
 # Gold-review samples contain ingested (private_reference_only) text
 data/review/sample_*.jsonl
+# app (A1)
+app/node_modules/
+app/dist/
+app/test-results/
+app/playwright-report/
+app/.private-data/

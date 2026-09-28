@@ -1,0 +1,342 @@
+[
+ {
+  "id": "dbms",
+  "name": "Database Management Systems",
+  "level": "diploma",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Course overview",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Relational model and basic SQL",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Intermediate and advanced SQL",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Relational query languages and database design",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Functional dependency and normal forms",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "Functional dependency and normal forms (cont.)",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Application development",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "Storage management",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "Indexing and hashing",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "Transactions",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "Backup and recovery",
+    "count": 15
+   },
+   {
+    "week": 12,
+    "title": "Query optimization and conclusion",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 180
+ },
+ {
+  "id": "mad-1",
+  "name": "Modern Application Development I",
+  "level": "diploma",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Basic terminologies of the Web",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Webpages in HTML and CSS",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Presentation layer: view",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Models: introduction to databases",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Controllers: business logic",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "APIs and REST APIs",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Backend systems",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "Application frontend",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "Application security",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "Testing of web applications",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "HTML evolution and beyond HTML",
+    "count": 15
+   },
+   {
+    "week": 12,
+    "title": "Application deployment",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 180
+ },
+ {
+  "id": "maths-2",
+  "name": "Mathematics for Data Science II",
+  "level": "foundation",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Vectors and matrices",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Solving linear equations",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Introduction to vector spaces",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Basis and dimension",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Rank and nullity of a matrix; introduction to linear transformation",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "Linear transformation, kernel and images",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Equivalent and similar matrices; introduction to inner products",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "Orthogonality, orthonormality, Gram-Schmidt",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "Multivariable functions, partial derivatives, limit, continuity, directional derivatives",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "Directional ascent and descent, tangent (hyper)plane, critical points",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "Higher-order partial derivatives, Hessian and local extrema (f(x,y) and f(x,y,z)); differentiability for multivariable functions; review of Maths 2",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 165
+ },
+ {
+  "id": "pdsa",
+  "name": "Programming, Data Structures and Algorithms using Python",
+  "level": "diploma",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Python refresher",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Complexity, notations, sorting and searching algorithms",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Arrays, lists, stacks, queues, hashing",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Graph algorithms",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Graph algorithms (continued)",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "Union-find data structure, priority queue, heap, binary search tree",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Balanced search tree, greedy algorithms",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "Divide and conquer",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "Dynamic programming",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "String / pattern matching algorithms",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "Network flows, linear programming, class of algorithms",
+    "count": 15
+   },
+   {
+    "week": 12,
+    "title": "Summary",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 180
+ },
+ {
+  "id": "stats-2",
+  "name": "Statistics for Data Science II",
+  "level": "foundation",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Multiple Random Variables",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Independence & Functions of Random Variables",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Expectation, Variance, Covariance, Inequalities",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Continuous Random Variables",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Multiple Continuous RVs, Common Models, Limit Theorems",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "Refresher (revision of Weeks 1-5)",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Estimation & Inference I",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "MGF, CLT, Sampling from Normal",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "MLE, Method of Moments, Confidence Intervals",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "Bayesian Estimation",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "Hypothesis Testing, Z-test",
+    "count": 15
+   },
+   {
+    "week": 12,
+    "title": "Advanced Hypothesis Testing",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 180
+ }
+]

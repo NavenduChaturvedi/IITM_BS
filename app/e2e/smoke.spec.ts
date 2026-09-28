@@ -1,0 +1,92 @@
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+type Item = { id: string; kind: string; week: number | null; parent_id: string | null; answer: any; options: { id: string }[] | null };
+const items = (c: string): Item[] => JSON.parse(readFileSync(`public/data/${c}.json`, "utf8"));
+
+const fitsPhone = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= 413);
+
+async function openQuestion(page: Page, course: string, week: number, id: string) {
+  await page.goto(`./#/c/${course}/w/${week}`);
+  await expect(page.getByText("Question 1 of")).toBeVisible();
+  for (let i = 0; i < 40; i++) {
+    expect(await fitsPhone(page), `page wider than the phone on question ${i + 1}`).toBe(true);
+    if (await page.locator(`[data-qid="${id}"]`).count()) return page.locator(`[data-qid="${id}"]`);
+    await page.getByTestId("next").click();
+    await expect(page.getByText(`Question ${i + 2} of`)).toBeVisible();
+  }
+  throw new Error(`question ${id} not reached`);
+}
+
+test("home lists courses and a week page loads", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByTestId("course-dbms")).toBeVisible();
+  await page.getByTestId("course-pdsa").click();
+  await page.getByTestId("week-4").click();
+  await expect(page.getByTestId("score")).toContainText("/15 solved");
+  expect(await fitsPhone(page)).toBe(true);
+});
+
+test("mcq: right answer is accepted and counted", async ({ page }) => {
+  const q = items("stats-2").find((x) => x.kind === "mcq" && !x.parent_id && x.week === 1)!;
+  const box = await openQuestion(page, "stats-2", 1, q.id);
+  const idx = q.options!.findIndex((o) => o.id === q.answer.option_ids[0]);
+  await box.locator("label.option").nth(idx).click();
+  await box.getByTestId("check").click();
+  await expect(box.getByTestId("verdict")).toHaveText("Correct");
+  await expect(page.getByTestId("score")).toContainText("1/");
+});
+
+test("nat: wrong then solution shown", async ({ page }) => {
+  const q = items("maths-2").find((x) => x.kind === "nat" && !x.parent_id && x.week === 2)!;
+  const box = await openQuestion(page, "maths-2", 2, q.id);
+  await box.getByLabel("Numeric answer").fill(String(q.answer.value + 1000));
+  await box.getByTestId("check").click();
+  await expect(box.getByTestId("verdict")).toContainText("Not quite");
+  await box.getByTestId("reveal").click();
+  await expect(box).toContainText(`Answer: ${q.answer.value}`);
+});
+
+test("msq: exact set required", async ({ page }) => {
+  const q = items("maths-2").find((x) => x.kind === "msq" && !x.parent_id && x.week !== null)!;
+  const box = await openQuestion(page, "maths-2", q.week!, q.id);
+  for (const id of q.answer.option_ids) await box.locator("label.option").nth(q.options!.findIndex((o) => o.id === id)).click();
+  await box.getByTestId("check").click();
+  await expect(box.getByTestId("verdict")).toHaveText("Correct");
+});
+
+test("comprehension group renders shared stem and parts", async ({ page }) => {
+  const child = items("pdsa").find((x) => x.parent_id && x.week === 9)!;
+  const box = await openQuestion(page, "pdsa", 9, child.id);
+  await expect(page.locator(".shared")).toBeVisible();
+  await expect(page.locator(".question")).toHaveCount(3);
+  await expect(box).toBeVisible();
+});
+
+test("sql: reference query graded correct in the browser", async ({ page }) => {
+  const q = items("dbms").find((x) => x.kind === "sql")!;
+  const box = await openQuestion(page, "dbms", q.week!, q.id);
+  await box.getByLabel("SQL query").fill(q.answer.reference_query);
+  await box.getByTestId("check").click();
+  await expect(box.getByTestId("verdict")).toHaveText("Correct", { timeout: 15_000 });
+  await expect(box.locator("table")).toBeVisible();
+});
+
+test("no question in any week makes the page wider than a phone", async ({ page }) => {
+  test.setTimeout(240_000);
+  const courses = JSON.parse(readFileSync("public/data/courses.json", "utf8")) as { id: string; weeks: { week: number }[] }[];
+  const wide: string[] = [];
+  for (const c of courses) {
+    await page.goto(`./#/c/${c.id}/w/all`);
+    await expect(page.getByText("Question 1 of")).toBeVisible();
+    const n = Number((await page.getByText(/Question 1 of \d+/).textContent())!.match(/of (\d+)/)![1]);
+    for (let i = 0; i < n; i++) {
+      if (!(await fitsPhone(page))) wide.push(`${c.id} #${i + 1} ${await page.locator("[data-qid]").first().getAttribute("data-qid")}`);
+      if (i < n - 1) {
+        await page.getByTestId("next").click();
+        await expect(page.getByText(`Question ${i + 2} of`)).toBeVisible();
+      }
+    }
+  }
+  expect(wide).toEqual([]);
+});

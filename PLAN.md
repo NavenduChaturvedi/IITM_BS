@@ -24,8 +24,30 @@ Follow docs/DATASET_SPEC.md exactly. Order and targets are in that file. After e
 - Combined index, per-topic counts, gaps report, difficulty and format distribution report.
 - Confirm every published item has license_status publishable and a verified answer.
 
-## Then: app phases (unchanged, start only after D4)
-Engine + SQL dojo, spaced repetition, explain-my-mistake button, deploy, contributions. See the old P4-P8 descriptions in git history if needed; re-plan them after the dataset exists.
+## App phases (re-planned 2026-09-28 after D4; stack per CLAUDE.md: React + Supabase + Vercel, KaTeX)
+Data contract: `scripts/export_app_data.py` turns data/questions/*.jsonl into static JSON the app loads. Public builds get
+publishable items only; private items (Python bank) never enter a public bundle.
+
+### A1. Practice engine, static, no backend (agent)
+- app/ (Vite + React + TypeScript). Course -> week -> question player. Modes: mcq, msq, nat (tolerance), comprehension groups,
+  sql (graded in the browser with sql.js against data/sql/<schema>.sql, result sets compared, order only if order_matters).
+- Markdown + KaTeX + code blocks; hint, explanation and trap after checking; per-session score; progress in localStorage.
+- Phone first (IITM students practise on phones).
+- Accept: grading unit tests (vitest) pass incl. every stored item graded correct by its own key; `npm run build` passes;
+  Playwright smoke test answers one item of each kind in the built app. Output pasted in PROGRESS.md.
+
+### A2. Accounts, progress sync, spaced repetition, private pack (CHECKPOINT: NV creates the Supabase project, gives URL + anon key via env)
+- Supabase auth (email magic link), attempts table, per-question schedule (SM-2 style) and a "due today" queue.
+- Private pack (Python bank, code_python): served only to NV's account (RLS), graded in the browser with Pyodide.
+
+### A3. Deploy (CHECKPOINT: NV connects the repo to Vercel)
+- Vercel static deploy of app/, env vars for Supabase, preview deploys per push.
+
+### A4. "Explain my mistake" (CHECKPOINT: needs an LLM API key and a daily cap decision by NV)
+- Server-side function, rate-limited, per-user daily cap. Nothing else calls an LLM live.
+
+### A5. Contributions and reports (later)
+- "Report a problem" on each question -> review queue.
 
 ## Budget
 Credits are Claude Code usage. Unit-based ledger: record units and questions per session in PROGRESS.md. There is no per-page cost anymore. Stop on a unit boundary when usage runs low.
