@@ -1,0 +1,15 @@
+{"id": "a44a23ed0d5dde1a", "answer": 2, "note": "sigma C>2 keeps (3,2,3),(3,4,4),(4,4,3); distinct A values {3,4} -> 2"}
+{"id": "61a65bfbd67f18bf", "answer": 5, "note": "Join on C then project A,D; distinct pairs {(2,1),(2,2),(2,3),(3,2),(4,2)} -> 5"}
+{"id": "ab44058dcbbf2320", "answer": 2, "note": "Students with cid set superset of {c2,c3}: s1{c2,c3}, s4{c2,c3} -> 2"}
+{"id": "29750c4097ed0b34", "answer": 1, "note": "Only s3 has {c1,c2,c3} which is a superset of {c1,c2} -> 1"}
+{"id": "a195a40009947dd7", "answer": 13, "note": "Max union size = 9+4 when no overlap"}
+{"id": "24772e3c1575793f", "answer": ["d"], "note": "Only pi_A(R - pi_{A,B,C}(R join S)) correctly excludes tuples that partially match via shared A; gives {1,3} matching R tuples with C=2 (no match in S)"}
+{"id": "94c3134f13f32ea5", "answer": ["b", "c"], "note": "b and c both correctly give {s1,s3}; a is malformed (selects on removed attribute); d wrongly empties out via naive set difference"}
+{"id": "5a33d669a0784db8", "answer": 8, "note": "4 entity tables (Hostel-Faculty 1:M merged into Faculty) + 3 M:M relationship tables (Student-Hostel, Student-Faculty, Course-Hostel) + 1 multivalued attribute table = 8"}
+{"id": "ead8d1ab9bc354e8", "answer": ["d"], "note": "Many-to-one StaysIn: key is the 'many' side, roll"}
+{"id": "79c7bfca152d8967", "answer": ["a"], "note": "Many-to-many Enrol: key is both foreign keys {roll,code}"}
+{"id": "8866488ac37408b9", "answer": ["d"], "note": "P false: no-common-attribute natural join is a Cartesian product, not empty; Q false: safe TRC results are restricted to values already in the database (active domain)"}
+{"id": "1ed6f8981f4389c0", "answer": ["d"], "note": "P false: division needs difference, not expressible with only select/project/join (SPJ is monotone); Q false: derived attributes are typically computed, not stored"}
+{"id": "6c558232329238d9", "answer": 6, "note": "Join on B: (2,4)x3 matches C={1,2,4}; (3,2)x1 match C=1; (3,3)x0; (4,1)x1 match C=2; (4,2)x1 match C=1 -> total 6"}
+{"id": "9f191161a9d1c3c3", "answer": 3, "note": "Distinct A among joined tuples: {2,3,4}"}
+{"id": "1dba24daa9e6f5c6", "answer": 1, "note": "pi_B(R)={1,2,3,4}, pi_B(S)={1,2,4}; difference={3} -> 1"}

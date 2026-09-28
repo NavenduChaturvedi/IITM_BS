@@ -43,3 +43,5 @@ logged_at,course,week,generated,accepted,pass_rate,blind_agree,katex_fail,origin
 2026-09-28T16:46:40,maths-2,9,15,15,1.0,1.0,0,0,0,True
 2026-09-28T16:58:55,dbms,1,15,15,1.0,1.0,0,0,0,True
 2026-09-28T16:58:59,dbms,2,15,15,1.0,1.0,0,0,0,True
+2026-09-28T17:01:30,dbms,3,15,15,1.0,1.0,0,0,0,True
+2026-09-28T17:01:30,dbms,4,15,15,1.0,1.0,0,0,0,True
