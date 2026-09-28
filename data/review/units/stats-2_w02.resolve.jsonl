@@ -1,0 +1,15 @@
+{"id": "ab5efb4c2dfd6178", "answer": 0.2969, "note": "P(X+Y=2)=P(X=0,Y=2)+P(X=1,Y=1)+P(X=2,Y=0)=5/32+3/64+3/32=19/64=0.296875"}
+{"id": "37d83235b1dc42f5", "answer": 0.325, "note": "P(X+Y=3)=P(X=1,Y=2)+P(X=2,Y=1)=1/5+1/8=13/40=0.325"}
+{"id": "8b15d5491dde4625", "answer": 0.3333, "note": "Y=min(X,0)=0 iff X>=0: P(X=0)+P(X=1)+P(X=2)=1/12+1/6+1/12=1/3"}
+{"id": "317dd050e71401a2", "answer": 0.3, "note": "Y=min(X,0)=-1 only when X=-1 (X=-2 gives Y=-2): P(X=-1)=3/10=0.3"}
+{"id": "63eaf43d6bd793bf", "answer": 0.0324, "note": "P(max=2)=P(max<=2)-P(max<=1)=(2/6)^3-(1/6)^3=7/216=0.032407"}
+{"id": "d114831d3e6d80ab", "answer": 0.25, "note": "P(min>=3)=P(each die in {3,4})^2=(2/4)^2=1/4"}
+{"id": "f7e026b9a1403e54", "answer": 0.3073, "note": "Sum of independent binomials with same p is Binomial(7,1/3); P(=2)=C(7,2)(1/3)^2(2/3)^5=224/729=0.307270"}
+{"id": "c090dc8ca4603b21", "answer": 0.251, "note": "Sum of independent Poissons is Poisson(1.5); P(=2)=e^-1.5*1.5^2/2!=0.251021, rounds to 0.2510"}
+{"id": "f5f14640d07cb74f", "answer": ["b"], "note": "P(X=0,Y=0)=P(both tails)=1/4 but P(X=0)P(Y=0)=1/4*1/2=1/8, not equal, so not independent"}
+{"id": "fadbc6a5244b1d7c", "answer": ["b"], "note": "P(X=1,Y=1)=P(roll=2)=1/6 but P(X=1)P(Y=1)=1/2*1/2=1/4, not equal, so not independent"}
+{"id": "6e0e7fd0710ac0a4", "answer": ["c"], "note": "P: functions of independent RVs are independent for any measurable g,h - true theorem. Q: sum of independent Poissons is Poisson - true. Both true"}
+{"id": "7e627b0153b86e8b", "answer": ["b"], "note": "P is false (e.g. X and -X for symmetric dist have same distribution but aren't equal); Q is the standard max-CDF factorization for independent RVs - true"}
+{"id": "fd14fcf061068d56", "answer": 0.2569, "note": "P(X1+X2=4)=2*P(1)P(3)+P(2)^2=2*(1/12*1/2)+(5/12)^2=37/144=0.256944"}
+{"id": "06d7051d46b9ea6c", "answer": 0.75, "note": "P(max=3)=1-P(both<=2)=1-(P(1)+P(2))^2=1-(1/2)^2=0.75"}
+{"id": "6598c34d340ab243", "answer": 0.4306, "note": "P(X1=X2)=sum p_i^2=(1/12)^2+(5/12)^2+(1/2)^2=31/72=0.430556"}

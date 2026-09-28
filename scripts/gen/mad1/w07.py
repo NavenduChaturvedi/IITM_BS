@@ -68,17 +68,20 @@ def lru(rng, diff):
     cap = rng.choice([2, 3])
     seq = [rng.choice("ABCDE"[: cap + 2]) for _ in range(rng.randint(8, 10))]
     cache: OrderedDict = OrderedDict()
-    hits = 0
+    hits, trace = 0, []
     for k in seq:
         if k in cache:
             hits += 1
             cache.move_to_end(k)
+            trace.append(f"{k} hit")
         else:
             if len(cache) >= cap:
                 cache.popitem(last=False)
             cache[k] = True
+            trace.append(f"{k} miss")
     m = meta(W, "backend-storage", "caching", "m1w7-lru", diff, trap="a hit also refreshes the item's recency",
-             hint="On a miss, insert and evict the least recently used key if full; on a hit, mark the key as most recently used.", expl=f"{hits} hits out of {len(seq)} requests.")
+             hint="On a miss, insert and evict the least recently used key if full; on a hit, mark the key as most recently used.",
+             expl=f"Trace: {', '.join(trace)}; {hits} hits out of {len(seq)} requests.")
     return nat(m, f"A server caches database results in an LRU cache that holds {cap} keys and starts empty. Requests arrive for keys: {', '.join(seq)}. How many are cache **hits**?", hits)
 
 

@@ -91,6 +91,19 @@ REQS = [  # (method, path, form data, view whose rule is involved)
 ]
 
 
+WHY = {
+    ("GET", "/items/42"): "The `int` converter accepts 42, so `item` handles it.",
+    ("GET", "/items/pen"): "`pen` is not an integer, so the `int` rule does not match and `/items/<name>` handles it.",
+    ("GET", "/items/4.5"): "`4.5` is not an integer, so the `int` rule does not match and `/items/<name>` handles it.",
+    ("POST", "/items/42"): "The URL matches, but these rules allow only GET, so the method is not allowed.",
+    ("GET", "/login"): "`/login` exists but accepts only POST.",
+    ("GET", "/about"): "The rule is `/about/` (trailing slash), so Werkzeug redirects `/about` there with 308.",
+    ("GET", "/users/asha"): "No rule starts with `/users/` (the profile rule is `/user/<username>`).",
+    ("POST", "/login"): "With the right password the view redirects (302) to the profile URL; otherwise it returns 401.",
+    ("POST", "/user/asha"): "The profile view returns `('updated', 201)` for POST.",
+}
+
+
 def req_md(method, path, data):
     return f"`{method} {path}`" + (f" with form data `{data}`" if data else "")
 
@@ -103,7 +116,7 @@ def status_q(rng, diff):
             302: "redirect() answers 302 by default", 201: "the view returns an explicit status", 401: "the view returns an explicit status"}.get(st)
     m = meta(W, "flask-routing", "routing and status codes", "m1w5-status", diff, methods=["route-matching"], trap=trap,
              hint="Find the rule that matches the path (converters must accept the value), then check the method, then what the view returns.",
-             expl=f"The app answers {st}" + (f" with body `{body}`." if st < 300 else f" (Location: `{loc}`)." if loc else "."))
+             expl=f"The app answers {st}" + (f" with body `{body}`." if st < 300 else f" (Location: `{loc}`)." if loc else ".") + " " + WHY.get((method, path.split("?")[0]), ""))
     return nat(m, f"{code(src)}\n\nWhat HTTP status code does the app return for {req_md(method, path, data)}?", st)
 
 
@@ -116,7 +129,8 @@ def body_q(rng, diff):
     trap = ("the int converter only accepts digits, so the next rule matches" if "item_by_name" in body or body.startswith("name") else
             "type=int falls back to the default when conversion fails" if path.startswith("/search?page=two") else "missing query parameters use the default" if path == "/search" else None)
     m = meta(W, "request-response", "request data and responses", "m1w5-body", diff, methods=["route-matching"], trap=trap,
-             hint="Match the rule, then evaluate the view with the URL variables and query arguments.", expl=f"The response body is `{body}`.")
+             hint="Match the rule, then evaluate the view with the URL variables and query arguments.", expl=f"The response body is `{body}`. " + WHY.get((method, path.split("?")[0]),
+                 "`request.args.get` returns the default when a parameter is missing, and `type=int` also falls back to the default when conversion fails." if path.startswith("/search") else ""))
     return mcq(m, f"{code(src)}\n\nWhat is the response body for {req_md(method, path, data)}?", f"`{body}`", [f"`{w}`" for w in wrong], rng)
 
 

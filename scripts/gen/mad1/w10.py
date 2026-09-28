@@ -63,9 +63,12 @@ def pytest_fail(rng, diff):
     chosen = rng.sample(cases, min(len(cases), rng.choice([4, 5])))
     tests = [f"def test_{i + 1}():\n    assert {fn}({a}) == {e}" for i, (a, e) in enumerate(chosen)]
     passed, failed = run_pytest(src, tests)
+    g: dict = {}
+    exec(src, g)
+    fails = [f"test_{i + 1} ({fn}({a}) returns {g[fn](eval(a))!r}, expected {e})" for i, (a, e) in enumerate(chosen) if g[fn](eval(a)) != eval(e)]
     m = meta(W, "pytest-basics", "reading pytest results", "m1w10-pytest-fail", diff,
              trap="years divisible by 400 are leap years; this function misses that" if fn == "is_leap" else "check each boundary carefully: > and >= differ exactly at the boundary",
-             hint="Evaluate the function for each test input and compare with the expected value.", expl=f"pytest reports {passed} passed, {failed} failed.")
+             hint="Evaluate the function for each test input and compare with the expected value.", expl=f"pytest reports {passed} passed, {failed} failed" + (": " + "; ".join(fails) + "." if fails else "."))
     return nat(m, f"```python\n{src}\n\n" + "\n\n".join(tests) + f"\n```\n\nHow many of these tests **fail** when `pytest` runs this file?", failed)
 
 
@@ -182,9 +185,9 @@ def comp_group(rng):
     pm = meta(W, "pytest-basics", "testing one function", "m1w10-comp-test", "medium", hint="Trace the function for each input.", expl="Computed by running pytest and tracing.")
     shared = f"```python\n{src}\n\n" + "\n\n".join(tests) + "\n```"
     c1 = nat(meta(W, "pytest-basics", "reading pytest results", "m1w10-comp-test-a", "medium", trap="75 is not > 75", hint="Evaluate grade(75).",
-                  expl=f"{failed} test(s) fail: grade(75) returns 'B'."), "How many tests fail?", failed)
+                  expl=f"{failed} test fails: test_1 expects 'A' but grade(75) returns 'B' because 75 > 75 is false."), "How many tests fail?", failed)
     c2 = nat(meta(W, "test-coverage", "statement coverage", "m1w10-comp-test-b", "hard", hint="Trace lines for the first two tests only.",
-                  expl=f"{h} of {tot} body lines run: {pct}%."), "If only test_1 and test_2 are run, what percentage of the body lines (all non-blank lines except `def`) is executed (two decimals)?",
+                  expl=f"{h} of {tot} body lines run: {pct}%."), "If only test_1 and test_2 are run, what percentage of the lines of `grade()` (its non-blank lines except the `def` line) is executed (two decimals)?",
              pct, tolerance=0.01)
     c3 = mcq(meta(W, "test-coverage", "boundary value analysis", "m1w10-comp-test-c", "medium", source=KNOW, hint="Which boundary of the A band is untested?",
                   expl="75/76 is the A boundary; adding 76 (expected 'A') and 89 (expected 'A') tests both edges of the band."),

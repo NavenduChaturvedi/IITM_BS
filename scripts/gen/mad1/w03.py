@@ -110,7 +110,9 @@ def nested_count(rng, diff):
     tpl = f"{{% for i in range({a}) %}}{{% for j in range({b}) %}}{{% if {cond} %}}*{{% endif %}}{{% endfor %}}{{% endfor %}}"
     n = render(tpl, {}).count("*")
     m = meta(W, "jinja-templates", "loops and conditions", "m1w3-jinja-nested", diff, methods=["trace-template"], trap="range(n) runs 0 .. n-1",
-             hint="Count the (i, j) pairs that satisfy the condition.", expl=f"{n} of the {a}×{b} pairs satisfy `{cond}`, so {n} stars.")
+             hint="Count the (i, j) pairs that satisfy the condition.",
+             expl=f"i runs 0..{a - 1} and j runs 0..{b - 1}; the pairs satisfying `{cond}` are "
+                  + ", ".join(f"({i},{j})" for i in range(a) for j in range(b) if eval(cond.replace(" is even", " % 2 == 0"), {"i": i, "j": j})) + f": {n} stars.")
     return nat(m, f"{code(tpl)}\n\nHow many `*` characters does this template render?", n)
 
 

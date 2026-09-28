@@ -57,6 +57,25 @@ SELECTORS = {
 }
 
 
+def selector_hint(sel: str) -> str:
+    parts = []
+    if " " in sel.replace(" > ", ">").replace(" + ", "+").replace(" ~ ", "~"):
+        parts.append("a space means descendant at any depth")
+    if ">" in sel:
+        parts.append("`>` means direct child")
+    if "+" in sel:
+        parts.append("`+` means the immediately following sibling")
+    if "~" in sel:
+        parts.append("`~` means any later sibling")
+    if re.search(r"\.[\w-]+\.[\w-]", sel):
+        parts.append("`.a.b` needs both classes on one element")
+    if ":" in sel:
+        parts.append("pseudo-classes such as `:first-child` and `:not()` filter the matches")
+    if "[" in sel:
+        parts.append("`[attr]` / `[attr=value]` test attributes")
+    return ("In this selector, " + "; ".join(parts) + ".") if parts else "Find every element that carries this class or tag."
+
+
 def count_matches(html: str, sel: str) -> int:
     return len(BeautifulSoup(html, "html.parser").select(sel))
 
@@ -68,7 +87,7 @@ def selector_count(rng, diff):
     trap = ("`>` means direct child only" if ">" in sel else "`+` is the immediately following sibling only" if "+" in sel else
             "`.a.b` needs BOTH classes on one element" if re.search(r"\.\w+\.\w", sel) else None)
     m = meta(W, "css-selectors", "matching selectors", "m1w2-selector-count", diff, trap=trap,
-             hint="Descendant (space) = any depth; `>` = direct child; `+` = next sibling; `~` = any later sibling; `.a.b` = both classes.",
+             hint=selector_hint(sel),
              expl=f"`{sel}` matches {n} element(s) in this markup (checked with a CSS selector engine).")
     return nat(m, f"```html\n{PAGES[i]}\n```\n\nHow many elements does the CSS selector `{sel}` match?", n)
 
@@ -111,7 +130,8 @@ def spec_value(rng, diff):
                       "form#signup input[type=text]", "ul li a:hover", "#nav .menu > li.open a"])
     a, b, c = specificity(sel)
     m = meta(W, "css-selectors", "specificity", "m1w2-spec-value", diff, methods=["specificity-count"], trap="attributes and pseudo-classes count as classes",
-             hint="Count ids, then classes + attributes + pseudo-classes, then element names.", expl=f"`{sel}` has specificity ({a}, {b}, {c}).")
+             hint="Count ids, then classes + attributes + pseudo-classes, then element names.",
+             expl=f"`{sel}`: {a} id(s), {b} class/attribute/pseudo-class selector(s), {c} element name(s), so ({a}, {b}, {c}); combinators like `>` count nothing.")
     wrong = {(a, b + 1, c), (a, b, c + 1), (a + 1, b - 1 if b else b + 2, c), (a, max(b - 1, 0), c + 1), (a, b + c, 0)} - {(a, b, c)}
     return mcq(m, f"What is the specificity of the selector `{sel}`, written as (ids, classes, elements)?", f"$({a}, {b}, {c})$",
                [f"$({x}, {y}, {z})$" for x, y, z in sorted(wrong)[:3]], rng)

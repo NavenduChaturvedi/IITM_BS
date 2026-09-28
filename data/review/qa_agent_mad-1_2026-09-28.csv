@@ -1,0 +1,21 @@
+id,answer_ok,stem_ok,topic_ok,explanation_ok,acceptable,notes
+17697965906009e8,yes,yes,yes,yes,yes,"Verified with Flask test client: 200 'name 4.5' (int converter rejects 4.5, falls to string rule). Explanation thin: should say why the int rule is skipped. Unused /search route and imports are noise."
+84b69b7c3a4788af,yes,yes,yes,yes,yes,404 correct. Explanation is just the answer. Trap field (201/204 more precise than 200) does not match this stem; difficulty 'medium' is generous.
+601430ac99174082,yes,yes,yes,yes,yes,"Traced: A miss, C miss, C hit x3, A hit, C hit, B miss = 5 hits. Explanation gives no trace; thin."
+592b6a7d94aad9cb,yes,yes,yes,yes,yes,"Ran pytest: 1 failed, 4 passed (grade(75) returns B). Explanation should name test_5 and why."
+b33ef877d5c116f6,yes,no,yes,yes,no,Ambiguous: 'the body lines' does not say which function; shared stem also has test function bodies (counting whole file gives 7/11 = 63.64). Intended 5/7 = 71.43 is correct for grade() only. Also test_1 expects 'A' for 75 (it fails) which may distract; say 'lines of grade()'.
+14625e14a09d83f3,yes,yes,yes,yes,yes,Correct. Difficulty 'hard' is mis-rated (easy recall). Q explanation 'sessionStorage is the per-tab one' is indirect; should state localStorage persists until cleared.
+e65b2f0ed3925886,yes,yes,yes,yes,yes,Correct; both statements true. Fine.
+3423e7aa77104660,yes,yes,yes,yes,yes,Verified with soupsieve: 2. Hint lists combinators irrelevant to a single class selector; explanation just asserts count.
+55ba9f3f8edc3f44,yes,yes,yes,no,yes,Correct: only b3 lacks <year>. Explanation 'Parsing the document gives 1' teaches nothing; should name b3 and note magazine is not a book.
+6f8f423d794a3dbe,yes,yes,yes,yes,yes,Correct: div and h2 are block; span and strong inline.
+0e8169f4b64fee40,yes,yes,yes,no,yes,"Ran with Flask-SQLAlchemy: 2 (Malgudi 1947, Swami 1945). Explanation 'Running the code prints 2' is non-explanatory; should list rows and note NULL year excluded. Difficulty 'hard' generous."
+b5124d1b4556f424,yes,yes,yes,yes,yes,"Rendered with jinja2: 7 (i=0 gives 5, i=1 gives j=0,3). Explanation could show the breakdown."
+160a9c3c814955a0,yes,no,yes,yes,no,"Key a is correct, but stem '(or mean)' is templated/awkward; option b is ungrammatical ('Start') and describes a gunicorn command; option d describes flask run, not the env var. Hint 'gunicorn is a production WSGI server' and sub_topic 'WSGI servers' are unrelated to FLASK_DEBUG and would confuse students."
+f68ac757df3da0a4,yes,yes,yes,yes,yes,"Correct: #main=1 id, :first-child=1 class, div/ul/li=3 elements -> (1,1,3). Explanation could break down the count."
+d9b607ab216a5739,yes,yes,yes,yes,yes,Correct: 100+50+1000=1150 ms. Model fully specified in stem. Week 1 tag reasonable.
+5af4fd7af6e6429e,yes,yes,yes,no,yes,"Ran: 2 (Ruskin via 1989/1956, Narayan via 1953; Notes has no author, dropped by inner join). Explanation 'Running the code prints 2' is non-explanatory."
+f03980aac4902e87,yes,yes,yes,yes,yes,Ran in node: 140 (80+60). Explanation just restates; thin but fine.
+a24b375af6e5e26a,yes,yes,yes,yes,yes,Correct. SameSite could equally be tagged week 9 (security/CSRF). Explanation fine.
+d6117cc43e435470,yes,yes,yes,yes,yes,"Ran: Bond ok, Ruskin IntegrityError (unique), Tiny ok, Orphan ok. Explanation phrase 'the others raise' is plural though only one fails. Topic sqlite-basics ok though uses ORM."
+23d653282a2e099a,yes,yes,yes,yes,yes,Verified with Flask test client: 400 (no title). Explanation should cite the 'title' not in data check.

@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180 = 15 x 12, CHECKPOINT D passed loop 1: 19/20). MAD I in progress (W1-W2 done). Then stats-2 (D21) | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 in progress (W1-W2 done) | CHECKPOINT D per course |
 | D4 | Merge + readiness report | TODO | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
@@ -17,7 +17,7 @@
 | dbms (BSCS2001) | 180 | 180 | 180 | 2 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | mad-1 (BSCS2003) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
-| stats-2 (BSMA1004) | 180 | 0 | 0 | 0 | - |
+| stats-2 (BSMA1004) | 180 | 30 | 30 | 0 | 1,2 |
 <!-- COUNTS:END -->
 
 ## Cost ledger (estimates, USD)
@@ -26,6 +26,20 @@
 | 2026-09-28 | D2+D3 | Claude Code usage only (no API key). 11 units, 352 answerable generated, 349 accepted; 11 blind re-solve subagent runs (~70-80k tokens each) | cannot estimate in USD from inside the session; check the usage page | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / MAD I complete + CHECKPOINT D (delegated), stats-2 started
+- **Did:**
+  - MAD I W1-W12 (scripts/gen/mad1/): answers computed by running the real stack: Flask test client (routes, status codes, sessions, REST sequences), Flask-SQLAlchemy on per-item random data, Jinja2 with autoescape, soupsieve for CSS selectors, Node for JavaScript, pytest runs and line tracing for coverage, Werkzeug for password hashing. 180/180 blind-verified.
+  - Caught before shipping: Jinja precedence (`i + j is even`), whitespace-only distractors, maxlength semantics (browsers stop typing), a contestable coverage statement (dropped), one-long-app stems that read as duplicates (per-item small apps / random data).
+  - Harness: pending_blind.py (reuse blind answers only for byte-identical views, D26), precheck.py, review_sample.py; normalize keeps relations (D27).
+  - CHECKPOINT D (delegated): 20 random items (seed 20261001), independent opus reviewer **18/20 = 90% -> PASS**, all keys correct. Rejects fixed: ambiguous coverage stem (now names `grade()`), jumbled FLASK_DEBUG/gunicorn item (rewritten with per-command hint). Also fixed: explanations now show rows/trace/reason (ORM rows, LRU trace, routing reason, specificity breakdown, failing test names), trap texts matched to cases. 3 changed items re-blind-checked 3/3; all other answers carried by identical view.
+  - stats-2: relevance from the [seen] list (D28); W1 (joint PMFs) and W2 (independence, functions, sums) 15/15 each.
+- **Evidence:**
+```
+$ python -m pytest -q                      -> 36 passed
+$ python scripts/validate_questions.py     -> maths-2 176, dbms 192, mad-1 192, stats-2 items: 0 errors
+data/review/qa_agent_mad-1_2026-09-28.csv  -> 18/20 acceptable (>= 90%): PASS
+```
+- **Next step:** stats-2 W3..W12 (W6 is a refresher: mixed W1-W5), then CHECKPOINT D for stats-2.
 ### 2026-09-28 (cont.) / DBMS complete + CHECKPOINT D (delegated), MAD I started
 - **Did:**
   - DBMS W1-W12 generators (scripts/gen/dbms/w01..w12.py, relevance.py). Every computed answer comes from code: sqlite on 4 original sample DBs (NULL traps real), a set-semantics relational-algebra evaluator, FD algorithms (closure, keys, canonical-cover tests, NF, tableau chase cross-checked vs the binary test on 3000 random cases), schedule analysis, extendible-hashing and recovery-log simulators, textbook cost formulas with conventions stated in stems. Knowledge items (P/Q, classifications) are independent_solve_match.

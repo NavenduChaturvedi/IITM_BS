@@ -137,22 +137,22 @@ def req_md(req):
     return f"`{m} {p}`" + (f" with JSON `{json.dumps(b)}`" if b is not None else "")
 
 
-STATUS = [
-    ("A POST to /books created a new book.", "201 Created"),
-    ("A DELETE succeeded and there is nothing to send back.", "204 No Content"),
-    ("A GET asks for /books/99, which does not exist.", "404 Not Found"),
-    ("A POST body is missing the required title field.", "400 Bad Request"),
-    ("A client sends PATCH to a URL that only supports GET and POST.", "405 Method Not Allowed"),
-    ("A POST tries to create a user whose email is already registered.", "409 Conflict"),
-    ("The request has no valid token for a protected endpoint.", "401 Unauthorized"),
+STATUS = [  # (situation, code, why, trap)
+    ("A POST to /books created a new book.", "201 Created", "a new resource was created", "201 is more precise than 200 for a creation"),
+    ("A DELETE succeeded and there is nothing to send back.", "204 No Content", "success with an empty body", "204 is more precise than 200 when there is no body"),
+    ("A GET asks for /books/99, which does not exist.", "404 Not Found", "the resource does not exist", "not 400: the request itself is well-formed"),
+    ("A POST body is missing the required title field.", "400 Bad Request", "the client sent invalid data", None),
+    ("A client sends PATCH to a URL that only supports GET and POST.", "405 Method Not Allowed", "the URL exists but not for this method", "405, not 404: the resource exists"),
+    ("A POST tries to create a user whose email is already registered.", "409 Conflict", "the request conflicts with the current state", None),
+    ("The request has no valid token for a protected endpoint.", "401 Unauthorized", "the client is not authenticated", "401 = not authenticated; 403 = authenticated but not allowed"),
 ]
-CODES = [c for _, c in STATUS] + ["200 OK", "500 Internal Server Error"]
+CODES = [s[1] for s in STATUS] + ["200 OK", "500 Internal Server Error"]
 
 
 def rest_status(rng, diff):
-    case, ans = wk.draw(rng, STATUS)
+    case, ans, why, trap = wk.draw(rng, STATUS)
     m = meta(W, "rest-methods-status", "choosing status codes", "m1w6-rest-status", diff, source=KNOW, methods=["status-code-choice"],
-             trap="201 for creation and 204 for an empty success are more precise than 200", hint="2xx success, 4xx client error; pick the most specific code.", expl=f"{ans}.")
+             trap=trap, hint="2xx success, 4xx client error; pick the most specific code.", expl=f"{ans}: {why}.")
     return mcq(m, f"Which status code should a REST API return?\n\n> {case}", ans, rng.sample([c for c in CODES if c != ans], 3), rng)
 
 
@@ -203,12 +203,12 @@ def comp_group(rng):
     pm = meta(W, "rest-methods-status", "tracing an API session", "m1w6-comp-rest", "medium", hint="Track the books dict after every request.", expl="Computed with Flask's test client.")
     shared = f"{code(API)}\n\nStarting from a fresh server, these requests are sent in order:\n\n{seq_md(seq)}"
     c1 = nat(meta(W, "rest-methods-status", "status codes in a sequence", "m1w6-comp-rest-a", "easy", trap="the body has no title", hint="Look at the validation check.",
-                  expl=f"Request 2 gets {codes[1]}."), "What status code does request 2 get?", codes[1])
+                  expl=f"Request 2 has no title, so `create_book` returns 400 before touching `books` or `next_id`."), "What status code does request 2 get?", codes[1])
     c2 = nat(meta(W, "rest-methods-status", "status codes in a sequence", "m1w6-comp-rest-b", "medium", trap="book 1 was deleted by request 3, and PUT here does not create",
-                  hint="Does book 1 exist when request 4 arrives?", expl=f"Request 4 gets {codes[3]}."), "What status code does request 4 get?", codes[3])
+                  hint="Does book 1 exist when request 4 arrives?", expl=f"Request 3 deleted book 1, and `replace_book` answers 404 for a missing id, so request 4 gets {codes[3]}."), "What status code does request 4 get?", codes[3])
     new_id = res[4][1]["id"]
     c3 = nat(meta(W, "rest-methods-status", "ids after deletes", "m1w6-comp-rest-c", "hard", trap="a failed POST does not use up an id; next_id only grows on success",
-                  hint="next_id starts at 2 and grows only when a book is created.", expl=f"Request 5 returns id {new_id}."), "Which `id` does request 5 return?", new_id)
+                  hint="next_id starts at 2 and grows only when a book is created.", expl=f"Only request 1 created a book (id 2), so next_id is 3 and request 5 returns id {new_id}."), "Which `id` does request 5 return?", new_id)
     return comprehension(pm, shared, [c1, c2, c3])
 
 

@@ -76,35 +76,43 @@ def setup_md(data: str) -> str:
     return f"{PREAMBLE}\n\n{code(MODELS)}\n\n{code(data)}"
 
 
-QUERIES = [
-    ("print(Book.query.filter(Book.year < 1960).count())", "filter with a comparison", "rows with a NULL year never satisfy `<`"),
-    ("print(Book.query.filter_by(author_id=2).count())", "filter_by on a column", None),
-    ("print(len(Author.query.filter_by(name='Ruskin').first().books))", "relationship list", None),
-    ("print(Book.query.order_by(Book.price.desc()).filter(Book.price != None).first().title)", "order_by and first", "filter out NULL prices before ordering"),
-    ("print(Book.query.filter(Book.author == None).count())", "books without an author", None),
-    ("print(sum(b.price for b in Book.query.filter(Book.price > 200).all()))", "filter then aggregate in Python", "the NULL price is not > 200"),
-    ("print(Author.query.join(Book).filter(Book.year > 1950).distinct().count())", "join with distinct", "each author counted once"),
-    ("print(Book.query.get(3).author.name)", "get by primary key and backref", "ids follow insertion order"),
-    ("print(Book.query.filter(Book.title.like('%u%')).count())", "LIKE patterns", "SQLite LIKE is case-insensitive for ASCII"),
+QUERIES = [  # (snippet, sub-topic, trap, snippet printing the rows behind the answer)
+    ("print(Book.query.filter(Book.year < 1960).count())", "filter with a comparison", "rows with a NULL year never satisfy `<`",
+     "print(', '.join(b.title for b in Book.query.filter(Book.year < 1960)))"),
+    ("print(Book.query.filter_by(author_id=2).count())", "filter_by on a column", None, "print(', '.join(b.title for b in Book.query.filter_by(author_id=2)))"),
+    ("print(len(Author.query.filter_by(name='Ruskin').first().books))", "relationship list", None,
+     "print(', '.join(b.title for b in Author.query.filter_by(name='Ruskin').first().books))"),
+    ("print(Book.query.order_by(Book.price.desc()).filter(Book.price != None).first().title)", "order_by and first", "filter out NULL prices before ordering",
+     "print(', '.join(f'{b.title} ({b.price})' for b in Book.query.filter(Book.price != None).order_by(Book.price.desc())))"),
+    ("print(Book.query.filter(Book.author == None).count())", "books without an author", None, "print(', '.join(b.title for b in Book.query.filter(Book.author == None)))"),
+    ("print(sum(b.price for b in Book.query.filter(Book.price > 200).all()))", "filter then aggregate in Python", "the NULL price is not > 200",
+     "print(' + '.join(str(b.price) for b in Book.query.filter(Book.price > 200)))"),
+    ("print(Author.query.join(Book).filter(Book.year > 1950).distinct().count())", "join with distinct", "each author counted once; a book without an author drops out of the inner join",
+     "print(', '.join(a.name for a in Author.query.join(Book).filter(Book.year > 1950).distinct()))"),
+    ("print(Book.query.get(3).author.name)", "get by primary key and backref", "ids follow insertion order", "print(Book.query.get(3).title)"),
+    ("print(Book.query.filter(Book.title.like('%u%')).count())", "LIKE patterns", "SQLite LIKE is case-insensitive for ASCII",
+     "print(', '.join(b.title for b in Book.query.filter(Book.title.like('%u%'))))"),
 ]
 
 
 def orm_query(rng, diff):
-    snip, sub, trap = wk.draw(rng, QUERIES)
+    snip, sub, trap, why = wk.draw(rng, QUERIES)
     data = make_data(rng)
     try:
         out = run(snip, data)
+        rows = run(why, data) or "none"
     except AttributeError:  # e.g. .first() found nothing on this data: draw new data
         return orm_query(rng, diff)
+    detail = f"Rows involved on this data: {rows}. The code prints {out}."
     try:
         val = int(out)
         m = meta(W, "orm-sqlalchemy", sub, "m1w4-orm-query", diff, trap=trap, hint="Translate the ORM call into its SQL meaning and apply it to the rows inserted above.",
-                 expl=f"Running the code prints {out}.")
+                 expl=detail)
         return nat(m, f"{setup_md(data)}\n\nWhat does this print?\n\n{code(snip)}", val)
     except ValueError:
         titles = ["Blue Umbrella", "Rusty", "Malgudi Days", "Swami", "Guide", "Notes", "Ruskin", "Narayan", "Desai"]
         m = meta(W, "orm-sqlalchemy", sub, "m1w4-orm-query", diff, trap=trap, hint="Translate the ORM call into its SQL meaning and apply it to the rows inserted above.",
-                 expl=f"Running the code prints {out}.")
+                 expl=detail)
         return mcq(m, f"{setup_md(data)}\n\nWhat does this print?\n\n{code(snip)}", out, rng.sample([t for t in titles if t != out], 3), rng)
 
 
@@ -162,8 +170,10 @@ def constraints_msq(rng, diff):
         oks.append(run(f"try:\n    db.session.add({obj})\n    db.session.commit()\n    print('ok')\nexcept sqlalchemy.exc.IntegrityError:\n    db.session.rollback()\n    print('fail')", data) == "ok")
     if all(oks) or not any(oks):
         return constraints_msq(rng, diff)
+    fails = [(o, why) for (o, _, why), ok in zip(chosen, oks) if not ok]
     m = meta(W, "sqlite-basics", "constraints", "m1w4-constraints", diff, trap="a NULL foreign key is allowed", hint="Check unique and nullable=False on each column.",
-             expl="Commit succeeds for: " + ", ".join(f"`{o}`" for (o, _, _), ok in zip(chosen, oks) if ok) + "; the others raise IntegrityError.")
+             expl="Commit succeeds for: " + ", ".join(f"`{o}`" for (o, _, _), ok in zip(chosen, oks) if ok) + ". Raises IntegrityError: "
+                  + "; ".join(f"`{o}` ({why})" for o, why in fails) + ".")
     return msq(m, f"{setup_md(data)}\n\nEach object below is added on its own and committed (starting from the data above). Select all for which the commit **succeeds**.",
                [(f"`{o}`", ok) for (o, _, _), ok in zip(chosen, oks)], rng)
 

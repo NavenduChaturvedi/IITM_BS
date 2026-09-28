@@ -103,17 +103,21 @@ def config_mcq(rng, diff):
     return mcq_fixed(m, f"Where should {what} go when deploying?", opts, ans)
 
 
-WSGI = [
-    ("`gunicorn -w 4 app:app`", "Start 4 worker processes serving the `app` object from `app.py`"),
-    ("`flask run` in production", "Uses the development server, which is not meant for production traffic"),
-    ("`export FLASK_DEBUG=0`", "Turns off debug mode for `flask run`"),
+WSGI = [  # (what is done, correct effect, sub-topic, hint)
+    ("running `gunicorn -w 4 app:app`", "It starts gunicorn with 4 worker processes serving the object `app` from `app.py`", "WSGI servers",
+     "In gunicorn, `-w` sets the number of workers and `module:variable` names the WSGI app."),
+    ("serving production traffic with `flask run`", "It uses Flask's development server, which is not meant for production traffic", "WSGI servers",
+     "`flask run` starts the built-in development server."),
+    ("setting the environment variable `FLASK_DEBUG=0`", "It turns off debug mode when the app is started with `flask run`", "configuration",
+     "FLASK_DEBUG controls Flask's debug mode."),
 ]
+WSGI_EXTRA = "It uploads the app's static files to a CDN"
 
 
 def wsgi_mcq(rng, diff):
-    cmd, ans = wk.draw(rng, WSGI)
-    m = meta(W, "deployment-basics", "WSGI servers", "m1w12-wsgi", diff, source=KNOW, hint="gunicorn is a production WSGI server.", expl=f"{ans}.")
-    return mcq(m, f"What does {cmd} do (or mean)?", ans, [a for _, a in WSGI if a != ans] + ["Deploys the app to a CDN"], rng)
+    what, ans, sub, hint = wk.draw(rng, WSGI)
+    m = meta(W, "deployment-basics", sub, "m1w12-wsgi", diff, source=KNOW, hint=hint, expl=f"{ans}.")
+    return mcq(m, f"What is the effect of {what}?", ans, [a for _, a, _, _ in WSGI if a != ans] + [WSGI_EXTRA], rng)
 
 
 THEORY = [

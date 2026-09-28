@@ -38,9 +38,15 @@ def item_text(q: dict) -> str:
     return "\n".join(parts)
 
 
+RELATIONS = [(r"\\leq?(?![a-z])|≤|<=", " rel_le "), (r"\\geq?(?![a-z])|≥|>=", " rel_ge "), (r"\\neq?(?![a-z])|≠|!=", " rel_ne "),
+             (r"\\lt(?![a-z])|<", " rel_lt "), (r"\\gt(?![a-z])|>", " rel_gt "), (r"==|=", " rel_eq ")]
+
+
 def normalize(text: str) -> str:
-    """NFKC, lowercase, drop TeX command names, keep alphanumerics and numbers."""
+    """NFKC, lowercase, relations to words, drop TeX command names, keep alphanumerics and numbers."""
     t = unicodedata.normalize("NFKC", text).lower()
+    for pat, word in RELATIONS:  # keep relations: "max = 3" and "max \le 3" are different questions
+        t = re.sub(pat, word, t)
     t = TEX_CMD.sub(" ", t)
     t = re.sub(r"[^a-z0-9.\-]+", " ", t)
     t = re.sub(r"(?<![0-9])[.\-]|[.\-](?![0-9])", " ", t)

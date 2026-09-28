@@ -9,7 +9,7 @@
 {"id": "f6cc1a6bbfa52106", "answer": ["a"], "note": "Tests a single model property in isolation with no database -- a unit test."}
 {"id": "8d5f34fc3006af00", "answer": ["b", "c", "d"], "note": "/admin returns 403 not 200 (a false); /health returns 200 and {'ok': True} (b,d true); unmapped route /missing gives Flask's default 404 (c true)."}
 {"id": "6ad5c915430fae1a", "answer": 1, "note": "Same grade() function; grade(75) returns \"B\" not \"A\", so test_1 fails; test_2, test_3, test_4 pass."}
-{"id": "b33ef877d5c116f6", "answer": 71.43, "note": "7 body lines; grade(75) touches lines 1,3,5,6; grade(90) touches lines 1,2; union = {1,2,3,5,6} = 5/7 = 71.43%."}
 {"id": "b122d1456f64e283", "answer": ["a"], "note": "The 'A' band starts where marks>75 first becomes true, i.e. at 76 (75 itself falls into 'B'); grade(76)==\"A\" is the correct edge test."}
 {"id": "9ae7f79b399e8ab9", "answer": ["d"], "note": "P is false (100% coverage only means lines executed, not correctness verified); Q is false (tests should use isolated/test databases, not a shared production DB)."}
 {"id": "d5c28c01a6fde24e", "answer": ["c"], "note": "P is true (regression tests catch reintroduced bugs after changes); Q is true (pytest fixtures provide setup/teardown and are injected as function arguments)."}
+{"id": "4ff9f79a7c520452", "answer": 71.43, "note": "grade() has 7 countable lines (if/elif/return x4, plus if/elif conditions). test_1 calls grade(75): evaluates line1(if, false), line3(elif 75>75, false), line5(elif 75>=40, true), executes line6(return \"B\") -> lines {1,3,5,6}. test_2 calls grade(90): line1(if, true), line2(return \"S\") -> lines {1,2}. Union = {1,2,3,5,6} = 5 of 7 lines = 71.43%."}

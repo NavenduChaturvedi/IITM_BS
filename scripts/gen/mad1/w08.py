@@ -147,7 +147,7 @@ def comp_group(rng):
     pm = meta(W, "javascript-basics", "tracing one script", "m1w8-comp-js", "medium", hint="Run it line by line.", expl="Computed by running the script in Node.")
     c1 = nat(meta(W, "javascript-basics", "array methods", "m1w8-comp-js-a", "easy", trap="q = 0 is filtered out", hint="Which items have q > 0?", expl=f"{out[0]} lines."),
              "What is `lines.length`?", int(out[0]))
-    c2 = nat(meta(W, "javascript-basics", "array methods", "m1w8-comp-js-b", "medium", hint="Sum of p × q over the kept lines.", expl=f"total = {out[1]}."), "What is `total`?", int(out[1]))
+    c2 = nat(meta(W, "javascript-basics", "array methods", "m1w8-comp-js-b", "medium", hint="Sum of p × q over the kept lines.", expl=f"The item with q = 0 is filtered out, so total = 40×2 + 15×4 = {out[1]}."), "What is `total`?", int(out[1]))
     c3 = mcq_fixed(meta(W, "javascript-basics", "conditional operator", "m1w8-comp-js-c", "easy", hint="Compare total with 100.", expl=f"It prints `{out[2]}`."),
                    "What is the last word printed?", ["free", "paid", "undefined"], out[2])
     return comprehension(pm, code(js), [c1, c2, c3])

@@ -86,9 +86,13 @@ XML_Q = [
 
 def xml_q(rng, diff):
     q, f = wk.draw(rng, XML_Q)
-    val = f(ET.fromstring(XML))
+    root = ET.fromstring(XML)
+    val = f(root)
+    books = root.findall("book")
+    detail = {0: "books b1, b2, b3 (the magazine is not a book)", 1: "three book titles plus the magazine's title",
+              2: "b1 and b3", 3: "only b3 has no year"}[[x[0] for x in XML_Q].index(q)]
     m = meta(W, "markup-formats", "reading XML", "m1w11-xml", diff, trap="a magazine also has a title" if "title" in q else None, hint="Walk the element tree.",
-             expl=f"Parsing the document gives {val}.")
+             expl=f"{val}: {detail}.")
     return nat(m, f"```xml\n{XML}\n```\n\n{q}", val)
 
 
@@ -126,7 +130,7 @@ def input_type(rng, diff):
 
 
 THEORY = [
-    ("`localStorage` keeps data in the browser after the tab is closed, until it is cleared.", True, "sessionStorage is the per-tab one."),
+    ("`localStorage` keeps data in the browser after the tab is closed, until it is cleared.", True, "localStorage persists until cleared (sessionStorage is the one that ends with the tab)."),
     ("Data in `localStorage` is sent to the server with every request, like a cookie.", False, "It stays in the browser."),
     ("In a single-page application, navigating usually updates the page with JavaScript instead of loading a new HTML document.", True, "That is what makes it single-page."),
     ("Browser-side validation (like `required`) is enough; the server does not need to validate.", False, "Users can bypass it; always validate on the server."),
@@ -160,7 +164,7 @@ def generate(rng: random.Random) -> list[dict]:
         semantic(rng, "easy"), semantic(rng, "medium"), input_type(rng, "easy"),
         wk.theory_pq(rng, "easy", THEORY, "html5-features", "HTML5 and data-format facts", "m1w11-theory-pq"),
         wk.theory_pq(rng, "medium", THEORY, "web-components-spa", "HTML5 and data-format facts", "m1w11-theory-pq"),
-        wk.theory_pq(rng, "hard", THEORY, "markup-formats", "HTML5 and data-format facts", "m1w11-theory-pq"),
+        wk.theory_pq(rng, "medium", THEORY, "markup-formats", "HTML5 and data-format facts", "m1w11-theory-pq"),
     ]
     items += comp_group(rng)
     return items
