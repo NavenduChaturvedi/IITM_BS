@@ -1,0 +1,15 @@
+{"id": "bd84f8be2b1bec51", "answer": -2.1000, "note": "z = (65.8-70)/(10/sqrt(25)) = -4.2/2 = -2.1000"}
+{"id": "dab616b13a39db6c", "answer": ["a"], "note": "z = (103.5-100)/(15/sqrt(36)) = 1.4000 > 1.282 critical value, so reject H0"}
+{"id": "06aacbbb08d2efb5", "answer": ["b"], "note": "z = (47.6-50)/(8/sqrt(16)) = -1.2000; |z| < 2.326, so do not reject H0"}
+{"id": "66dfd543cc36a900", "answer": ["b"], "note": "z = (21.4-20)/(4/sqrt(16)) = 1.4000, positive (opposite direction of H1: mu<20), so do not reject H0"}
+{"id": "008182d088d8e562", "answer": 0.0812, "note": "z=(102.62-100)/(15/sqrt(64))=1.3973; one-sided p = 1-Phi(1.3973) = 0.0812"}
+{"id": "8c5b1335ec88a062", "answer": 0.8849, "note": "z=(47.6-50)/(8/sqrt(16))=-1.2000; one-sided (H1: mu>50) p = 1-Phi(-1.2)=0.8849"}
+{"id": "a1313eff8e2501d5", "answer": -1.4142, "note": "phat=90/200=0.45; z=(0.45-0.5)/sqrt(0.5*0.5/200) = -0.05/0.03536 = -1.4142"}
+{"id": "40aae2b99315c5c1", "answer": 0.4424, "note": "SE=8/sqrt(36)=1.3333; xcrit=50+1.645*1.3333=52.1933; power=1-Phi((52.1933-52.0)/1.3333)=1-Phi(0.1450)=0.4424"}
+{"id": "771d3b88cfbf187b", "answer": 0.2595, "note": "SE=15/sqrt(25)=3; xcrit=100+1.645*3=104.935; power=1-Phi((104.935-103.0)/3)=1-Phi(0.6450)=0.2595"}
+{"id": "3e7cf70bf0394309", "answer": ["b"], "note": "Not rejecting H0 when H1 is true (H0 false) is a Type II error, by definition"}
+{"id": "ba14071410276e70", "answer": ["d"], "note": "P is false (failing to reject never proves H0 true, only insufficient evidence); Q is false (p-value is P(data or more extreme | H0), not P(H0 true)); neither is correct"}
+{"id": "231319abb7d4096d", "answer": ["b"], "note": "P is false (decreasing alpha with n fixed shrinks the rejection region and decreases power); Q is true (small p-value indicates data unlikely under H0, evidence against it)"}
+{"id": "10c332c96b62e441", "answer": 2.2000, "note": "z = (21.1-20)/(4/sqrt(64)) = 1.1/0.5 = 2.2000"}
+{"id": "b33d505e3afd7ff2", "answer": 0.0278, "note": "two-sided: p = 2*(1-Phi(2.2000)) = 2*0.013903 = 0.0278"}
+{"id": "5d41c58a0398c7ca", "answer": ["a"], "note": "|z|=2.2000 > 1.96 (two-sided 0.05 critical value), so reject H0"}
