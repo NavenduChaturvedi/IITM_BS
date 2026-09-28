@@ -52,11 +52,12 @@ def lin_var(rng, diff):
     indep = rng.random() < 0.5
     cov = 0 if indep else rng.choice([-1, 1, 2])
     val = a * a * vx + b * b * vy + 2 * a * b * cov
-    rel = "independent" if indep else f"$\\text{{Cov}}(X, Y) = {cov}$"
-    m = meta(W, "expectation-variance-linear", "variance of a linear combination", "s2w3-lin-comb-var", diff, trap="coefficients are squared, so a minus sign does not subtract a variance",
+    rel = "$X, Y$ are independent" if indep else f"$\\text{{Cov}}(X, Y) = {cov}$"
+    m = meta(W, "expectation-variance-linear", "variance of a linear combination", "s2w3-lin-comb-var", diff,
+             trap="coefficients are squared, so a minus sign does not subtract a variance" if min(a, b) < 0 else "the constant does not change the variance",
              hint="$Var(aX + bY) = a^2 Var(X) + b^2 Var(Y) + 2ab\\,Cov(X, Y)$.", expl=f"${a * a}({vx}) + {b * b}({vy}) + 2({a})({b})({cov}) = {val}$.")
     by = ("" if abs(b) == 1 else str(abs(b))) + "Y"
-    return nat(m, f"$Var(X) = {vx}$, $Var(Y) = {vy}$, and $X, Y$ are {rel}. Find $Var({lin(a, 'X')} {'+' if b > 0 else '-'} {by} + 7)$.", val)
+    return nat(m, f"$Var(X) = {vx}$, $Var(Y) = {vy}$, and {rel}. Find $Var({lin(a, 'X')} {'+' if b > 0 else '-'} {by} + 7)$.", val)
 
 
 def cov_affine(rng, diff):
@@ -91,7 +92,9 @@ def pmf_var(rng, diff):
     ask = rng.choice(["var", "e-sq"])
     val = v if ask == "var" else sum(k * k * q for k, q in p.items())
     m = meta(W, "expectation-variance-linear", "moments from a PMF", f"s2w3-pmf-{ask}", diff, trap="Var = E[X²] − (E[X])², not E[X²]" if ask == "var" else None,
-             hint="$E[X^2] = \\sum k^2 p(k)$; $Var(X) = E[X^2] - (E[X])^2$.", expl=f"$E[X] = {ftex(e)}$, $E[X^2] = {ftex(v + e * e)}$, $Var(X) = {ftex(v)}$.")
+             hint="$E[X^2] = \\sum k^2 p(k)$; $Var(X) = E[X^2] - (E[X])^2$." if ask == "var" else "$E[X^2] = \\sum k^2 p(k)$.",
+             expl=(f"$E[X] = {ftex(e)}$, $E[X^2] = {ftex(v + e * e)}$, $Var(X) = {ftex(v)}$." if ask == "var" else
+                   "$E[X^2] = " + " + ".join(f"({k})^2 \\cdot {ftex(q)}" for k, q in sorted(p.items())) + f" = {ftex(v + e * e)}$."))
     return nat(m, f"{pmf_md('X', p)}\n\nFind ${'Var(X)' if ask == 'var' else 'E[X^2]'}$. (Decimal, 4 places.)", dec(val), tolerance=0.001)
 
 

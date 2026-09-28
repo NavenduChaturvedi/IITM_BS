@@ -162,7 +162,7 @@ def comp_group(rng):
 def generate(rng: random.Random) -> list[dict]:
     wk.used.clear()
     items = [
-        marginal(rng, "easy"), marginal(rng, "easy"), conditional(rng, "medium"), conditional(rng, "hard"), event(rng, "medium"), event(rng, "hard"),
+        marginal(rng, "easy"), marginal(rng, "easy"), conditional(rng, "easy"), conditional(rng, "medium"), event(rng, "medium"), event(rng, "hard"),
         missing(rng, "easy"), missing(rng, "medium"), independent(rng, "medium"), independent(rng, "hard"), experiment(rng, "medium"), experiment(rng, "hard"),
         cond_msq(rng, "medium"),
         wk.theory_pq(rng, "easy", THEORY, "joint-distributions", "joint distribution facts", "s2w1-theory-pq"),

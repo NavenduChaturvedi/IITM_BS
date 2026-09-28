@@ -4,7 +4,7 @@
 {"id": "4e6bfa7e4543bf38", "kind": "nat", "stem_md": "$X$ and $Y$ are independent.\n\n| $X$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P$ | $\\frac{3}{4}$ | $\\frac{1}{8}$ | $\\frac{1}{8}$ |\n\n| $Y$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P$ | $\\frac{1}{5}$ | $\\frac{3}{5}$ | $\\frac{1}{5}$ |\n\nFind $P(X + Y = 2)$. (Decimal, 4 places.)"}
 {"id": "288d657bad6196be", "kind": "nat", "stem_md": "2 fair 4-sided dice (faces 1 to 4) are rolled independently. Find $P(\\max = 2)$ of the numbers shown. (Decimal, 4 places.)"}
 {"id": "38dfcdcac400cad2", "kind": "nat", "stem_md": "$X \\sim \\text{Poisson}(1)$ and $Y \\sim \\text{Poisson}(1)$ are independent. Find $P(X + Y = 1)$. (Decimal, 4 places.)"}
-{"id": "8c8fdba55c16f2a2", "kind": "nat", "stem_md": "$Var(X) = 9$, $Var(Y) = 4$, and $X, Y$ are $\\text{Cov}(X, Y) = 2$. Find $Var(3X + 3Y + 7)$."}
+{"id": "8b4a952883866b0c", "kind": "nat", "stem_md": "$Var(X) = 9$, $Var(Y) = 4$, and $\\text{Cov}(X, Y) = 2$. Find $Var(3X + 3Y + 7)$."}
 {"id": "923d94ecf47f2a9a", "kind": "nat", "stem_md": "$X \\sim \\text{Poisson}(4)$, $Y = -2X - 4$ and $Z = -3X + 4$. Find $Cov(Y, Z)$."}
 {"id": "7f4bb38bbb613913", "kind": "nat", "stem_md": "$X$ has mean 50 and variance 25. Using Chebyshev's inequality, find an upper bound for $P(|X - 50| \\ge 12)$. (Decimal, 4 places.)"}
 {"id": "63a3429f9197a2af", "kind": "nat", "stem_md": "Two independent samples of size 50 each come from populations with the same mean and variance 25. Using Chebyshev's inequality, find an upper bound for $P(|\\bar X - \\bar Y| \\ge 2)$. (Decimal, 4 places.)"}

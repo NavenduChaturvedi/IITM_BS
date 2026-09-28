@@ -122,7 +122,8 @@ def clt_mean(rng, diff):
     a = round(mu + rng.choice([0.5, 1, 1.5]) * se, 2)
     val = 1 - norm.cdf((a - mu) / se)
     m = meta(W, "sampling-distributions", "CLT for the sample mean", "s2w8-clt-mean", diff, trap="use σ²/n for the variance of the mean",
-             hint="$\\bar X \\approx N(\\mu, \\sigma^2/n)$ for large n.", expl=f"$\\mu = {mu}$, $\\sigma^2 = {var}$, SE $= {se:.4f}$; $P(\\bar X > {a}) \\approx {val:.4f}$.")
+             hint="$\\bar X \\approx N(\\mu, \\sigma^2/n)$ for large n.",
+             expl=f"$\\mu = {mu}$, $\\sigma^2 = {var}$, SE $= \\sqrt{{{var}/{n}}} = {se:.4f}$; $z = ({a} - {mu})/{se:.4f} = {(a - mu) / se:.4f}$; $P(\\bar X > {a}) = 1 - F_Z(z) \\approx {val:.4f}$.")
     return nat(m, f"$X_1, …, X_{{{n}}}$ are i.i.d. {name}. Using the CLT, approximate $P(\\bar X > {a})$. (Decimal, 4 places.)", round(float(val), 4), tolerance=0.002)
 
 

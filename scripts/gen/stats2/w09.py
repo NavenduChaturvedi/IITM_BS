@@ -142,7 +142,7 @@ def comp_group(rng):
     c1 = nat(meta(W, "point-estimation-mom-mle", "MLE for Poisson", "s2w9-comp-pois-a", "easy", hint="Sample mean.", expl=f"$\\hat\\lambda = {ftex(lam)}$."),
              "Find the MLE of $\\lambda$. (Decimal, 4 places.)", dec(lam), tolerance=0.001)
     c2 = nat(meta(W, "point-estimation-mom-mle", "MLE for Poisson", "s2w9-comp-pois-b", "medium", trap="Var = λ for Poisson, so the MLE of the variance is λ̂ too", hint="Invariance.",
-                  expl=f"The variance of a Poisson is λ, so its MLE is also {ftex(lam)}."), "Find the MLE of $Var(X)$. (Decimal, 4 places.)", dec(lam), tolerance=0.001)
+                  expl=f"The variance of a Poisson is λ, so its MLE is also ${ftex(lam)}$."), "Find the MLE of $Var(X)$. (Decimal, 4 places.)", dec(lam), tolerance=0.001)
     c3 = nat(meta(W, "confidence-intervals", "approximate CI for a Poisson mean", "s2w9-comp-pois-c", "hard", hint="$\\hat\\lambda + 1.96\\sqrt{\\hat\\lambda / n}$.",
                   expl=f"Upper bound $= {float(lam):.4f} + 1.96\\sqrt{{{float(lam):.4f}/9}} = {float(lam) + half:.4f}$."),
              "Using the normal approximation with standard error $\\sqrt{\\hat\\lambda / n}$ and $z = 1.96$, find the upper bound of the approximate 95% CI for $\\lambda$. (Decimal, 4 places.)",
@@ -153,7 +153,7 @@ def comp_group(rng):
 def generate(rng: random.Random) -> list[dict]:
     wk.used.clear()
     items = [
-        mle_bern(rng, "easy"), mle_pois(rng, "easy"), mle_pois(rng, "hard"), mle_other(rng, "medium"), mle_other(rng, "medium"), mom(rng, "medium"), mom(rng, "hard"),
+        mle_bern(rng, "easy"), mle_pois(rng, "easy"), mle_pois(rng, "medium"), mle_other(rng, "medium"), mle_other(rng, "medium"), mom(rng, "medium"), mom(rng, "hard"),
         ci_bounds(rng, "medium"), ci_bounds(rng, "easy"), ci_width(rng, "hard"), ci_width(rng, "medium"), ci_prop(rng, "medium"),
         wk.theory_pq(rng, "easy", THEORY, "confidence-intervals", "estimation facts", "s2w9-theory-pq"),
         wk.theory_pq(rng, "medium", THEORY, "point-estimation-mom-mle", "estimation facts", "s2w9-theory-pq"),

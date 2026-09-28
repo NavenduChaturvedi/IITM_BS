@@ -66,7 +66,7 @@ def gof(rng, diff):
     if ask == "df":
         m = meta(W, "chi-square-and-f-tests", "chi-square goodness of fit", "s2w12-gof-df", diff, trap="df = number of categories − 1 (no parameters estimated here)",
                  hint="Categories minus 1, minus estimated parameters.", expl=f"{len(probs)} − 1 = {len(probs) - 1}.")
-        return nat(m, f"A goodness-of-fit test compares observed counts in {len(probs)} categories with fully specified probabilities {', '.join(ftex(p) for p in probs)}. "
+        return nat(m, f"A goodness-of-fit test compares observed counts in {len(probs)} categories with fully specified probabilities {', '.join(f'${ftex(p)}$' for p in probs)}. "
                       f"How many degrees of freedom does the chi-square statistic have?", len(probs) - 1)
     m = meta(W, "chi-square-and-f-tests", "chi-square goodness of fit", "s2w12-gof-stat", diff, trap="expected counts are n × p, and divide each squared gap by the EXPECTED count",
              hint="$\\chi^2 = \\sum (O - E)^2 / E$.", expl=f"Expected {', '.join(f'{e:g}' for e in exp)}; $\\chi^2 = {stat:.4f}$.")
@@ -95,9 +95,9 @@ def f_test(rng, diff):
         return nat(m, f"Independent normal samples: $n_1 = {n1}$, $s_1^2 = {s1}$; $n_2 = {n2}$, $s_2^2 = {s2}$. Find $F = s_1^2/s_2^2$. (Decimal, 4 places.)", round(val, 4), tolerance=0.001)
     good = f"$({n1 - 1}, {n2 - 1})$"
     m = meta(W, "chi-square-and-f-tests", "F-test for two variances", "s2w12-f-df", diff, trap="numerator df first, each n − 1", hint="$F_{n_1 - 1, n_2 - 1}$.",
-             expl=f"Degrees of freedom {good}.")
+             expl=f"Each sample variance has $n - 1$ degrees of freedom and the numerator's come first: $({n1} - 1, {n2} - 1) = ({n1 - 1}, {n2 - 1})$.")
     return mcq(m, f"For independent normal samples of sizes $n_1 = {n1}$ and $n_2 = {n2}$, $s_1^2/s_2^2$ under $H_0: \\sigma_1^2 = \\sigma_2^2$ follows an F distribution with which (numerator, denominator) degrees of freedom?",
-               good, [f"$({n1}, {n2})$", f"$({n2 - 1}, {n1 - 1})$", f"$({n1 + n2 - 2}, 1)$"], rng)
+               good, [f"$({n1}, {n2})$", f"$({n2 - 1}, {n1 - 1})$", f"$({n1 - 1}, {n1 + n2 - 2})$"], rng)
 
 
 def lrt(rng, diff):
@@ -144,7 +144,10 @@ def comp_group(rng):
              "What is the expected count per face? (Decimal, 4 places.)", round(e, 4), tolerance=0.001)
     c2 = nat(meta(W, "chi-square-and-f-tests", "chi-square goodness of fit", "s2w12-comp-gof-b", "medium", hint="$\\sum (O - E)^2/E$.", expl=f"$\\chi^2 = {stat:.4f}$."),
              "Find the chi-square statistic. (Decimal, 4 places.)", round(stat, 4), tolerance=0.005)
-    c3 = mcq_fixed(meta(W, "chi-square-and-f-tests", "test decision", "s2w12-comp-gof-c", "easy", hint=f"Compare with {crit}.", expl=f"{stat:.3f} {'>' if stat > crit else '≤'} {crit}."),
+    rel = ">" if stat > crit else "\\le"
+    c3 = mcq_fixed(meta(W, "chi-square-and-f-tests", "test decision", "s2w12-comp-gof-c", "easy", hint=f"Compare with {crit}.",
+                        expl=f"Expected count $= {n}/6 = {e:.4f}$ per face; $\\chi^2 = \\sum (O - E)^2/E = {stat:.3f}$ with $6 - 1 = 5$ df; ${stat:.3f} {rel} {crit}$, so "
+                            + ("reject fairness." if stat > crit else "do not reject fairness.")),
                    "What is the decision?", ["Reject fairness", "Do not reject fairness"], "Reject fairness" if stat > crit else "Do not reject fairness")
     return comprehension(pm, shared, [c1, c2, c3])
 

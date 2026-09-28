@@ -53,6 +53,6 @@ class Week:
         p = rng.choice([s for s in free if s[1] == want[0]])
         q = rng.choice([s for s in free if s[1] == want[1] and s is not p])
         self.used.extend([p, q])
-        m = meta(self.week, topic, sub, arch, diff, source=KNOW, hint="One counterexample makes a statement false.",
+        m = meta(self.week, topic, sub, arch, diff, source=KNOW, hint="Judge each statement separately: prove it from the definitions, or find one counterexample.",
                  expl=f"P is {'true' if p[1] else 'false'}: {p[2]} Q is {'true' if q[1] else 'false'}: {q[2]}")
         return mcq_fixed(m, f"- P: {p[0]}\n- Q: {q[0]}\n\nWhich option is correct?", PQ_OPTIONS, truth_label(p[1], q[1]))

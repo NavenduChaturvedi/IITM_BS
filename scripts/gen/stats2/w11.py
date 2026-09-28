@@ -61,8 +61,11 @@ def p_value(rng, diff):
     alt = rng.choice([">", "<", "\\ne"])
     z = (xbar - mu0) / (sigma / math.sqrt(n))
     p = 2 * (1 - norm.cdf(abs(z))) if alt == "\\ne" else (1 - norm.cdf(z) if alt == ">" else norm.cdf(z))
-    m = meta(W, "hypothesis-testing", "p-value", "s2w11-p-value", diff, trap="a two-sided p-value doubles the one tail",
-             hint="p-value = probability, under $H_0$, of a statistic at least as extreme as observed (in the direction(s) of $H_1$).", expl=f"$z = {z:.4f}$, p-value $= {p:.4f}$.")
+    wrong_side = (alt == ">" and z < 0) or (alt == "<" and z > 0)
+    m = meta(W, "hypothesis-testing", "p-value", "s2w11-p-value", diff,
+             trap="a two-sided p-value doubles the one tail" if alt == "\\ne" else "a one-sided p-value uses only the tail in the direction of $H_1$",
+             hint="p-value = probability, under $H_0$, of a statistic at least as extreme as observed (in the direction(s) of $H_1$).",
+             expl=f"$z = {z:.4f}$, p-value $= {p:.4f}$." + (" The sample mean lies on the $H_0$ side, so the p-value is large." if wrong_side else ""))
     return nat(m, f"$H_0: \\mu = {mu0}$ vs $H_1: \\mu {alt} {mu0}$, σ = {sigma} known, n = {n}, $\\bar x = {xbar}$. Find the p-value. (Decimal, 4 places.)", round(float(p), 4), tolerance=0.002)
 
 

@@ -196,7 +196,7 @@ def limit_msq(rng, diff):
     m = meta(W, "limits-two-variables", "existence of limits", "m2w9-limit-msq", diff, methods=["path-test-limit", "squeeze-theorem"],
              trap="x^2 y / (x^4 + y^2) agrees along every straight line" if any("x^{4}" in t for t, _ in opts) else None,
              hint="A limit exists only if every path gives the same value; the squeeze proves it.",
-             expl=" ".join(f"{L(f)}: {why}" for f, _, _, why in chosen))
+             expl=" ".join(f"${L(f)}$: {why}" for f, _, _, why in chosen))
     return msq(m, stem, opts, rng)
 
 

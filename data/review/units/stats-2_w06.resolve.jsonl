@@ -4,7 +4,6 @@
 {"id": "4e6bfa7e4543bf38", "answer": 0.25, "note": "Independence: P(X+Y=2)=P(X=0)P(Y=2)+P(X=1)P(Y=1)+P(X=2)P(Y=0)=3/20+3/40+1/40=10/40=0.25."}
 {"id": "288d657bad6196be", "answer": 0.1875, "note": "P(max=2)=P(max<=2)-P(max<=1)=(2/4)^2-(1/4)^2=1/4-1/16=3/16=0.1875."}
 {"id": "38dfcdcac400cad2", "answer": 0.2707, "note": "X+Y~Poisson(2); P(X+Y=1)=2e^-2=0.270671, rounded 0.2707."}
-{"id": "8c8fdba55c16f2a2", "answer": 153, "note": "Var(3X+3Y+7)=9Var(X)+9Var(Y)+18Cov(X,Y)=81+36+36=153."}
 {"id": "923d94ecf47f2a9a", "answer": 24, "note": "Cov(Y,Z)=Cov(-2X-4,-3X+4)=(-2)(-3)Var(X)=6*4=24 (Var(X)=4 for Poisson(4))."}
 {"id": "7f4bb38bbb613913", "answer": 0.1736, "note": "Chebyshev: P(|X-50|>=12)<=Var(X)/12^2=25/144=0.173611, rounded 0.1736."}
 {"id": "63a3429f9197a2af", "answer": 0.25, "note": "Var(Xbar)=Var(Ybar)=25/50=0.5; independent so Var(Xbar-Ybar)=1; Chebyshev bound=1/2^2=0.25."}

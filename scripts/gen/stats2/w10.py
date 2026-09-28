@@ -39,7 +39,7 @@ def gamma_pois(rng, diff):
     m = meta(W, "bayesian-estimation", "Gamma-Poisson posterior", "s2w10-posterior-mean-pois", diff, trap="the rate parameter grows by n, the shape by the total count",
              hint="Gamma(shape α, rate β) prior with Poisson counts gives Gamma(α + Σx, β + n); posterior mean α'/β'.",
              expl=f"Posterior Gamma$({A}, {B})$; mean $= {ftex(val)} \\approx {dec(val)}$.")
-    return nat(m, f"The prior for $\\lambda$ is Gamma with shape {a} and rate {b} (mean {ftex(Fr(a, b))}). Observed Poisson($\\lambda$) counts: {', '.join(map(str, data))}. "
+    return nat(m, f"The prior for $\\lambda$ is Gamma with shape {a} and rate {b} (mean ${ftex(Fr(a, b))}$). Observed Poisson($\\lambda$) counts: {', '.join(map(str, data))}. "
                   f"Find the posterior mean of $\\lambda$. (Decimal, 4 places.)", dec(val), tolerance=0.001)
 
 

@@ -63,10 +63,14 @@ def mse_q(rng, diff):
 
 def unbiased_msq(rng, diff):
     n = 3
-    opts = [(rand_coeffs(rng, n, True), True), (rand_coeffs(rng, n, True), True), (rand_coeffs(rng, n, False), False), (rand_coeffs(rng, n, False), False)]
-    rng.shuffle(opts)
-    k = rng.choice([1, 2, 3])
-    chosen = [o for o in opts if o[1]][: min(k, 2)] + [o for o in opts if not o[1]][: 4 - min(k, 2)]
+    k = rng.choice([2, 2, 3])  # number of unbiased options out of 4 distinct ones
+    chosen, seen = [], set()
+    while len(chosen) < 4:
+        want = len(chosen) < k
+        a = rand_coeffs(rng, n, want)
+        if tuple(a) not in seen:
+            seen.add(tuple(a))
+            chosen.append((a, want))
     m = meta(W, "estimators-intro", "unbiased estimators", "s2w7-unbiased", diff, trap="unbiased for μ exactly when the coefficients add up to 1",
              hint="$E[\\sum a_i X_i] = \\mu \\sum a_i$.", expl="Unbiased: " + "; ".join(f"${coeffs_tex(a)}$" for a, u in chosen if u) + " (coefficients add to 1).")
     return msq(m, "$X_1, X_2, X_3$ are i.i.d. with unknown mean $\\mu$. Select all estimators that are **unbiased** for $\\mu$.",
@@ -132,7 +136,8 @@ def comp_group(rng):
     shared = f"A random sample of size 6 is {', '.join(map(str, data))}."
     c1 = nat(meta(W, "estimators-intro", "sample statistics", "s2w7-comp-est-a", "easy", hint="Average.", expl=f"$\\bar x = {ftex(xbar)}$."),
              "Find the sample mean. (Decimal, 4 places.)", dec(xbar), tolerance=0.001)
-    c2 = nat(meta(W, "estimators-intro", "sample statistics", "s2w7-comp-est-b", "medium", trap="divide by n − 1", hint="$\\frac{1}{5}\\sum (x_i - \\bar x)^2$.", expl=f"$s^2 = {ftex(s2)}$."),
+    c2 = nat(meta(W, "estimators-intro", "sample statistics", "s2w7-comp-est-b", "medium", trap="divide by n − 1", hint="$\\frac{1}{5}\\sum (x_i - \\bar x)^2$.",
+                  expl=f"$\\bar x = {ftex(xbar)}$, $\\sum (x_i - \\bar x)^2 = {ftex(s2 * 5)}$, so $s^2 = {ftex(s2 * 5)}/5 = {ftex(s2)}$."),
              "Find the unbiased sample variance $s^2$. (Decimal, 4 places.)", dec(s2), tolerance=0.001)
     c3 = nat(meta(W, "bias-risk-mse", "biased variance estimator", "s2w7-comp-est-c", "medium", hint="Divide the same sum by n = 6.", expl=f"$\\frac{{5}}{{6}} s^2 = {ftex(s2n)}$."),
              "Find the variance estimate that divides by $n$ instead of $n - 1$. (Decimal, 4 places.)", dec(s2n), tolerance=0.001)

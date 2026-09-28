@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw still EMPTY (originality check is vacuous until filled) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 in progress (W1-W2 done) | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). Next: PDSA (BSCS2002) per D21 | CHECKPOINT D per course |
 | D4 | Merge + readiness report | TODO | |
 | App | Engine, SQL dojo, deploy | WAITING for D4 | |
 
@@ -27,6 +27,21 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-28 (cont.) / stats-2 complete + CHECKPOINT D (delegated); session stops here (one course per session, DATASET_SPEC)
+- **Did:**
+  - stats-2 W1-W12 (scripts/gen/stats2/): exact fractions, sympy integrals/MGFs, scipy for normal/t/chi-square/F quantiles (critical values printed in stems). W6 is a revision week: fresh instances of W1-W5 archetypes, filtered against stored items. Relevance from the [seen] Stats 2 list (D28). 180/180 blind-verified.
+  - Caught before shipping: a double-keyed MCQ (F_Z(-z) = 1 - F_Z(z) offered as a distractor), a Geometric(1/2) distractor equal to the key, unparenthesised densities (c 4 - x^2), near-certain normal tails, unbalanced reject/not-reject keys.
+  - Harness: children compared in context and siblings exempt in dedupe (D29) and in the validator; markup lint now flags LaTeX outside math (D30; swept all courses: fixed 1 published maths-2 explanation in place + 3 stats-2 texts).
+  - CHECKPOINT D (delegated): 20 random items (seed 20261002), independent opus reviewer **18/20 = 90% -> PASS**, all keys correct. Both rejects (raw LaTeX in a stem, a broken "are Cov(X,Y) = 2" fragment) fixed; all other findings fixed (concrete independence counterexamples, working shown for chi-square/CLT/sample variance, trap texts matched to the variant, 4 distinct options in the unbiasedness multi-select, difficulty labels). Changed items re-blind-checked; the rest carried by identical view.
+- **Evidence:**
+```
+$ python -m pytest -q                      -> 37 passed
+$ python scripts/validate_questions.py     -> dbms 192, mad-1 192, maths-2 176, stats-2 191 items: 0 errors
+data/review/qa_agent_stats-2_2026-09-28.csv -> 18/20 acceptable (>= 90%): PASS
+Totals: maths-2 165, dbms 180, mad-1 180, stats-2 180 = 705 answerable, all verified
+```
+- **Broken / uncertain:** originality check still vacuous (data/raw empty). DBMS/MAD I relevance is inferred (no [seen] lists). Blind agreement is ~100% everywhere, so the reviewer pass is the stronger gate. Formats are NAT-heavy in stats-2 by design (D28).
+- **Next step (start cold):** PDSA (BSCS2002) per D21: draft taxonomy (12 official titles), scripts/gen/pdsa/wNN.py computing answers by running the algorithms (traces, Big-O by construction), relevance from QUESTION_STYLES, then build -> precheck -> blind -> finalize per week and CHECKPOINT D via `python -m scripts.gen.review_sample pdsa --seed ...`.
 ### 2026-09-28 (cont.) / MAD I complete + CHECKPOINT D (delegated), stats-2 started
 - **Did:**
   - MAD I W1-W12 (scripts/gen/mad1/): answers computed by running the real stack: Flask test client (routes, status codes, sessions, REST sequences), Flask-SQLAlchemy on per-item random data, Jinja2 with autoescape, soupsieve for CSS selectors, Node for JavaScript, pytest runs and line tracing for coverage, Werkzeug for password hashing. 180/180 blind-verified.

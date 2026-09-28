@@ -104,15 +104,17 @@ def poisson_sum(rng, diff):
 
 def indep_check(rng, diff):
     cases = [
-        ("A fair die is rolled once. $X$ = 1 if the result is even, else 0; $Y$ = 1 if the result is at most 3, else 0.", False),
-        ("A fair die is rolled once. $X$ = 1 if the result is even, else 0; $Y$ = 1 if the result is at most 2, else 0.", True),
-        ("Two fair coins are tossed. $X$ = number of heads on coin 1; $Y$ = number of heads on coin 2.", True),
-        ("Two fair coins are tossed. $X$ = total number of heads; $Y$ = number of heads on coin 1.", False),
+        ("A fair die is rolled once. $X$ = 1 if the result is even, else 0; $Y$ = 1 if the result is at most 3, else 0.", False,
+         "$P(X = 1, Y = 1) = P(\\{2\\}) = \\frac{1}{6}$ but $P(X = 1)P(Y = 1) = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$."),
+        ("A fair die is rolled once. $X$ = 1 if the result is even, else 0; $Y$ = 1 if the result is at most 2, else 0.", True,
+         "$P(X = 1, Y = 1) = P(\\{2\\}) = \\frac{1}{6} = \\frac{1}{2} \\cdot \\frac{1}{3}$, and the other three cells also factor."),
+        ("Two fair coins are tossed. $X$ = number of heads on coin 1; $Y$ = number of heads on coin 2.", True, "Separate coins: every cell is $\\frac{1}{4} = \\frac{1}{2} \\cdot \\frac{1}{2}$."),
+        ("Two fair coins are tossed. $X$ = total number of heads; $Y$ = number of heads on coin 1.", False,
+         "$P(X = 0, Y = 1) = 0$ but $P(X = 0)P(Y = 1) = \\frac{1}{4} \\cdot \\frac{1}{2} = \\frac{1}{8}$."),
     ]
-    desc, ind = wk.draw(rng, cases)
+    desc, ind, why = wk.draw(rng, cases)
     m = meta(W, "independence-of-rvs", "checking independence", "s2w2-indep", diff, trap="check the product rule on the actual outcomes",
-             hint="Check whether $P(X = x, Y = y) = P(X = x) P(Y = y)$ for every pair.", expl=("Independent: every joint probability is the product of the marginals." if ind else
-                                                                                           "Not independent: some joint probability differs from the product of the marginals."))
+             hint="Check whether $P(X = x, Y = y) = P(X = x) P(Y = y)$ for every pair.", expl=("Independent. " if ind else "Not independent: ") + why)
     return mcq_fixed(m, f"{desc} Are $X$ and $Y$ independent?", ["Yes", "No"], "Yes" if ind else "No")
 
 

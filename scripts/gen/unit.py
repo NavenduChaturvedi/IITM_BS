@@ -122,7 +122,7 @@ def agrees(q: dict, got) -> bool:
 
 
 def markup_lint(q: dict) -> str | None:
-    """Catch '$..$$..$' adjacency (opens display math by accident) and unbalanced $."""
+    """Catch '$..$$..$' adjacency (opens display math by accident), unbalanced $, and LaTeX commands outside math."""
     texts = [q.get("stem_md") or "", q.get("explanation_md") or "", q.get("hint_md") or ""] + [o["text_md"] for o in q.get("options") or []]
     for t in texts:
         for m in re.finditer(r"\$\$", t):
@@ -131,6 +131,10 @@ def markup_lint(q: dict) -> str | None:
                 return f"markup: adjacent $$ in {t[max(0, m.start() - 20):m.end() + 20]!r}"
         if (t.count("$") - 2 * t.count("$$")) % 2:
             return "markup: unbalanced $"
+        bare = re.sub(r"```.*?```|`[^`]*`|\$\$.*?\$\$|\$[^$]*\$", " ", t, flags=re.S)  # drop code, display and inline math
+        cmd = re.search(r"\\(frac|sqrt|mu|sigma|lambda|theta|alpha|beta|le|ge|ne|cdot|times|sum|int|bar|hat|text|left|right)\b", bare)
+        if cmd:
+            return f"markup: LaTeX command outside math: {bare[max(0, cmd.start() - 20):cmd.end() + 10]!r}"
     return None
 
 
