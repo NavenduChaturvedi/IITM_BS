@@ -29,3 +29,12 @@ Loose PDFs: Statistics 2 W1-W12 Extra Practice Questions; Top 200+ OPPE 1 Imp Qu
 - No official syllabus PDFs yet (needed for P2).
 - No answer key for the Stats 2 Quiz 2 mock.
 - Solutions inside the big sample-paper PDFs are not confirmed to exist.
+
+## 2026-09-29: search for Java (BSCS2005), MAD II (BSCS2006), System Commands (BSSE2001)
+- **Syllabus: already in `syllabus/official_syllabus.json`** (fetched 2026-09-28 from study.iitm.ac.in/ds/course_pages/<CODE>.html, status complete: Java 12 weeks, MAD II 12 (W12 = project), System Commands 8). Re-checked against 2026-09-29 web-search snippets of the live pages: identical week titles. study.iitm.ac.in itself is blocked by this environment's egress proxy.
+- **PYQs (quiz / end-term papers): not found on GitHub.** They are hosted on third-party sites: quizspace.unknowniitians.com, eduverse.study, sidbuilds.com/iitm/pyq, prasnya.com. All are blocked by the egress proxy here, and the first two are commercial. gradedassignments.github.io/iit-madras-pyq (repo gradedassignments/gradedassignments.github.io) links only Foundation qualifier/quiz Google Drive folders.
+- **GitHub practice material that does exist (student repos, third-party, style reference only if used):**
+  - System Commands: BriskAM/SC-E (12 `oppe-practice-N/readme.md` problem statements + VM task solutions); NebulaTris/system-commands (NPPE 1-10 problem scripts, GRPA); mynkpdr/se2001vmtasks (weekly VM lab tasks, 5.6k files); 23f2004548/quiz-iitm (`backend/questions/linux/week1-5.json`, ~100 generic Linux MCQs per week, not PYQs).
+  - MAD II: RANJEET1106/mad-II and NebulaTris/mad_II_iitm (graded JS assignment solutions, lecture code); no quiz papers.
+  - Java: k26rahul/java-t1-2024 (week-wise lecture code + course outline PDF); no quiz papers.
+  - roshanyadav-2109/quizpractice is the QuizSpace app source; its papers live in its database, the repo holds one DBMS sample paper only.

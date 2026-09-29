@@ -13,6 +13,12 @@
 | A3 | Deploy | DONE by NV (Vercel project iitm-bs) | |
 | A4-A5 | Explain my mistake, contributions | A4 DEFERRED by NV (API cost out of budget, D46); A5 report button LIVE (D47) | CHECKPOINT |
 
+## NV to-do (things only NV can do; read this out when NV asks "anything left on my end?")
+- [ ] Live sync test: answer a question on PC, sign in on phone, see it synced (confirms the attempts write path; Claude then checks the DB).
+- [ ] Python course, section 3 "I/O based problem solving": solve one problem on the live site (first live run of the stdin/stdout grader), and confirm Next works in the Python course.
+- [ ] SQL practice: solve one problem on the live site.
+- [ ] Only before inviting classmates: custom SMTP for Supabase sign-in emails (the built-in sender allows a few emails per hour).
+
 ## Dataset counts (update every unit)
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
 | Course | Target | Done (answerable) | Verified | Rejected | Weeks done |
