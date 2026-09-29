@@ -1,6 +1,6 @@
 {
 "built": "2026-09-29",
-"count": 1304,
+"count": 1380,
 "items": [
 {
 "id": "bca192a71349f656",
@@ -17821,6 +17821,1222 @@
 "archetype": "py-oppe2-oppe-data-processing",
 "license_status": "private_reference_only",
 "answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "52a27e6067b3fe2b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "d655da5f4b33f73e",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "49cd4de968f3416d",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "67a37af880447f09",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "44a15d9d9b36f72e",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "46adea1cc6632789",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "b69ac6af18a157f0",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "1a5de5165c8cf92b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "e69e7edfe448d911",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "450795d5f15e28c4",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "df7542d664f8eb59",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "3c099e34bedb26af",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "ada73b44b049e671",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "397d61813581f8a0",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "fa1a3f8ee3bdefa7",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "07883457c3b6d4c9",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "24c232084c4ff07b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "7ad81a0d956cde30",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "deecbc2f60e85268",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "344880f8dd47f3c1",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "af01b35c25ec9d29",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "abb1e1de00b8ba48",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "9d02457f06f98417",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "8082f69a3c859422",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "93a0422527d4c93f",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "37cfd1b3819ff134",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "14b0695dc3724b8d",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "2bac27df0b12c09e",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "ac2e3cca160250e1",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "805c581ac06611c8",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "ed1d91176bb34511",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "d369b9e53b9d089b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "71779b67b9093ec4",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "a96d6731bda00196",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "6294cd5088a10710",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "b3dd1570a62e6928",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "4a1823815d12085c",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "6a96d1e9678f8689",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "a1dccbf039116ce5",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "1931ebea75fd997e",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "d4969187a536063c",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "86e8e0a57474735f",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "1993086f50a07f5c",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "21f4d1ccb7d1cac5",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "efe7a730679b1054",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "a26ee3c6efbe511b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "79cdb0120386f755",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "14345d38b1c22b31",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "4ff5e214dedd89a2",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "a420ffffe7d4f5e7",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "c9fd64c21d26001a",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "29deee91abd06da1",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "6784aff88d758724",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "0fed1c8197c2182a",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "4ab50db45753def2",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "9aeea1ad02d2fa5c",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "98599f5c276b7384",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "8eddbc75e620e54f",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "c78e0b436bd71db9",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "ccb559419e7e7a11",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "fba770bbe481a591",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "30765cfeac33f69b",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "5284494bc8f6d01f",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "836fba0715fcdaea",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "55c279540ec9f2ed",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "acf7b4023134d0ba",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "ed92eec681be5e18",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "1c64e96c685005b0",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe1-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "474b83129e1ce41e",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "8e643b5a8890dd51",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "3db5759b032236e6",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "c8a051b22be4675f",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "medium",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "647b75cd0c848901",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "hard",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "f8cba70f94394daf",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "5332d794dc63202c",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/python.jsonl"
+},
+{
+"id": "1964bb3aa17d00fc",
+"subject": "python",
+"week": null,
+"kind": "code_python",
+"parent_id": null,
+"topic_ids": [
+"oppe-io"
+],
+"difficulty": "easy",
+"archetype": "py-oppe2-io",
+"license_status": "private_reference_only",
+"answer_verified": "independent_solve_match",
 "status": "verified",
 "file": "data/questions/python.jsonl"
 },

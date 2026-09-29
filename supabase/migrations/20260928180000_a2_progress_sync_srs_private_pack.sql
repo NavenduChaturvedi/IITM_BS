@@ -67,5 +67,5 @@ create policy "private_access: read own" on public.private_access for select to 
 create policy "private_items: allowlisted read" on public.private_items for select to authenticated
   using (exists (select 1 from public.private_access pa where pa.email = lower((select auth.jwt()) ->> 'email')));
 
--- Data (not in git: private pack is third-party text, D31): 169 rows in private_items (subject 'python') from
+-- Data (not in git: private pack is third-party text, D31): 245 rows (169 function + 76 stdin/stdout, D44) in private_items (subject 'python') from
 -- data/questions/python.jsonl, and one private_access row for the owner's email.

@@ -1,0 +1,65 @@
+key,reason
+oppe1-q141,"title says upper half, reference prints the full diamond"
+oppe1-q155,"title says zigzag, reference prints an X/V shape"
+oppe2-q133,reference prints n as an extra first line
+oppe2-q137,"file based: a function over file names, no stdin/stdout"
+oppe2-q138,"file based: a function over file names, no stdin/stdout"
+oppe2-q139,"file based: a function over file names, no stdin/stdout"
+oppe2-q146,"title says upper half, reference prints the full diamond"
+oppe2-q163,cross-bank repeat of OPPE1 Q186 (harmonic sum)
+oppe2-q172,cross-bank repeat of OPPE1 Q180 (perfect number)
+oppe2-q188,"title says zigzag, reference prints an X/V shape"
+OPPE2 Q143,cross-bank repeat of OPPE1 Q135
+OPPE2 Q144,cross-bank repeat of OPPE1 Q138
+OPPE2 Q145,cross-bank repeat of OPPE1 Q139
+OPPE2 Q147,cross-bank repeat of OPPE1 Q137
+OPPE2 Q148,cross-bank repeat of OPPE1 Q156
+OPPE2 Q149,cross-bank repeat of OPPE1 Q144
+OPPE2 Q150,cross-bank repeat of OPPE1 Q136
+OPPE2 Q151,cross-bank repeat of OPPE1 Q146
+OPPE2 Q152,cross-bank repeat of OPPE1 Q149
+OPPE2 Q153,cross-bank repeat of OPPE1 Q157
+OPPE2 Q154,cross-bank repeat of OPPE1 Q199
+OPPE2 Q155,cross-bank repeat of OPPE1 Q166
+OPPE2 Q156,cross-bank repeat of OPPE1 Q140
+OPPE2 Q157,cross-bank repeat of OPPE1 Q142
+OPPE2 Q158,cross-bank repeat of OPPE1 Q181
+OPPE2 Q159,cross-bank repeat of OPPE1 Q178
+OPPE2 Q160,cross-bank repeat of OPPE1 Q183
+OPPE2 Q161,cross-bank repeat of OPPE1 Q184
+OPPE2 Q162,cross-bank repeat of OPPE1 Q187
+OPPE2 Q164,cross-bank repeat of OPPE1 Q190
+OPPE2 Q165,cross-bank repeat of OPPE1 Q161
+OPPE2 Q166,cross-bank repeat of OPPE1 Q162
+OPPE2 Q167,cross-bank repeat of OPPE1 Q163
+OPPE2 Q168,cross-bank repeat of OPPE1 Q165
+OPPE2 Q169,cross-bank repeat of OPPE1 Q192
+OPPE2 Q170,cross-bank repeat of OPPE1 Q194
+OPPE2 Q171,cross-bank repeat of OPPE1 Q193
+OPPE2 Q173,cross-bank repeat of OPPE1 Q195
+OPPE2 Q174,cross-bank repeat of OPPE1 Q196
+OPPE2 Q175,cross-bank repeat of OPPE1 Q198
+OPPE2 Q176,cross-bank repeat of OPPE1 Q200
+OPPE2 Q177,cross-bank repeat of OPPE1 Q173
+OPPE2 Q178,cross-bank repeat of OPPE1 Q175
+OPPE2 Q179,cross-bank repeat of OPPE1 Q177
+OPPE2 Q180,cross-bank repeat of OPPE1 Q179
+OPPE2 Q181,cross-bank repeat of OPPE1 Q158
+OPPE2 Q182,cross-bank repeat of OPPE1 Q159
+OPPE2 Q183,cross-bank repeat of OPPE1 Q168
+OPPE2 Q184,cross-bank repeat of OPPE1 Q169
+OPPE2 Q185,cross-bank repeat of OPPE1 Q171
+OPPE2 Q186,cross-bank repeat of OPPE1 Q191
+OPPE2 Q187,cross-bank repeat of OPPE1 Q197
+OPPE2 Q189,cross-bank repeat of OPPE1 Q170
+OPPE2 Q190,cross-bank repeat of OPPE1 Q148
+OPPE2 Q191,cross-bank repeat of OPPE1 Q147
+OPPE2 Q192,cross-bank repeat of OPPE1 Q150
+OPPE2 Q193,cross-bank repeat of OPPE1 Q160
+OPPE2 Q194,cross-bank repeat of OPPE1 Q164
+OPPE2 Q195,cross-bank repeat of OPPE1 Q152
+OPPE2 Q196,cross-bank repeat of OPPE1 Q167
+OPPE2 Q197,cross-bank repeat of OPPE1 Q176
+OPPE2 Q198,cross-bank repeat of OPPE1 Q174
+OPPE2 Q199,cross-bank repeat of OPPE1 Q172
+OPPE2 Q200,cross-bank repeat of OPPE1 Q182

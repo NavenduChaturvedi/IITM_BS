@@ -1,0 +1,30 @@
+{"key": "oppe2-q131", "code": "n=int(input())\nr=\"\"\nfor i in range(n):\n    s=input().strip()\n    r = r+s if i%2==0 else s+r\nprint(r)\n"}
+{"key": "oppe2-q132", "code": "n=int(input())\nfor _ in range(n):\n    a,b=input().split()\n    m=int(b)\n    if m%10 in (8,9):\n        print(a+\",\"+str((m//10+1)*10))\n"}
+{"key": "oppe2-q134", "code": "import sys\nL=sys.stdin.read().split(\"\\n\")\nwhile L and L[-1].strip()==\"\": L.pop()\nmp=L[-1].strip(); T=[x.rstrip(\"\\r\") for x in L[:-1]]\nout=[None]*len(T)\nfor it in mp.split(\",\"):\n    a,b=it.split(\"-\")\n    out[int(b)-1]=T[int(a)-1]\nprint(\"\\n\".join(out))\n"}
+{"key": "oppe2-q135", "code": "n=int(input())\nR=[]\nfor _ in range(n):\n    w=input().split()\n    R.append(\" \".join([x[0]+\".\" for x in w[:-1]]+w[-1:]))\nR.sort()\nprint(\"\\n\".join(R))\n"}
+{"key": "oppe2-q136", "code": "import sys\nt=sys.stdin.read()\no=[];c=0\nfor ch in t:\n    if ch in \"aeiouAEIOU\":\n        c+=1\n        o.append(\"ub\" if c%2==1 else \"dub\")\n    o.append(ch)\nsys.stdout.write(\"\".join(o))\nif not t.endswith(\"\\n\"): sys.stdout.write(\"\\n\")\n"}
+{"key": "oppe2-q140", "code": "input()\na=list(map(int,input().split()))\nprint(sum(x for x in a if x%2==0))\nprint(sum(x for x in a if x%2!=0))\n"}
+{"key": "oppe2-q141", "code": "import sys\nL=sys.stdin.read().split(\"\\n\")\nn=int(L[0])\nfor i in range(1,n+1):\n    print(len(L[i].split()) if i<len(L) else 0)\n"}
+{"key": "oppe2-q142", "code": "import sys\nL=sys.stdin.read().split(\"\\n\")\nn=int(L[0])\nfor i in range(1,n+1):\n    s=L[i].rstrip(\"\\r\") if i<len(L) else \"\"\n    print(s[::-1])\n"}
+{"key": "oppe2-q143", "code": "n=int(input())\nfor i in range(1,n+1):\n    print(\" \"*(n-i)+\"#\"*i)\n"}
+{"key": "oppe2-q144", "code": "n,m=map(int,input().split())\nM=[input().split() for _ in range(n)]\nfor j in range(m):\n    print(\" \".join(M[i][j] for i in range(n)))\n"}
+{"key": "oppe2-q145", "code": "n=int(input())\nc={}\nfor _ in range(n):\n    w=input().strip()\n    c[w]=c.get(w,0)+1\nfor w,k in sorted(c.items(),key=lambda x:-x[1]):\n    print(w,k)\n"}
+{"key": "oppe2-q147", "code": "n=int(input())\nt=0\nfor _ in range(n):\n    nm,m=input().strip().rsplit(\",\",1)\n    m=int(m);t+=m\n    g=\"A\" if m>=90 else \"B\" if m>=75 else \"C\" if m>=60 else \"D\" if m>=40 else \"F\"\n    print(nm+\": \"+g)\nprint(\"Average: %.2f\"%(t/n))\n"}
+{"key": "oppe2-q148", "code": "import sys\nL=sys.stdin.read().split(\"\\n\")\nn=int(L[0])\npr={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}\nfor i in range(1,n+1):\n    s=L[i] if i<len(L) else \"\"\n    st=[];ok=True\n    for ch in s:\n        if ch in \"([{\": st.append(ch)\n        elif ch in pr:\n            if not st or st.pop()!=pr[ch]: ok=False;break\n    print(\"VALID\" if ok and not st else \"INVALID\")\n"}
+{"key": "oppe2-q149", "code": "n=int(input())\na,b=0,1;o=[]\nfor _ in range(n):\n    o.append(a);a,b=b,a+b\nprint(\" \".join(map(str,o)))\n"}
+{"key": "oppe2-q150", "code": "t=input()\nk=int(input())%26\no=[]\nfor ch in t:\n    if \"a\"<=ch<=\"z\": o.append(chr((ord(ch)-97+k)%26+97))\n    elif \"A\"<=ch<=\"Z\": o.append(chr((ord(ch)-65+k)%26+65))\n    else: o.append(ch)\nprint(\"\".join(o))\n"}
+{"key": "oppe2-q151", "code": "input()\na=list(map(int,input().split()))\nt=int(input())\nd={}\nfor j,x in enumerate(a):\n    if t-x in d:\n        print(d[t-x],j);break\n    d[x]=j\n"}
+{"key": "oppe2-q152", "code": "n,m=map(int,input().split())\nfor _ in range(n):\n    print(sum(map(int,input().split())))\n"}
+{"key": "oppe2-q153", "code": "n=int(input())\nfor _ in range(n):\n    x=int(input())\n    p=x>=2\n    i=2\n    while p and i*i<=x:\n        if x%i==0:p=False\n        i+=1\n    print(\"PRIME\" if p else \"NOT PRIME\")\n"}
+{"key": "oppe2-q154", "code": "n,m=map(int,input().split())\nM=[input().split() for _ in range(n)]\nt,b,l,r=0,n-1,0,m-1\no=[]\nwhile t<=b and l<=r:\n    for j in range(l,r+1):o.append(M[t][j])\n    t+=1\n    for i in range(t,b+1):o.append(M[i][r])\n    r-=1\n    if t<=b:\n        for j in range(r,l-1,-1):o.append(M[b][j])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):o.append(M[i][l])\n        l+=1\nprint(\" \".join(o))\n"}
+{"key": "oppe2-q155", "code": "n=int(input())\nM=[list(map(int,input().split())) for _ in range(n)]\nprint(abs(sum(M[i][i] for i in range(n))-sum(M[i][n-1-i] for i in range(n))))\n"}
+{"key": "oppe2-q156", "code": "n=int(input())\nfor _ in range(n):\n    s=input().strip()\n    print(\"YES\" if s==s[::-1] else \"NO\")\n"}
+{"key": "oppe2-q157", "code": "n=int(input())\nfor i in range(1,n+1):\n    print(\" \".join(map(str,range(1,i+1))))\n"}
+{"key": "oppe2-q158", "code": "print(\" \".join(sorted(input().split())))\n"}
+{"key": "oppe2-q159", "code": "s=input().strip()\nprint(\"Yes\" if sum(int(c)**len(s) for c in s)==int(s) else \"No\")\n"}
+{"key": "oppe2-q160", "code": "from math import gcd\na,b=map(int,input().split())\nprint(a*b//gcd(a,b))\n"}
+{"key": "oppe2-q161", "code": "n=int(input())\nk=1\nfor i in range(1,n+1):\n    print(\" \".join(str(k+j) for j in range(i)));k+=i\n"}
+{"key": "oppe2-q162", "code": "n=int(input())\nM=[list(map(int,input().split())) for _ in range(n)]\nprint(\"Yes\" if all(M[i][j]==(1 if i==j else 0) for i in range(n) for j in range(n)) else \"No\")\n"}
+{"key": "oppe2-q163", "code": "n=int(input())\nprint(\"%.2f\"%sum(1/i for i in range(1,n+1)))\n"}
+{"key": "oppe2-q164", "code": "s=input().strip()\nc={}\nfor ch in s:c[ch]=c.get(ch,0)+1\nfor ch,k in c.items():print(ch+\": \"+str(k))\n"}
+{"key": "oppe2-q165", "code": "from math import gcd\nfrom functools import reduce\ninput()\nprint(reduce(gcd,map(int,input().split())))\n"}

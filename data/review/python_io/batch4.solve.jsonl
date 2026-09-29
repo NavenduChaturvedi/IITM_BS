@@ -1,0 +1,34 @@
+{"key": "oppe2-q166", "code": "r,c=map(int,input().split())\nfor i in range(r):\n    if i==0 or i==r-1: print('*'*c)\n    else: print('*'+' '*(c-2)+'*')\n"}
+{"key": "oppe2-q167", "code": "n=int(input())\nrow=[1]\nfor k in range(1,n): row.append(row[-1]*(n-k)//k)\nprint(*row)\n"}
+{"key": "oppe2-q168", "code": "n=int(input())\nfor _ in range(n): print(bin(int(input()))[2:])\n"}
+{"key": "oppe2-q169", "code": "y=int(input())\nprint(\"Leap\" if (y%4==0 and y%100!=0) or y%400==0 else \"Not Leap\")\n"}
+{"key": "oppe2-q170", "code": "n=int(input())\nprint(sum(p for p in range(2,n+1) if all(p%d for d in range(2,int(p**0.5)+1))))\n"}
+{"key": "oppe2-q171", "code": "input()\na=list(map(int,input().split()))\ninput()\nb=list(map(int,input().split()))\nprint(*sorted(a+b))\n"}
+{"key": "oppe2-q172", "code": "n=int(input())\nprint(\"Yes\" if n>1 and sum(d for d in range(1,n) if n%d==0)==n else \"No\")\n"}
+{"key": "oppe2-q173", "code": "n=int(input())\nks=list(range(n,0,-2))+list(range(3,n+1,2))\nfor k in ks: print(' '*((n-k)//2)+'* '*k)\n"}
+{"key": "oppe2-q174", "code": "n=int(input())\nwhile n>=10: n=sum(map(int,str(n)))\nprint(n)\n"}
+{"key": "oppe2-q175", "code": "a=set(map(int,input().split()))\nb=set(map(int,input().split()))\nprint(*sorted(a&b))\n"}
+{"key": "oppe2-q176", "code": "n=int(input())\nfor _ in range(n):\n    c=float(input())\n    print(\"%.1f\"%(c*9/5+32))\n"}
+{"key": "oppe2-q177", "code": "n=int(input())\nfor i in range(1,11): print(f\"{n} x {i} = {n*i}\")\n"}
+{"key": "oppe2-q178", "code": "a=input().strip()\nb=input().strip()\nprint(\"Yes\" if len(a)==len(b) and b in a+a else \"No\")\n"}
+{"key": "oppe2-q179", "code": "n,m=map(int,input().split())\nA=[list(map(int,input().split())) for _ in range(n)]\nB=[list(map(int,input().split())) for _ in range(n)]\nfor i in range(n): print(*[A[i][j]+B[i][j] for j in range(m)])\n"}
+{"key": "oppe2-q180", "code": "s=input().strip()\nt=input().strip()\nprint(sum(1 for i in range(len(s)-len(t)+1) if s.startswith(t,i)))\n"}
+{"key": "oppe2-q181", "code": "n=int(input())\nfor i in range(n): print(' '*i+'*'*(n-i))\n"}
+{"key": "oppe2-q182", "code": "n,m=map(int,input().split())\nR=[list(map(int,input().split())) for _ in range(n)]\nprint(''.join(str(max(R[i][j] for i in range(n)))+' ' for j in range(m)))\n"}
+{"key": "oppe2-q183", "code": "n=int(input())\nfor _ in range(n):\n    b,e=input().strip().split(',')\n    print(int(b)**int(e))\n"}
+{"key": "oppe2-q184", "code": "n=int(input())\nfor _ in range(n):\n    s=input().strip()\n    ok=len(s)==3 and s.isdigit() and (int(s[0])+int(s[2]))%2==0 and (int(s[0])+int(s[2]))//2==int(s[1])\n    print(\"YES\" if ok else \"NO\")\n"}
+{"key": "oppe2-q185", "code": "n,m=map(int,input().split())\nR=[input().split() for _ in range(n)]\nout=R[0][:]\nout+=[R[i][m-1] for i in range(1,n)]\nout+=R[n-1][:m-1][::-1]\nout+=[R[i][0] for i in range(n-2,0,-1)]\nprint(*out)\n"}
+{"key": "oppe2-q186", "code": "n=int(input())\nfor i in range(1,n+1): print(' '*(n-i)+' '.join(map(str,range(1,i+1))))\n"}
+{"key": "oppe2-q187", "code": "s=input().strip()\nif s.startswith('-'): print('-'+s[1:][::-1])\nelif s.startswith('+'): print(s[1:][::-1])\nelse: print(s[::-1])\n"}
+{"key": "oppe2-q189", "code": "input()\np=1;o=[]\nfor x in map(int,input().split()):\n    p*=x;o.append(p)\nprint(*o)\n"}
+{"key": "oppe2-q190", "code": "input()\nseen=set();o=[]\nfor x in map(int,input().split()):\n    if x not in seen: seen.add(x);o.append(x)\nprint(*o)\n"}
+{"key": "oppe2-q191", "code": "n=int(input())\nfor _ in range(n):\n    w=input().split()\n    print(max(w,key=len))\n"}
+{"key": "oppe2-q192", "code": "n=int(input())\nfor _ in range(n):\n    print(' '.join(w[::-1] for w in input().split()))\n"}
+{"key": "oppe2-q193", "code": "s=input()\nprint(''.join(c.upper() if i%2==0 else c.lower() for i,c in enumerate(s)))\n"}
+{"key": "oppe2-q194", "code": "print(' '.join(input().split()[::-1]))\n"}
+{"key": "oppe2-q195", "code": "input()\na=list(map(int,input().split()))\nprint(\"SORTED\" if all(a[i]<=a[i+1] for i in range(len(a)-1)) else \"NOT SORTED\")\n"}
+{"key": "oppe2-q196", "code": "n=int(input())\np=input().strip()\nfor _ in range(n):\n    s=input().strip()\n    if p in s: print(s)\n"}
+{"key": "oppe2-q197", "code": "n=int(input())\nfor i in range(1,n+1): print('*'*i)\n"}
+{"key": "oppe2-q198", "code": "input()\na=list(map(int,input().split()))\ne=sum(1 for x in a if x%2==0)\nprint(\"Even:\",e)\nprint(\"Odd:\",len(a)-e)\n"}
+{"key": "oppe2-q199", "code": "print(max(map(int,input().split())))\n"}
+{"key": "oppe2-q200", "code": "s=input().strip()\nprint(''.join(c for c in s if c not in 'aeiouAEIOU'))\n"}

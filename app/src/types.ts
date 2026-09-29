@@ -4,7 +4,7 @@ export type Answer =
   | { type: "options"; option_ids: string[] }
   | { type: "numeric"; value: number; tolerance?: number | null }
   | { type: "sql"; reference_query: string; schema_id: string; order_matters?: boolean }
-  | { type: "code"; reference_solution: string; tests: unknown[] }
+  | { type: "code"; mode?: "io"; reference_solution: string; tests: unknown[] }
   | { type: "none" };
 
 export type Item = {

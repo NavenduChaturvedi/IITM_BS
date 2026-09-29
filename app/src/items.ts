@@ -8,6 +8,7 @@ import type { Course, Item } from "./types";
 export const PY_SECTIONS: { topic: string; title: string }[] = [
   { topic: "oppe-basics", title: "Data types, expressions and basics" },
   { topic: "oppe-data-processing", title: "Data processing" },
+  { topic: "oppe-io", title: "I/O based problem solving" },
 ];
 
 function pythonItems(raw: Item[]): Item[] {

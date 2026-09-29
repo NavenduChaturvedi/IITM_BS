@@ -1,5 +1,5 @@
 /** Run code questions in the Python worker, with a timeout that kills runaway code. */
-export type TestResult = { ok: boolean; args?: string; expected?: string; got?: string; error?: string };
+export type TestResult = { ok: boolean; args?: string; stdin?: string; expected?: string; got?: string; error?: string };
 
 let worker: Worker | null = null;
 let seq = 0;

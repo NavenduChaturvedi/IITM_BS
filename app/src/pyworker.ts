@@ -19,7 +19,8 @@ self.onmessage = async (e: MessageEvent<{ id: number; code: string; tests: unkno
   const { id, code, tests } = e.data;
   try {
     const p = await load();
-    const out = p.globals.get("run_tests")(code, JSON.stringify(tests));
+    const io = tests.length > 0 && typeof (tests[0] as { stdin?: unknown }).stdin === "string";
+    const out = p.globals.get(io ? "run_io" : "run_tests")(code, JSON.stringify(tests));
     self.postMessage({ id, results: JSON.parse(out) });
   } catch (err) {
     self.postMessage({ id, error: String((err as Error)?.message ?? err) });

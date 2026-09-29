@@ -108,7 +108,7 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
       <div className="qhead">
         {label && <span className="part">{label}</span>}
         <span className={`status ${q.difficulty === "easy" ? "sage" : q.difficulty === "hard" ? "coral" : "amber"}`}><i />{q.difficulty}</span>
-        <span className="status neutral">{KIND_LABEL[q.kind] ?? q.kind}</span>
+        <span className="status neutral">{q.answer.type === "code" && q.answer.mode === "io" ? "read input, print output" : KIND_LABEL[q.kind] ?? q.kind}</span>
         {solvedBefore && mode === "practice" && <span className="status sage"><i />solved before</span>}
         <button className={`flag ${flagged ? "on" : ""}`} onClick={onFlag} aria-pressed={flagged} aria-label={flagged ? "Remove bookmark" : "Bookmark question"} title="Bookmark">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={flagged ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
@@ -213,7 +213,17 @@ function TestList({ results }: { results: TestResult[] }) {
     <div className="tests" data-testid="test-results">
       <p className={`tests-head ${passed === results.length ? "ok" : "bad"}`}>{passed}/{results.length} tests passed</p>
       <ul>
-        {results.map((t, i) => (
+        {results.map((t, i) => t.stdin !== undefined ? (
+          <li key={i} className={`io ${t.ok ? "ok" : "bad"}`}>
+            <span className="tmark">{t.ok ? "✓" : "✗"}</span>
+            <div className="io-grid">
+              <div><span className="io-label">Input</span><pre>{t.stdin.replace(/\n$/, "")}</pre></div>
+              <div><span className="io-label">Expected</span><pre>{t.expected}</pre></div>
+              {!t.ok && <div><span className="io-label">Your output</span><pre>{t.got || "(nothing printed)"}</pre></div>}
+              {t.error && <span className="terr">{t.error}</span>}
+            </div>
+          </li>
+        ) : (
           <li key={i} className={t.ok ? "ok" : "bad"}>
             <span className="tmark">{t.ok ? "✓" : "✗"}</span>
             <span className="mono small">

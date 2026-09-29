@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw has PDSA notes + Python banks only; no papers yet for maths-2, stats-2, dbms, mad-1 (see docs/READINESS.md) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). maths-1 DONE (180, CHECKPOINT D 19/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). maths-1 DONE (180, CHECKPOINT D 19/20). Python: 245 private bank items (169 function D32 + 76 stdin/stdout D44) | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
 | A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
@@ -22,7 +22,7 @@
 | maths-1 (BSMA1001) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
 | pdsa (BSCS2002) | 180 | 180 | 180 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
-| python (?) | ? | 169 | 169 | 0 | - |
+| python (?) | ? | 245 | 245 | 0 | - |
 | stats-2 (BSMA1004) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 <!-- COUNTS:END -->
 
@@ -34,6 +34,33 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-29 (cont.) / Python OPPE bank, I/O half (D44)
+- **Did:**
+  - All 140 I/O problems in the bank read like "n lines: swap pairs, then reverse odd ones". There's no input format, and only 11 have any example, so they can't be graded as they stand.
+  - Pipeline (`scripts/gen/python/io_prep.py`, `io_build.py`):
+    1. A spec agent that saw the bank code restates each problem in its own words, with input and output formats and 4 test inputs.
+    2. The bank's reference program is run on those inputs to get the expected outputs.
+    3. A blind agent solves each problem from the stem alone.
+    4. An item is kept only if the blind program prints the reference's output on all 4 tests. Grading ignores trailing spaces and blank lines, as OPPE does.
+  - Result: 132/132 agreed. Of the 140:
+    - 8 left out because the bank itself is off: 3 need files, 1 prints an extra line, and 4 have titles that contradict the code ("upper half" diamonds that print the full diamond, "zigzags" that draw an X).
+    - 56 left out as cross-bank repeats.
+    - **76 unique items kept.** Reasons for every exclusion are in `data/review/python_io/conflicts.csv`.
+  - App: `run_io` in the Pyodide harness swaps stdin and stdout per test. The test list shows input, expected output and your output side by side. The badge now reads "read input, print output", and there is a third Python section, "I/O based problem solving".
+  - Supabase: 76 rows upserted into `private_items` (245 total). MD5 digest over id, stem, reference and tests is identical to the local file: `f922fb9971d22bec9d10795a6116bf37`.
+- **Evidence:**
+```
+$ python -m scripts.gen.python.io_build finalize   -> io items kept 76, left out 64; python.jsonl now 245
+$ python scripts/validate_questions.py             -> python.jsonl: 245 items, 0 errors
+$ python -m pytest -q                              -> 46 passed (incl. every I/O reference prints its expected output; harness io mode)
+$ cd app && npx vitest run                         -> Tests 17 passed
+$ npm run build && npx playwright test             -> 27 passed, 5 skipped (new: Pyodide worker reads input() and compares printed output)
+$ python scripts/export_app_data.py                -> public export unchanged: 1065 items, no private items
+```
+- **Cost:** 4 spec runs + 4 blind runs (sonnet, ~65-70k tokens each, ~540k total), plus ~160 KB of SQL through the Supabase connector.
+- **Mistake, owned:** I did not dedupe before the agent runs. The two banks repeat about half their I/O problems, so about 40% of that spend went on duplicates. Future bank ingests dedupe by title and code first (D45).
+- **Next step:** NV picks: A4 ("explain my mistake", CHECKPOINT: needs an API key and a daily cap), or another course pack.
+
 ### 2026-09-29 / Maths 1 (BSMA1001) complete + CHECKPOINT D (delegated); Supabase keep-alive
 - **Did:**
   - Maths 1 W1-W12 generated from sympy-computed generators (`scripts/gen/maths1/`). NV's 9 practice sheets are a style guide only and sit in `data/raw/maths-1/sheets/` (private, originality corpus) (D43).

@@ -194,6 +194,31 @@ test("python runner: self-hosted Pyodide grades code in a worker", async ({ page
   expect((out.bad as { results: { ok: boolean }[] }).results.map((r) => r.ok)).toEqual([false, false]);
 });
 
+test("python runner: stdin/stdout problems read input() and compare printed output", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one browser is enough");
+  test.setTimeout(120_000);
+  const { readdirSync } = await import("node:fs");
+  const worker = readdirSync("dist/assets").find((f) => f.startsWith("pyworker") && f.endsWith(".js"))!;
+  await page.goto("./");
+  const out = await page.evaluate(async (src) => {
+    const tests = [{ stdin: "3\n1 2 3\n", expected: "6" }, { stdin: "1\n-4\n", expected: "-4" }];
+    const run = (code: string) => new Promise<{ results: { ok: boolean; got?: string; error?: string }[] }>((resolve) => {
+      const w = new Worker(src, { type: "module" });
+      w.onmessage = (e) => { resolve(e.data); w.terminate(); };
+      w.postMessage({ id: 1, code, tests });
+    });
+    return {
+      good: await run("n = int(input())\nprint(sum(map(int, input().split())))  "),
+      bad: await run("n = int(input())\nprint(max(map(int, input().split())))"),
+      eof: await run("input()\ninput()\ninput()"),
+    };
+  }, `./assets/${worker}`);
+  expect(out.good.results.map((r) => r.ok)).toEqual([true, true]);
+  expect(out.bad.results.map((r) => r.ok)).toEqual([false, true]);
+  expect(out.bad.results[0].got).toBe("3");
+  expect(out.eof.results[0].error).toContain("end of the input");
+});
+
 test("practice: bookmark the first question, then Next still moves on", async ({ page }) => {
   await page.goto("./#/c/pdsa/w/2");
   await expect(page.getByText("Question 1 of")).toBeVisible();

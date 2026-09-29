@@ -10,7 +10,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from scripts.verify.common import QUESTIONS, make_id
+from scripts.verify.common import QUESTIONS, load_jsonl, make_id
 from scripts.verify.dedupe import find_duplicates
 
 SRC = Path("data/interim/python_bank_checked.jsonl")
@@ -48,8 +48,10 @@ def main():
     for q in (item(r) for r in rows if r["check"] == "ok"):
         if not find_duplicates([q], out):  # the two banks repeat some problems; keep the first copy
             out.append(q)
-    with (QUESTIONS / "python.jsonl").open("w") as fh:
-        for q in out:
+    path = QUESTIONS / "python.jsonl"
+    io = [q for q in load_jsonl(path) if q.get("answer", {}).get("mode") == "io"] if path.exists() else []  # I/O half: io_build.py (D44)
+    with path.open("w") as fh:
+        for q in out + io:
             fh.write(json.dumps(q, ensure_ascii=False) + "\n")
     print(f"wrote {len(out)} items -> {QUESTIONS / 'python.jsonl'}")
 
