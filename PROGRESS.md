@@ -11,7 +11,7 @@
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
 | A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
 | A3 | Deploy | DONE by NV (Vercel project iitm-bs) | |
-| A4-A5 | Explain my mistake, contributions | TODO | CHECKPOINT |
+| A4-A5 | Explain my mistake, contributions | A4 DEFERRED by NV (API cost out of budget, D46); A5 TODO | CHECKPOINT |
 
 ## Dataset counts (update every unit)
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
@@ -59,7 +59,7 @@ $ python scripts/export_app_data.py                -> public export unchanged: 1
 ```
 - **Cost:** 4 spec runs + 4 blind runs (sonnet, ~65-70k tokens each, ~540k total), plus ~160 KB of SQL through the Supabase connector.
 - **Mistake, owned:** I did not dedupe before the agent runs. The two banks repeat about half their I/O problems, so about 40% of that spend went on duplicates. Future bank ingests dedupe by title and code first (D45).
-- **Next step:** NV picks: A4 ("explain my mistake", CHECKPOINT: needs an API key and a daily cap), or another course pack.
+- **Next step:** A4 deferred by NV (D46). Open options: another course pack, A5 (report-a-problem button, free), or the parked live tests (sync write path, Python I/O on the live site).
 
 ### 2026-09-29 / Maths 1 (BSMA1001) complete + CHECKPOINT D (delegated); Supabase keep-alive
 - **Did:**
