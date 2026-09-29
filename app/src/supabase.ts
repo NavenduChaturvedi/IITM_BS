@@ -93,3 +93,11 @@ export async function pullPrivate(subject: string): Promise<Item[]> {
   const rows = await all<{ payload: Item }>("private_items", "payload");
   return rows.map((r) => r.payload).filter((q) => q && (subject === "python" ? q.kind === "code_python" : true));
 }
+
+export type Report = { item_id: string; subject: string; reason: "wrong_answer" | "unclear" | "display" | "other"; note: string | null };
+
+/** Insert-only table (D47): the API can file a report but never read one back. */
+export async function report(r: Report) {
+  const { error } = await db.from("reports").insert(r);
+  if (error) throw error;
+}

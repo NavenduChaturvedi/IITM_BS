@@ -3,6 +3,7 @@ import { codeStub, gradeResponse, isEmpty, LETTERS, runQuery } from "./answer";
 import type { TestResult } from "./pyrun";
 import { useKeys } from "./hooks";
 import { Md } from "./Md";
+import { ReportBox, ReportButton, useReported } from "./Report";
 import type { QueryResult } from "./sql";
 import { emptyResponse, type Item, type Response } from "./types";
 
@@ -41,6 +42,8 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
   const [hint, setHint] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sqlOut, setSqlOut] = useState<QueryResult | string | null>(null);
+  const [reporting, setReporting] = useState(false);
+  const rep = useReported(q.id);
 
   const shownVerdict = mode === "review" ? (correct ? "right" : "wrong") : verdict;
   const showSolution = mode === "review" || verdict === "right" || reveal;
@@ -113,7 +116,9 @@ export function Question({ q, label, mode, flagged, onFlag, onGraded, solvedBefo
         <button className={`flag ${flagged ? "on" : ""}`} onClick={onFlag} aria-pressed={flagged} aria-label={flagged ? "Remove bookmark" : "Bookmark question"} title="Bookmark">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={flagged ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
         </button>
+        {mode !== "review" && <ReportButton open={reporting} onToggle={() => setReporting((v) => !v)} done={rep.done} />}
       </div>
+      {reporting && <ReportBox q={q} onClose={() => setReporting(false)} onSent={rep.mark} />}
       <Md src={q.stem_md} />
 
       {q.options && (

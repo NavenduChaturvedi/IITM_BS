@@ -47,7 +47,7 @@ publishable items only; private items (Python bank) never enter a public bundle.
 - Server-side function, rate-limited, per-user daily cap. Nothing else calls an LLM live.
 
 ### A5. Contributions and reports (later)
-- "Report a problem" on each question -> review queue.
+- "Report a problem" on each question -> review queue. DONE 2026-09-29 (D47): insert-only `reports` table, triage via dashboard/SQL.
 
 ## Budget
 Credits are Claude Code usage. Unit-based ledger: record units and questions per session in PROGRESS.md. There is no per-page cost anymore. Stop on a unit boundary when usage runs low.

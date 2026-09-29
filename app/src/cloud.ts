@@ -96,6 +96,17 @@ export async function signIn(email: string): Promise<string | null> {
   }
 }
 
+/** Files a "report a problem" row (works signed out too). Resolves with an error message, or null on success. */
+export async function fileReport(r: import("./supabase").Report): Promise<string | null> {
+  if (!cloudEnabled) return "Reporting needs the online version of the app.";
+  try {
+    await (await load()).report(r);
+    return null;
+  } catch (e) {
+    return msg(e);
+  }
+}
+
 export async function signOut() {
   await flush();
   await (await load()).signOut();

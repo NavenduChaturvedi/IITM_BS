@@ -11,7 +11,7 @@
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
 | A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
 | A3 | Deploy | DONE by NV (Vercel project iitm-bs) | |
-| A4-A5 | Explain my mistake, contributions | A4 DEFERRED by NV (API cost out of budget, D46); A5 TODO | CHECKPOINT |
+| A4-A5 | Explain my mistake, contributions | A4 DEFERRED by NV (API cost out of budget, D46); A5 report button LIVE (D47) | CHECKPOINT |
 
 ## Dataset counts (update every unit)
 <!-- COUNTS:BEGIN (scripts/gen/counts.py) -->
@@ -34,6 +34,22 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-29 (cont.) / A5 report-a-problem button
+- **Did:**
+  - Migration `20260929120000_a5_question_reports.sql` applied to the live project: an insert-only `reports` table.
+  - App: a flag icon next to the bookmark. It opens a box with 4 reason chips, an optional note, Send and Cancel, then shows a thank-you. It is hidden when the app has no Supabase config and in quiz review mode.
+  - Answered NV about the "SQL dojo" (D48): it was never built as its own section.
+- **Evidence:**
+```
+$ cd app && npx tsc --noEmit && npx vitest run    -> Tests 17 passed
+one-off Playwright run on a build with fake Supabase config, network intercepted (desktop + Pixel 7): 2 passed;
+  POST /rest/v1/reports body = {item_id, subject:"pdsa", reason:"wrong_answer", note:"I get 12, not 10"}
+live DB, SET ROLE anon: insert succeeds, select count = 0 (rolled back, nothing left behind)
+Supabase security advisor: no new lints (only 'leaked password protection', n/a: magic-link sign-in only)
+```
+- **NV, how to read reports:** Supabase dashboard -> Table editor -> `reports`, or ask Claude to "triage reports". Claude then reads them via SQL, fixes items, and sets `status`.
+- **Next step:** NV's choice. Options: SQL practice section (D48); the parked live tests.
+
 ### 2026-09-29 (cont.) / Python OPPE bank, I/O half (D44)
 - **Did:**
   - All 140 I/O problems in the bank read like "n lines: swap pairs, then reverse odd ones". There's no input format, and only 11 have any example, so they can't be graded as they stand.

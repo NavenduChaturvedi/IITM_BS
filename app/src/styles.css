@@ -200,6 +200,12 @@ textarea.field { height: auto; padding: 10px 12px; }
 .qcard.wrong { border-color: var(--coral-solid); }
 .qhead { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .flag { margin-left: auto; background: none; border: 1px solid transparent; color: var(--ink-muted); border-radius: var(--radius-sm); padding: 5px; cursor: pointer; display: inline-flex; }
+.flag.report { margin-left: 0; } .flag.report.on { color: var(--coral-text); background: var(--coral-bg); }
+.report-box { margin: 4px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted); display: grid; gap: 10px; }
+.report-title { margin: 0; font-size: 13px; font-weight: 600; }
+.report-reasons { flex-wrap: wrap; border-radius: 14px; }
+.report-actions { display: flex; gap: 8px; }
+.report-thanks { margin: 0; font-size: 13px; color: var(--sage-text); }
 .flag:hover { background: var(--surface-muted); } .flag.on { color: var(--amber-text); background: var(--amber-bg); }
 .qcard > .md { font-size: 15px; color: var(--ink-strong); }
 
