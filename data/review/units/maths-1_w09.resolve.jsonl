@@ -1,0 +1,15 @@
+{"id": "2297d269fc68d068", "answer": 1.0, "note": "int_1^e 1/x dx = ln e - ln 1 = 1"}
+{"id": "4a4ce0753f9c638b", "answer": 4.67, "note": "int_1^4 sqrt(x) dx = (2/3)(4^1.5-1)=4.6667"}
+{"id": "8fea7b4d3180de60", "answer": -8.33, "note": "int_{-3}^2 (x^2-4) dx = -25/3 = -8.3333"}
+{"id": "4f3803084801c31c", "answer": 2.67, "note": "roots 0,2; |int_0^2|+|int_2^3| = 4/3+4/3=2.6667"}
+{"id": "49e53208700c19fb", "answer": 2.67, "note": "intersections x=-1,1; area=int(2-2x^2)=8/3=2.6667"}
+{"id": "73f0c48f048416d9", "answer": 4.5, "note": "intersections x=0,3; area=int(3x-x^2)=4.5"}
+{"id": "5d538863837d7972", "answer": 12.66, "note": "right-endpoint sum, dx=0.75: sum=12.65625"}
+{"id": "e5debf6fbfc716b3", "answer": 13076069.49, "note": "F'(x)=e^{x^4-1}*2x by FTC+chain; at x=2: 4e^15"}
+{"id": "7462dcfe6f3acf8f", "answer": 15.67, "note": "f(x)=4x^3/3+5; f(2)=32/3+5=15.6667"}
+{"id": "ecce459234faf109", "answer": ["a"], "note": "P true (additivity); Q false, fails at n=-1"}
+{"id": "d8115eb9f5f89852", "answer": 0.64, "note": "avg=(1/pi)int_0^pi sin x dx = 2/pi = 0.6366"}
+{"id": "15a20b79c46d4a24", "answer": 4, "note": "roots of -x^2+4x=0 at x=0,4"}
+{"id": "753729b0b80c83d6", "answer": 10.67, "note": "int_0^4(-x^2+4x)dx=32/3=10.6667"}
+{"id": "8ab743a147e0cbea", "answer": 5.33, "note": "int_0^2(-x^2+4x)dx=16/3=5.3333"}
+{"id": "0b35d7355b743149", "answer": 1.00, "note": "Antiderivative e^x; e^{ln2} - e^0 = 2 - 1 = 1."}

@@ -1,4 +1,4 @@
-{"id": "eb0805f886d78b63", "kind": "nat", "stem_md": "Evaluate $\\int_{0}^{\\log{\\left(2 \\right)}} e^{x}\\, dx$. (Correct to 2 decimal places.)"}
+{"id": "0b35d7355b743149", "kind": "nat", "stem_md": "Evaluate $\\int_{0}^{\\ln{\\left(2 \\right)}} e^{x}\\, dx$. (Correct to 2 decimal places.)"}
 {"id": "2297d269fc68d068", "kind": "nat", "stem_md": "Evaluate $\\int_{1}^{e} \\frac{1}{x}\\, dx$. (Correct to 2 decimal places.)"}
 {"id": "4a4ce0753f9c638b", "kind": "nat", "stem_md": "Evaluate $\\int_{1}^{4} \\sqrt{x}\\, dx$. (Correct to 2 decimal places.)"}
 {"id": "8fea7b4d3180de60", "kind": "nat", "stem_md": "For $y = x^{2} - 4$ on $[-3, 2]$, find the value of the definite integral (net signed area). (Correct to 2 decimal places.)"}

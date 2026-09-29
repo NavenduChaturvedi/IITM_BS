@@ -22,7 +22,7 @@ def seq_limit(rng, diff):
     den = b * n ** p + rng.randint(-9, 9)
     val = sp.limit(num / den, n, sp.oo)
     m_ = meta(W, "sequences-limits", "limit of a sequence", "m1-seq-limit", diff, trap="only the highest powers of n matter as n grows",
-              hint="Divide numerator and denominator by the highest power of n.", expl=f"Leading coefficients {a}/{b} = {val}.")
+              hint="Divide numerator and denominator by the highest power of n.", expl=f"Leading coefficients {sp.Poly(num, n).LC()}/{b} = {val}.")
     return nat(m_, f"The sequence $a_n = {sp.latex(num / den)}$ is observed for larger and larger $n$. What value does it settle to? (Correct to 2 decimal places.)",
                round(float(val), 2), tolerance=0.01)
 
@@ -46,7 +46,7 @@ def limit_eval(rng, diff):
         expr, pt, tip = (sp.sqrt(x) - sp.sqrt(a)) / (x - a), a, "multiply by the conjugate"
     val = sp.limit(expr, x, pt)
     m_ = meta(W, "function-limits", "evaluating limits", "m1-limit-eval", diff, trap="direct substitution gives 0/0: that is not the answer, simplify first",
-              hint=tip[0].upper() + tip[1:] + ".", expl=f"The limit is {sp.latex(val)} ≈ {float(val):.4f}.")
+              hint=tip[0].upper() + tip[1:] + ".", expl=f"The limit is ${sp.latex(val)}$ ≈ {float(val):.4f}.")
     return nat(m_, f"As $x$ approaches ${pt}$, what value does ${sp.latex(expr)}$ approach? (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
 
 

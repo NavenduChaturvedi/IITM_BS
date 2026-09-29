@@ -29,8 +29,8 @@ def deriv_at(rng, diff):
     val = sp.diff(f, x).subs(x, a)
     rule = {"product": "product rule", "quotient": "quotient rule", "chain": "chain rule", "exp-log": "product rule with exp/log"}[kind]
     m_ = meta(W, "derivatives", "computing derivatives", "m1-derivative-at", diff, trap={"quotient": "(u'v − uv')/v², numerator order matters", "chain": "multiply by the inner derivative"}.get(kind),
-              hint=f"Use the {rule}.", expl=f"$f'(x) = {sp.latex(sp.simplify(sp.diff(f, x)))}$; $f'({a}) = {sp.latex(val)}$ ≈ {float(val):.4f}.")
-    return nat(m_, f"How fast is $f(x) = {sp.latex(f)}$ changing at $x = {a}$? Give $f'({a})$ (correct to 2 decimal places).", round(float(val), 2), tolerance=0.01)
+              hint=f"Use the {rule}.", expl=f"$f'(x) = {sp.latex(sp.simplify(sp.diff(f, x)), ln_notation=True)}$; $f'({a}) = {sp.latex(val)}$ ≈ {float(val):.4f}.")
+    return nat(m_, f"How fast is $f(x) = {sp.latex(f, ln_notation=True)}$ changing at $x = {a}$? Give $f'({a})$ (correct to 2 decimal places).", round(float(val), 2), tolerance=0.01)
 
 
 def first_principles(rng, diff):
@@ -74,7 +74,7 @@ def linear_approx(rng, diff):
         f, pt, q = sp.exp(x), 0, f"e^{{{sp.latex(d)}}}"
     L = f.subs(x, pt) + sp.diff(f, x).subs(x, pt) * d
     m_ = meta(W, "tangents-approx", "linear approximation", "m1-linear-approx", diff, trap="use the tangent at the nearby easy point, not the exact value",
-              hint="$f(a + \\Delta) \\approx f(a) + f'(a)\\Delta$.", expl=f"≈ {sp.latex(L)} = {float(L):.4f}.")
+              hint="$f(a + \\Delta) \\approx f(a) + f'(a)\\Delta$.", expl=f"≈ ${sp.latex(L)}$ = {float(L):.4f}.")
     return nat(m_, f"Use the linear (tangent-line) approximation at a convenient nearby point to estimate ${q}$. (Correct to 3 decimal places.)", round(float(L), 3), tolerance=0.002)
 
 
@@ -92,7 +92,7 @@ def lhopital(rng, diff):
         expr, pt = (x ** p - a ** p) / (x ** 2 - a ** 2), a
     val = sp.limit(expr, x, pt)
     m_ = meta(W, "derivatives", "L'Hopital's rule", "m1-lhopital", diff, trap="differentiate numerator and denominator separately (not the quotient rule)",
-              hint="0/0 form: apply L'Hopital, possibly twice.", expl=f"Limit = {sp.latex(val)} = {float(val):.4f}.")
+              hint="0/0 form: apply L'Hopital, possibly twice.", expl=f"Limit = ${sp.latex(val)}$ = {float(val):.4f}.")
     return nat(m_, f"Using L'Hopital's rule, evaluate $\\lim_{{x \\to {pt}}} {sp.latex(expr)}$. (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
 
 
@@ -148,7 +148,7 @@ def comp_group(rng):
     pm = meta(W, "derivatives", "one cubic, three questions", "m1-comp-cubic", "medium", hint="Differentiate once and twice.", expl=f"$f'(x) = {sp.latex(sp.diff(f, x))}$.")
     shared = f"Consider the cubic curve $y = f(x) = {sp.latex(f)}$."
     c1 = nat(meta(W, "derivatives", "computing derivatives", "m1-comp-cubic-a", "easy", hint="Power rule.", expl=f"f'({p}) = {slope}."), f"Find $f'({p})$.", int(slope))
-    c2 = nat(meta(W, "critical-points", "critical points", "m1-comp-cubic-b", "medium", hint="Solve f'(x) = 0.", expl=f"x = ±{sp.latex(cp)} ≈ ±{float(cp):.3f}."),
+    c2 = nat(meta(W, "critical-points", "critical points", "m1-comp-cubic-b", "medium", hint="Solve f'(x) = 0.", expl=f"$x = \\pm{sp.latex(cp)}$ ≈ ±{float(cp):.3f}."),
              "Find the positive critical point of $f$. (Correct to 2 decimal places.)", round(float(cp), 2), tolerance=0.01)
     c3 = mcq_fixed(meta(W, "critical-points", "second derivative test", "m1-comp-cubic-c", "medium", trap="f''(x) = 6x > 0 there", hint="Sign of f''.",
                         expl="f'' = 6x > 0 at the positive critical point: local minimum."),

@@ -55,7 +55,7 @@ def log_solve(rng, diff):
             break
     v = good[0]
     m_ = meta(W, "logarithms", "logarithmic equations", "m1-log-solve", diff, trap=f"x = {bad[0]} solves the quadratic but makes a log argument non-positive",
-              hint="Combine into one log, solve, then check both arguments are positive.", expl=f"(x + {p})(x + {q}) = {b ** n}: roots {sols}; only {v} is valid.")
+              hint="Combine into one log, solve, then check both arguments are positive.", expl=f"(x {'+' if p >= 0 else '−'} {abs(p)})(x {'+' if q >= 0 else '−'} {abs(q)}) = {b ** n}: roots {sols}; only {v} is valid.")
     return nat(m_, f"Which real number $x$ makes the two logarithms $\\log_{{{b}}}({sp.latex(x + p)})$ and $\\log_{{{b}}}({sp.latex(x + q)})$ add up to exactly {n}? Only values where both logarithms are defined count.", int(v))
 
 

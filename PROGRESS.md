@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw has PDSA notes + Python banks only; no papers yet for maths-2, stats-2, dbms, mad-1 (see docs/READINESS.md) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). maths-1 DONE (180, CHECKPOINT D 19/20). Python: 169 private bank items (D32), I/O half pending | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
 | A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
@@ -19,8 +19,9 @@
 |---|---|---|---|---|---|
 | dbms (BSCS2001) | 180 | 180 | 180 | 2 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | mad-1 (BSCS2003) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
+| maths-1 (BSMA1001) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
-| pdsa (?) | ? | 180 | 180 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
+| pdsa (BSCS2002) | 180 | 180 | 180 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | python (?) | ? | 169 | 169 | 0 | - |
 | stats-2 (BSMA1004) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 <!-- COUNTS:END -->
@@ -33,6 +34,38 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-29 / Maths 1 (BSMA1001) complete + CHECKPOINT D (delegated); Supabase keep-alive
+- **Did:**
+  - Maths 1 W1-W12 generated from sympy-computed generators (`scripts/gen/maths1/`). NV's 9 practice sheets are a style guide only and sit in `data/raw/maths-1/sheets/` (private, originality corpus) (D43).
+  - W10/W11 (graph algorithms) re-home PDSA graph generators as maths-1 items, plus new adjacency-matrix and transitive-closure items. W12 is a revision mix.
+  - First finalize of W7/W8/W9/W12 rejected 7 items for raw LaTeX in explanations: wrapped them in `$...$` and rebuilt. The blind answers carried over because the views were identical.
+  - Keep-alive workflow `.github/workflows/supabase-keepalive.yml` (D42), committed earlier this session.
+- **CHECKPOINT D (D22):**
+  - Independent opus reviewer, 20 random items (`review_maths-1_2026-09-29.jsonl`): **19/20 acceptable (95%)**, all 20 stored answers recomputed correct. Rows: `data/review/qa_agent_maths-1_2026-09-29.csv`.
+  - The one reject was an unbased `\log 2` in an integral limit (ln vs log10 ambiguity). Fixed: `ln_notation` in W8/W9 stems, and that item was re-solved blind (answer 1, agrees).
+  - Also fixed: the wrong seq-limit explanation (it used the typed leading coefficient, not the combined one), "− -4" / "+ -1" sign glitches, and the sum-product trap text for the 1/α+1/β variant.
+  - Left as is: bare-number explanations on relabelled PDSA graph items, W12 items keep their original topic tag, one number-systems item tagged sets-venn.
+- **Evidence:**
+```
+$ python -m scripts.gen.unit finalize maths-1 <w>   -> every week 15/15 answerable, blind agreement 100%, 0 originality rejects
+$ python -m scripts.gen.counts                      -> maths-1 (BSMA1001) | 180 | 180 | 180 | 0 | 1..12
+$ python scripts/validate_questions.py              -> maths-1.jsonl: 192 items, 0 errors
+$ python -m scripts.gen.recheck_originality maths-1 -> checked 1135 publishable items against 15 raw files: 0 fail
+$ python scripts/build_index.py                     -> index 1304 records; publish check PASS
+$ python scripts/export_app_data.py                 -> 1065 answerable items in 6 courses (maths-1 added)
+$ python -m pytest -q                               -> 44 passed
+$ cd app && npx vitest run                          -> Tests 17 passed
+$ npm run build && npx playwright test              -> 26 passed, 4 skipped
+```
+- **Cost:** 2 sonnet blind runs (~90k tokens each), 1 tiny sonnet re-solve, 1 opus reviewer (~75k). USD not estimable in-session.
+- **NV to do:**
+  - GitHub repo -> Settings -> Secrets and variables -> Actions: add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+  - Then Actions -> "Supabase keep-alive" -> Run workflow once, to confirm it is green.
+- **Still deferred by NV:**
+  - Live write-path test (answer -> attempts row -> phone sync).
+  - Python Next-button check on the live site.
+- **Next step:** Python I/O half or A4 (explain my mistake), NV's pick. A4 is behind a CHECKPOINT in PLAN.md.
+
 ### 2026-09-28 (cont.) / A2 on Supabase + Python pack in the app
 - **Did:** Firebase attempt reverted (D40). Supabase project `iitm-practice` (Mumbai) with RLS-protected progress tables and an email allowlist for the private pack (D41, migration in supabase/migrations/). 169 Python bank items uploaded to `private_items`; NV's email allowlisted. App: email magic-link sign-in in the sidebar, merge of this device with the cloud, batched sync, spaced repetition with a "Due for review" queue per course, Python course (2 OPPE sections) visible only to allowlisted accounts, code editor with "Run tests" on self-hosted Pyodide in a Web Worker (20 s kill switch).
 - **Evidence:**

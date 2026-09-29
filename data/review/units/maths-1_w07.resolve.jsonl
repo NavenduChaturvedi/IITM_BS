@@ -1,0 +1,15 @@
+{"id": "5c279caf4ad4d097", "answer": 2.5, "note": "limit (5n-2)/(2n+9) -> 5/2"}
+{"id": "dc0ce2838a3923b0", "answer": 0.25, "note": "(sqrt x -2)/(x-4)=1/(sqrt x+2) -> 1/4"}
+{"id": "7ab1578af2356184", "answer": 1.5, "note": "sin(3x)/(2x) -> 3/2"}
+{"id": "81ea3478ea792666", "answer": 2.0, "note": "(e^{2x}-1)/x -> 2"}
+{"id": "d32d87566c5038a9", "answer": 7.39, "note": "(1+2x)^(1/x) -> e^2 = 7.389"}
+{"id": "8b2bc7a8f1ac639e", "answer": 5, "note": "match at x=1: k+2=7 -> k=5"}
+{"id": "9659b330cfd4696d", "answer": 10, "note": "match at x=-1: -k+3=-7 -> k=10"}
+{"id": "1d76a4d3bebdf2a0", "answer": ["a", "c"], "note": "denom=x(x-2)(x+1); numerator zero cancels x=0; poles at x=-1,2"}
+{"id": "1ae951554bf33797", "answer": -1, "note": "x+3<0 approaching from left -> |x+3|/(x+3)=-1"}
+{"id": "581357858c6577cf", "answer": ["f"], "note": "f(x)=x^3-x^2-4x-4; only sign change among listed intervals is [2,3] (f(2)=-8,f(3)=2)"}
+{"id": "e6851c2ee3b709b5", "answer": 8.0, "note": "8n/(n-2) -> 8"}
+{"id": "6b404f6c15404d3e", "answer": ["d"], "note": "P false (limit is 1 not 0); Q false (floor jumps at integers)"}
+{"id": "6e0f8c5af0f7f429", "answer": 4, "note": "f(x)=(x+3)(x-1)/(x-1)=x+3 -> limit at x=1 is 4"}
+{"id": "88464cb9c764b010", "answer": ["a"], "note": "factor cancels, limit exists finite -> removable"}
+{"id": "2a2bcd0b2761d3fd", "answer": 4, "note": "define f(1)=lim=4 for continuity"}

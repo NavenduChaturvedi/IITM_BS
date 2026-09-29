@@ -217,6 +217,100 @@
   }
  },
  {
+  "id": "maths-1",
+  "name": "Mathematics for Data Science I",
+  "level": "foundation",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "Set Theory: number system, sets and operations; relations and functions (types)",
+    "count": 15
+   },
+   {
+    "week": 2,
+    "title": "Rectangular coordinate system, straight lines: slope, parallel/perpendicular, representations, general equation, straight-line fit",
+    "count": 15
+   },
+   {
+    "week": 3,
+    "title": "Quadratic functions: minima, maxima, vertex, slope; quadratic equations",
+    "count": 15
+   },
+   {
+    "week": 4,
+    "title": "Algebra of polynomials: +,-,x,/ ; algorithms; graphs: x-intercepts, multiplicities, end behavior, turning points; graphing and polynomial creation",
+    "count": 15
+   },
+   {
+    "week": 5,
+    "title": "Functions: horizontal and vertical line tests; exponential; composite; inverse functions",
+    "count": 15
+   },
+   {
+    "week": 6,
+    "title": "Logarithmic functions: properties, graphs, exponential equations, logarithmic equations",
+    "count": 15
+   },
+   {
+    "week": 7,
+    "title": "Sequences and limits; function of one variable: graphs and tangents, limits for sequences, limits for functions, limits and continuity",
+    "count": 15
+   },
+   {
+    "week": 8,
+    "title": "Derivatives, tangents, critical points: differentiability and the derivative, computing derivatives and L'Hopital's rule, tangents and linear approximation, local maxima/minima",
+    "count": 15
+   },
+   {
+    "week": 9,
+    "title": "Integral of a function of one variable: areas, area under a curve, integral; derivatives and integrals",
+    "count": 15
+   },
+   {
+    "week": 10,
+    "title": "Graph theory: representation, BFS, DFS, applications; DAGs; complexity of BFS/DFS; topological sorting",
+    "count": 15
+   },
+   {
+    "week": 11,
+    "title": "Longest path, transitive closure, matrix multiplication; shortest paths (Dijkstra, Bellman-Ford), all-pairs (Floyd-Warshall), minimum spanning trees (Prim, Kruskal)",
+    "count": 15
+   },
+   {
+    "week": 12,
+    "title": "Revision",
+    "count": 15
+   }
+  ],
+  "unweeked": 0,
+  "count": 180,
+  "topics": {
+   "bfs-dfs": "BFS and DFS",
+   "composite-inverse": "composite and inverse functions",
+   "continuity": "continuity and discontinuities",
+   "critical-points": "critical points, local maxima/minima",
+   "dag-toposort": "DAGs and topological sorting",
+   "derivatives": "differentiability and derivative rules",
+   "exponential-functions": "exponential functions and their graphs",
+   "function-limits": "limits of functions",
+   "function-tests": "vertical/horizontal line tests, one-one and onto, domain",
+   "graph-basics": "graph representation, degrees, adjacency",
+   "integrals": "area under a curve, definite integrals, antiderivatives",
+   "line-fit": "straight-line fit (least squares)",
+   "logarithms": "logarithm properties, graphs, exponential and logarithmic equations",
+   "longest-closure": "longest path in a DAG, transitive closure",
+   "mst": "minimum spanning trees (Prim, Kruskal)",
+   "polynomials": "polynomial algebra, division, roots and multiplicity, end behaviour, turning points",
+   "quadratics": "vertex, maxima/minima, roots, discriminant",
+   "relations-functions": "relations (reflexive, symmetric, transitive) and function types",
+   "sequences-limits": "limits of sequences",
+   "sets-venn": "set operations, Venn diagrams, inclusion-exclusion",
+   "shortest-paths": "Dijkstra, Bellman-Ford, Floyd-Warshall",
+   "straight-lines": "slope, forms of a line, parallel/perpendicular, distance, intersection",
+   "tangents-approx": "tangents and linear approximation"
+  }
+ },
+ {
   "id": "maths-2",
   "name": "Mathematics for Data Science II",
   "level": "foundation",

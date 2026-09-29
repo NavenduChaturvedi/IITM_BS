@@ -30,7 +30,8 @@ def definite(rng, diff):
     m_ = meta(W, "integrals", "definite integrals", "m1-definite-integral", diff, hint="Find an antiderivative F and compute F(b) − F(a).",
               expl=f"$\\int = {sp.latex(val)}$ ≈ {float(val):.4f}.")
     body = f"\\left({sp.latex(f)}\\right)" if isinstance(f, sp.Add) else sp.latex(f)
-    return nat(m_, f"Evaluate $\\int_{{{sp.latex(a)}}}^{{{sp.latex(b)}}} {body}\\, dx$. (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
+    lim = lambda v: sp.latex(v, ln_notation=True)
+    return nat(m_, f"Evaluate $\\int_{{{lim(a)}}}^{{{lim(b)}}} {body}\\, dx$. (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
 
 
 def avg_value(rng, diff):
@@ -38,7 +39,7 @@ def avg_value(rng, diff):
     a, b = (0, sp.pi) if f.has(sp.sin) else (0, rng.choice([2, 3]))
     val = sp.integrate(f, (x, a, b)) / (b - a)
     m_ = meta(W, "integrals", "average value of a function", "m1-avg-value", diff, trap="divide the integral by the length of the interval",
-              hint="$\\bar f = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$.", expl=f"Average = {sp.latex(val)} ≈ {float(val):.4f}.")
+              hint="$\\bar f = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$.", expl=f"Average = ${sp.latex(val)}$ ≈ {float(val):.4f}.")
     return nat(m_, f"What is the average value of $f(x) = {sp.latex(f)}$ over the interval $[{sp.latex(a)}, {sp.latex(b)}]$? (Correct to 2 decimal places.)",
                round(float(val), 2), tolerance=0.01)
 
@@ -95,7 +96,7 @@ def ftc(rng, diff):
     F = sp.Integral(g, (t, 0, upper))
     val = sp.diff(sp.integrate(g, (t, 0, upper)), x).subs(x, a) if not g.has(sp.exp) else (g.subs(t, upper) * sp.diff(upper, x)).subs(x, a)
     m_ = meta(W, "integrals", "fundamental theorem of calculus", "m1-ftc", diff, trap="with upper limit u(x), multiply by u'(x) (chain rule)",
-              hint="$\\frac{d}{dx}\\int_0^{u(x)} g(t)\\,dt = g(u(x))\\,u'(x)$.", expl=f"Value {sp.latex(sp.simplify(val))} ≈ {float(val):.4f}.")
+              hint="$\\frac{d}{dx}\\int_0^{u(x)} g(t)\\,dt = g(u(x))\\,u'(x)$.", expl=f"Value ${sp.latex(sp.simplify(val))}$ ≈ {float(val):.4f}.")
     return nat(m_, f"Let $F(x) = {sp.latex(F)}$. Find $F'({a})$. (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
 
 
@@ -107,7 +108,7 @@ def antiderivative(rng, diff):
     x1 = x0 + rng.randint(1, 2)
     val = F.subs(x, x1) + C
     m_ = meta(W, "integrals", "antiderivatives with a condition", "m1-antiderivative", diff, trap="find the constant C from the given point",
-              hint="Integrate, then fix C.", expl=f"f(x) = {sp.latex(F + C)}; f({x1}) = {val}.")
+              hint="Integrate, then fix C.", expl=f"$f(x) = {sp.latex(F + C)}$; f({x1}) = {val}.")
     return nat(m_, f"A function satisfies $f'(x) = {sp.latex(fp)}$ and $f({x0}) = {y0}$. Find $f({x1})$. (Correct to 2 decimal places.)", round(float(val), 2), tolerance=0.01)
 
 

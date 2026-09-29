@@ -1,0 +1,15 @@
+{"id": "6ea081d3301a20bd", "answer": 8, "note": "inclusion-exclusion: |union|=23+23+29-6-13-10+5=51; none=59-51=8"}
+{"id": "892b31744fa06e19", "answer": 60, "note": "P(5,3)=5*4*3=60"}
+{"id": "518156d79d7240da", "answer": -8, "note": "slope k/4 = slope of 2x+y-9=0 which is -2 -> k=-8"}
+{"id": "6b8ea800bf307fcf", "answer": 303, "note": "vertex of -x^2+44x-181 at x=22, P(22)=303"}
+{"id": "10a9f0d22d50f468", "answer": ["b", "c"], "note": "x=0 has even multiplicity 2 (touches), x=-3 even multiplicity 2 (touches); x=-1 odd mult 3 crosses"}
+{"id": "ab87e2ede95f5e0c", "answer": 101, "note": "f(3)=10, g(10)=101"}
+{"id": "68ba0f0f0b00e0cf", "answer": 0, "note": "solve (4x-3)/(x+5)=-3/5 -> x=0"}
+{"id": "74999c4a74d39ac2", "answer": 0, "note": "log3((x+1)(x+3))=1 -> x^2+4x+3=3 -> x=0 (x=-4 rejected, domain)"}
+{"id": "423d4548c04f224d", "answer": 3, "note": "let y=3^x: y^2-28y+27=0 -> y=1,27 -> x=0,3; larger=3"}
+{"id": "ec84d57e98d5cb78", "answer": 1.0, "note": "sin(3x)/(3x) -> 1"}
+{"id": "c5350a863c1ac84c", "answer": 11, "note": "match at x=1: k-4=7 -> k=11"}
+{"id": "4dec40b64e36797e", "answer": ["a"], "note": "BFS from 0: 0,1,2,5,3,4"}
+{"id": "3d6be6b94b4352cb", "answer": 1.0, "note": "least squares slope m=1.0"}
+{"id": "1afb1206b33fcc11", "answer": 3.8, "note": "least squares intercept c=3.8"}
+{"id": "714463f3561fdf4a", "answer": 4.8, "note": "SSE=sum(y-(mx+c))^2=4.8"}

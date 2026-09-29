@@ -34,7 +34,7 @@ def inverse_at(rng, diff):
         t = sp.Rational(rng.randint(-2, 4), 1)
         v = sp.exp(a * t + b)
     m_ = meta(W, "composite-inverse", "inverse function", "m1-inverse", diff, trap="$f^{-1}(v)$ is the input that gives output v, not $1/f(v)$",
-              hint="Solve $f(x) = v$ for $x$.", expl=f"f({t}) = {sp.latex(v)}, so $f^{{-1}}({sp.latex(v)}) = {t}$.")
+              hint="Solve $f(x) = v$ for $x$.", expl=f"$f({t}) = {sp.latex(v)}$, so $f^{{-1}}({sp.latex(v)}) = {t}$.")
     return nat(m_, f"The one-to-one function $f(x) = {sp.latex(f)}$ sends some input to the output ${sp.latex(v)}$. Which input is it, i.e. what is $f^{{-1}}\\left({sp.latex(v)}\\right)$?", int(t))
 
 

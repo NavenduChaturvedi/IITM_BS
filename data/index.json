@@ -1,6 +1,6 @@
 {
-"built": "2026-09-28",
-"count": 1112,
+"built": "2026-09-29",
+"count": 1304,
 "items": [
 {
 "id": "bca192a71349f656",
@@ -6149,6 +6149,3078 @@
 "answer_verified": "independent_solve_match",
 "status": "verified",
 "file": "data/questions/mad-1.jsonl"
+},
+{
+"id": "876dfb25896a1e7f",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "easy",
+"archetype": "m1-set-ops",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d63e80b76a32a02f",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-set-ops",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c79351b631c9260d",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-venn-3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "484dcba7380fd057",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "hard",
+"archetype": "m1-venn-3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a64a3f61ff242a3d",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "easy",
+"archetype": "m1-set-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4d5afbceed4c08e0",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-set-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "cb671fabfb5d65df",
+"subject": "maths-1",
+"week": 1,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"relations-functions"
+],
+"difficulty": "medium",
+"archetype": "m1-relation-props",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "617c0ea04d545ad1",
+"subject": "maths-1",
+"week": 1,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"relations-functions"
+],
+"difficulty": "hard",
+"archetype": "m1-relation-props",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "be964a9c35ab4304",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"relations-functions"
+],
+"difficulty": "medium",
+"archetype": "m1-function-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "afa99e0a5badf471",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"relations-functions"
+],
+"difficulty": "hard",
+"archetype": "m1-function-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d509fb28c64cdf0e",
+"subject": "maths-1",
+"week": 1,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "easy",
+"archetype": "m1-number-types",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5d66b648637e4ab2",
+"subject": "maths-1",
+"week": 1,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9df98156f6fca3cd",
+"subject": "maths-1",
+"week": 1,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-venn",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "893463c3f745468a",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": "9df98156f6fca3cd",
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-venn-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "f4b056fd9232f52a",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": "9df98156f6fca3cd",
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-venn-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0ed9391a16a3abef",
+"subject": "maths-1",
+"week": 1,
+"kind": "nat",
+"parent_id": "9df98156f6fca3cd",
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-venn-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d7c2f2a487e5d445",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "easy",
+"archetype": "m1-poly-remainder",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5fbdd99a00a88412",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-factor-k",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "499fca796d11fe54",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-poly-division",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4c03fd0410735ca1",
+"subject": "maths-1",
+"week": 4,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-poly-mult",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9c2c7a8f5bbc805d",
+"subject": "maths-1",
+"week": 4,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "hard",
+"archetype": "m1-poly-mult",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "be13d78c411ecbe7",
+"subject": "maths-1",
+"week": 4,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "easy",
+"archetype": "m1-end-behaviour",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "67bf0434386b74cb",
+"subject": "maths-1",
+"week": 4,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-end-behaviour",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3254c763cbd3748b",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-turning",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7043a6842b4c97e5",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "hard",
+"archetype": "m1-turning",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "cc0fed6eea870b4c",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-poly-create",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7104a75bd5613c2b",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-poly-remainder",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e63ea8bce6821a9c",
+"subject": "maths-1",
+"week": 4,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5fc9ccd30e8aa152",
+"subject": "maths-1",
+"week": 4,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-poly",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8b944cead49b5b32",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": "5fc9ccd30e8aa152",
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-poly-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "fb65721aab47e312",
+"subject": "maths-1",
+"week": 4,
+"kind": "mcq",
+"parent_id": "5fc9ccd30e8aa152",
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-poly-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "fed7529331121e2e",
+"subject": "maths-1",
+"week": 4,
+"kind": "nat",
+"parent_id": "5fc9ccd30e8aa152",
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-poly-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "24566108c3c5f9b8",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-inverse",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3d4dbfebf0400db7",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "hard",
+"archetype": "m1-inverse",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5955ba9d36c735e7",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "easy",
+"archetype": "m1-composite",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6d508479068106f9",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-composite",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "bf0b6df43f59a5aa",
+"subject": "maths-1",
+"week": 5,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"function-tests"
+],
+"difficulty": "easy",
+"archetype": "m1-domain",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9468525e08c3f21c",
+"subject": "maths-1",
+"week": 5,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"function-tests"
+],
+"difficulty": "medium",
+"archetype": "m1-domain",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3679bd94cd4dbc06",
+"subject": "maths-1",
+"week": 5,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"function-tests"
+],
+"difficulty": "medium",
+"archetype": "m1-hlt",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "074771a6a13b917c",
+"subject": "maths-1",
+"week": 5,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"exponential-functions"
+],
+"difficulty": "easy",
+"archetype": "m1-exp-shift",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d537344e9550c03d",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"exponential-functions"
+],
+"difficulty": "medium",
+"archetype": "m1-exp-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "42c97d98366908ef",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"exponential-functions"
+],
+"difficulty": "hard",
+"archetype": "m1-exp-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "747cade95c82e69e",
+"subject": "maths-1",
+"week": 5,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"function-tests"
+],
+"difficulty": "medium",
+"archetype": "m1-even-odd",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "41bb3cec43c9b5a4",
+"subject": "maths-1",
+"week": 5,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"function-tests"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "dc4c23b8fcf8faa0",
+"subject": "maths-1",
+"week": 5,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-fg",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "75fd42baca737a2b",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": "dc4c23b8fcf8faa0",
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-fg-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8d0b2e2007327c90",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": "dc4c23b8fcf8faa0",
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-fg-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "f6999a3e70bfa086",
+"subject": "maths-1",
+"week": 5,
+"kind": "nat",
+"parent_id": "dc4c23b8fcf8faa0",
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-fg-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d2957035b5f5e9a3",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "easy",
+"archetype": "m1-graph-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b764ebab9a30b285",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "medium",
+"archetype": "m1-graph-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "99259b2bfbf9af95",
+"subject": "maths-1",
+"week": 10,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "medium",
+"archetype": "m1-bfs-order",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b4660b363030987b",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "easy",
+"archetype": "m1-bfs-level",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "593612baa993aa66",
+"subject": "maths-1",
+"week": 10,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "medium",
+"archetype": "m1-dfs-order",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "2447ac7811cfbab7",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"dag-toposort"
+],
+"difficulty": "hard",
+"archetype": "m1-toposort",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "db11e78cc8231ab9",
+"subject": "maths-1",
+"week": 10,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"dag-toposort"
+],
+"difficulty": "medium",
+"archetype": "m1-toposort-msq",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c9a3b7828382b8ae",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "easy",
+"archetype": "m1-components",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "05bca3f84fa407d6",
+"subject": "maths-1",
+"week": 10,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4dc413eda9dd63ef",
+"subject": "maths-1",
+"week": 10,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8db221e3c6396813",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": "4dc413eda9dd63ef",
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-graph-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "f0d8def1dd963d0c",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": "4dc413eda9dd63ef",
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d3eea034efaaec89",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": "4dc413eda9dd63ef",
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "69c2883983948865",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "medium",
+"archetype": "m1-adj-matrix",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e5cca2b4e5835d3b",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "hard",
+"archetype": "m1-adj-matrix",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "edbdfed59542af11",
+"subject": "maths-1",
+"week": 10,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"graph-basics"
+],
+"difficulty": "easy",
+"archetype": "m1-adj-matrix",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "28dc5adf8150fab4",
+"subject": "maths-1",
+"week": 11,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "medium",
+"archetype": "m1-dijkstra-order",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "093f2aaad9cc3c39",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "medium",
+"archetype": "m1-dijkstra",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a467cd454288047b",
+"subject": "maths-1",
+"week": 11,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "hard",
+"archetype": "m1-bellman-ford",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e0b2b0b67cb0fa07",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "medium",
+"archetype": "m1-floyd",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e654ad053d384683",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"mst"
+],
+"difficulty": "easy",
+"archetype": "m1-mst-weight",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "54b4d448fd7113cf",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"mst"
+],
+"difficulty": "medium",
+"archetype": "m1-mst-weight",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d01168bdcc86ef7a",
+"subject": "maths-1",
+"week": 11,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"mst"
+],
+"difficulty": "medium",
+"archetype": "m1-prim-order",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ae6af8187430ed55",
+"subject": "maths-1",
+"week": 11,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"mst"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "518fc0f30cfed665",
+"subject": "maths-1",
+"week": 11,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9f610442a5ef2fb8",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": "518fc0f30cfed665",
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "079e110d76fbafc9",
+"subject": "maths-1",
+"week": 11,
+"kind": "mcq",
+"parent_id": "518fc0f30cfed665",
+"topic_ids": [
+"shortest-paths"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-graph-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0437730f32aabe74",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": "518fc0f30cfed665",
+"topic_ids": [
+"mst"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-graph-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "07cd191b97bbb5d6",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"longest-closure"
+],
+"difficulty": "hard",
+"archetype": "m1-longest-dag",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b8f7ca74ee38b48a",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"longest-closure"
+],
+"difficulty": "medium",
+"archetype": "m1-longest-dag",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "85547bb96f9edd29",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"longest-closure"
+],
+"difficulty": "medium",
+"archetype": "m1-closure",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c4fdabf22e5927c8",
+"subject": "maths-1",
+"week": 11,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"longest-closure"
+],
+"difficulty": "hard",
+"archetype": "m1-closure",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ca8537dbb5f434c4",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "easy",
+"archetype": "m1-slope-line",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0ef30b472d401190",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-perp-parallel",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ec8f7789782d365e",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-perp-parallel",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c448d348cad35ee3",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-line-distance",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8c9488acbcc9544c",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "easy",
+"archetype": "m1-intersection",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "98454525a4763572",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-triangle-area",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a832cf5392a73803",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-collinear",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a6ccc52afd6e8983",
+"subject": "maths-1",
+"week": 2,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "easy",
+"archetype": "m1-line-equation",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8f1a83f07c23c5d2",
+"subject": "maths-1",
+"week": 2,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-line-equation",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b38b70c412324593",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "hard",
+"archetype": "m1-line-fit",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "46ae2770125dd89b",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-line-fit",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9caaf1063800b4b3",
+"subject": "maths-1",
+"week": 2,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "820c5b427cf1aa97",
+"subject": "maths-1",
+"week": 2,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-fit",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "60bb44d4bb83d849",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": "820c5b427cf1aa97",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-fit-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3fcdebe93d1520a2",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": "820c5b427cf1aa97",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-fit-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "58f3d59102a59c7b",
+"subject": "maths-1",
+"week": 2,
+"kind": "nat",
+"parent_id": "820c5b427cf1aa97",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "hard",
+"archetype": "m1-comp-fit-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "21e6bd36cbc00fee",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "easy",
+"archetype": "m1-vertex",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8838c16dd0ac9edd",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-vertex",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3eb2ef994409f3e3",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-quad-extremum",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0901f831f868c3d3",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "hard",
+"archetype": "m1-quad-extremum",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c45bc8fa7a96db44",
+"subject": "maths-1",
+"week": 3,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "easy",
+"archetype": "m1-discriminant",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8e045f38cdbdb531",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-equal-roots",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "f20e0e0d6ba74e8f",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-sum-product",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a2ba93960ca51e7b",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "hard",
+"archetype": "m1-sum-product",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9948877a342752c5",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-quad-inequality",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7a59073c3840d4d9",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "hard",
+"archetype": "m1-quad-inequality",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "87f089bea8d95c0d",
+"subject": "maths-1",
+"week": 3,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-vertex-form",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6c71c9c01621aef4",
+"subject": "maths-1",
+"week": 3,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "159feec936450441",
+"subject": "maths-1",
+"week": 3,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-quad",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "318762e70aca0814",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": "159feec936450441",
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-quad-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "76382cd306e7fe95",
+"subject": "maths-1",
+"week": 3,
+"kind": "mcq",
+"parent_id": "159feec936450441",
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-quad-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "46478680fd2a988f",
+"subject": "maths-1",
+"week": 3,
+"kind": "nat",
+"parent_id": "159feec936450441",
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-quad-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d6be18e54d4f51e2",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "easy",
+"archetype": "m1-log-props",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b15a692da4b90b00",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-log-props",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0c09c2ca20286ed2",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-log-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9803f9af7063f15f",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "hard",
+"archetype": "m1-log-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "82d30d5a6ee7084e",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-exp-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "a23f235ceabce380",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "hard",
+"archetype": "m1-exp-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7f76e49a3fc94f95",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-log-digits",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ddea9716229bf12c",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-log-growth",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "19d1b35050434806",
+"subject": "maths-1",
+"week": 6,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "easy",
+"archetype": "m1-log-rules",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "422d7e855a341b23",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "hard",
+"archetype": "m1-log-props",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "eb24e5cb245ed716",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "hard",
+"archetype": "m1-log-growth",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "dbfe23a048d4055d",
+"subject": "maths-1",
+"week": 6,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "771c0e098b285ba4",
+"subject": "maths-1",
+"week": 6,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-log",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4811654fd9dad081",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": "771c0e098b285ba4",
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-log-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "80b76fd0f1d64b33",
+"subject": "maths-1",
+"week": 6,
+"kind": "nat",
+"parent_id": "771c0e098b285ba4",
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-log-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0a95771ab3b7c944",
+"subject": "maths-1",
+"week": 6,
+"kind": "mcq",
+"parent_id": "771c0e098b285ba4",
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-log-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5c279caf4ad4d097",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sequences-limits"
+],
+"difficulty": "easy",
+"archetype": "m1-seq-limit",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "dc0ce2838a3923b0",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "medium",
+"archetype": "m1-limit-eval",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7ab1578af2356184",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "medium",
+"archetype": "m1-limit-eval",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "81ea3478ea792666",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "hard",
+"archetype": "m1-limit-eval",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d32d87566c5038a9",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "hard",
+"archetype": "m1-e-limit",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8b2bc7a8f1ac639e",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-piecewise-k",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9659b330cfd4696d",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "hard",
+"archetype": "m1-piecewise-k",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "1d76a4d3bebdf2a0",
+"subject": "maths-1",
+"week": 7,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-discontinuities",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "1ae951554bf33797",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "easy",
+"archetype": "m1-one-sided",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "581357858c6577cf",
+"subject": "maths-1",
+"week": 7,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-ivt",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e6851c2ee3b709b5",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sequences-limits"
+],
+"difficulty": "medium",
+"archetype": "m1-seq-limit",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6b404f6c15404d3e",
+"subject": "maths-1",
+"week": 7,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "fa115a1468875e9e",
+"subject": "maths-1",
+"week": 7,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-hole",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6e0f8c5af0f7f429",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": "fa115a1468875e9e",
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-hole-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "88464cb9c764b010",
+"subject": "maths-1",
+"week": 7,
+"kind": "mcq",
+"parent_id": "fa115a1468875e9e",
+"topic_ids": [
+"continuity"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-hole-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "2a2bcd0b2761d3fd",
+"subject": "maths-1",
+"week": 7,
+"kind": "nat",
+"parent_id": "fa115a1468875e9e",
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-hole-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b5ab21e43844bf1b",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "easy",
+"archetype": "m1-derivative-at",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "1ca74529f7a3adf5",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "medium",
+"archetype": "m1-derivative-at",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "476ff0f39a9a8cd0",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "hard",
+"archetype": "m1-derivative-at",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "053ccd6f75dd061a",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "easy",
+"archetype": "m1-first-principles",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0aadbcf185d39edf",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"tangents-approx"
+],
+"difficulty": "medium",
+"archetype": "m1-tangent-line",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "fdbf58869826d3c7",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"tangents-approx"
+],
+"difficulty": "medium",
+"archetype": "m1-tangent-line",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "b39575875cee1783",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"tangents-approx"
+],
+"difficulty": "hard",
+"archetype": "m1-linear-approx",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "05338f6b9b2d5a8f",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "medium",
+"archetype": "m1-lhopital",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9a38676f221334e6",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"critical-points"
+],
+"difficulty": "medium",
+"archetype": "m1-critical",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "bacc74d272ebe933",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"critical-points"
+],
+"difficulty": "hard",
+"archetype": "m1-critical",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "9f002c6d133b4ebc",
+"subject": "maths-1",
+"week": 8,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "medium",
+"archetype": "m1-differentiability",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "2ef02a69a1c0e01c",
+"subject": "maths-1",
+"week": 8,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "medium",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "1ec186cb1e99ecd8",
+"subject": "maths-1",
+"week": 8,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-cubic",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3895885e4367e69b",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": "1ec186cb1e99ecd8",
+"topic_ids": [
+"derivatives"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-cubic-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8a78e6c282021ab5",
+"subject": "maths-1",
+"week": 8,
+"kind": "nat",
+"parent_id": "1ec186cb1e99ecd8",
+"topic_ids": [
+"critical-points"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-cubic-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4ca8649674a32b59",
+"subject": "maths-1",
+"week": 8,
+"kind": "mcq",
+"parent_id": "1ec186cb1e99ecd8",
+"topic_ids": [
+"critical-points"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-cubic-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "0b35d7355b743149",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "easy",
+"archetype": "m1-definite-integral",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "2297d269fc68d068",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-definite-integral",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4a4ce0753f9c638b",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-definite-integral",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8fea7b4d3180de60",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "hard",
+"archetype": "m1-area-integral",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4f3803084801c31c",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-area-integral",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "49e53208700c19fb",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-area-between",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "73f0c48f048416d9",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "hard",
+"archetype": "m1-area-between",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "5d538863837d7972",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-riemann",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "e5debf6fbfc716b3",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "hard",
+"archetype": "m1-ftc",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "7462dcfe6f3acf8f",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-antiderivative",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ecce459234faf109",
+"subject": "maths-1",
+"week": 9,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "easy",
+"archetype": "m1-theory-pq",
+"license_status": "publishable",
+"answer_verified": "independent_solve_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "d8115eb9f5f89852",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-avg-value",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3147a0db0a40f7a3",
+"subject": "maths-1",
+"week": 9,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-area",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "15a20b79c46d4a24",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": "3147a0db0a40f7a3",
+"topic_ids": [
+"integrals"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-area-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "753729b0b80c83d6",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": "3147a0db0a40f7a3",
+"topic_ids": [
+"integrals"
+],
+"difficulty": "medium",
+"archetype": "m1-comp-area-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "8ab743a147e0cbea",
+"subject": "maths-1",
+"week": 9,
+"kind": "nat",
+"parent_id": "3147a0db0a40f7a3",
+"topic_ids": [
+"integrals"
+],
+"difficulty": "easy",
+"archetype": "m1-comp-area-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6ea081d3301a20bd",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"sets-venn"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-venn-3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "892b31744fa06e19",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"relations-functions"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-function-count",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "518156d79d7240da",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"straight-lines"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-perp-parallel",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "6b8ea800bf307fcf",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"quadratics"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-quad-extremum",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "10a9f0d22d50f468",
+"subject": "maths-1",
+"week": 12,
+"kind": "msq",
+"parent_id": null,
+"topic_ids": [
+"polynomials"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-poly-mult",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ab87e2ede95f5e0c",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-composite",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "68ba0f0f0b00e0cf",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"composite-inverse"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-inverse",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "74999c4a74d39ac2",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-log-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "423d4548c04f224d",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"logarithms"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-exp-solve",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "ec84d57e98d5cb78",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"function-limits"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-limit-eval",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "c5350a863c1ac84c",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": null,
+"topic_ids": [
+"continuity"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-piecewise-k",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "4dec40b64e36797e",
+"subject": "maths-1",
+"week": 12,
+"kind": "mcq",
+"parent_id": null,
+"topic_ids": [
+"bfs-dfs"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-bfs-order",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "becf55388827d426",
+"subject": "maths-1",
+"week": 12,
+"kind": "comprehension_parent",
+"parent_id": null,
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-comp-fit",
+"license_status": "publishable",
+"answer_verified": "not_applicable",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "3d6be6b94b4352cb",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": "becf55388827d426",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-comp-fit-a",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "1afb1206b33fcc11",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": "becf55388827d426",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "medium",
+"archetype": "m1-rev-comp-fit-b",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
+},
+{
+"id": "714463f3561fdf4a",
+"subject": "maths-1",
+"week": 12,
+"kind": "nat",
+"parent_id": "becf55388827d426",
+"topic_ids": [
+"line-fit"
+],
+"difficulty": "hard",
+"archetype": "m1-rev-comp-fit-c",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/maths-1.jsonl"
 },
 {
 "id": "c73d942263a7b97f",

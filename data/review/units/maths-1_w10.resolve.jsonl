@@ -1,0 +1,15 @@
+{"id": "d2957035b5f5e9a3", "answer": 37, "note": "forest: edges=vertices-components=40-3=37"}
+{"id": "b764ebab9a30b285", "answer": 991, "note": "max vertices when graph is a tree: n-1=990 -> n=991"}
+{"id": "99259b2bfbf9af95", "answer": ["b"], "note": "BFS from 0: 0,1,4,2,3,5,6"}
+{"id": "b4660b363030987b", "answer": 3, "note": "BFS from 0: shortest path length to 1 is 3 (e.g. 0-3-4-2-1)"}
+{"id": "593612baa993aa66", "answer": ["b"], "note": "DFS from 0: 0,1,4,6,3,2,5"}
+{"id": "2447ac7811cfbab7", "answer": 5, "note": "counted all valid topological orderings by search: 5"}
+{"id": "db11e78cc8231ab9", "answer": ["a", "b"], "note": "checked each option against edge constraints; a and b satisfy all, c and d violate"}
+{"id": "c9a3b7828382b8ae", "answer": 3, "note": "components: {0}, {3}, {1,2,4,5,6,7} -> 3 total"}
+{"id": "05bca3f84fa407d6", "answer": ["c"], "note": "both P (BFS gives shortest edge-count paths) and Q (O(n+m)) are true"}
+{"id": "8db221e3c6396813", "answer": 5, "note": "degree of vertex 3 is 5 (max)"}
+{"id": "f0d8def1dd963d0c", "answer": 2, "note": "BFS levels: 0 at level0; 3,4,6 at level1; 1,2,5 at level2 -> 2 levels below 0"}
+{"id": "d3eea034efaaec89", "answer": 3, "note": "9 edges total, 6 in BFS tree (7 vertices -1 tree edges), 3 non-tree edges"}
+{"id": "69c2883983948865", "answer": 1, "note": "A^2[0][0]=1 via matrix multiplication"}
+{"id": "e5cca2b4e5835d3b", "answer": 7, "note": "sum of all matrix entries = 7 edges"}
+{"id": "edbdfed59542af11", "answer": 1, "note": "row 0 sum = 1"}

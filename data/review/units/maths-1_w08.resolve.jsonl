@@ -1,0 +1,15 @@
+{"id": "b5ab21e43844bf1b", "answer": 588.0, "note": "f'=6x(x^2+3)^2; at x=2: 12*49=588"}
+{"id": "1ca74529f7a3adf5", "answer": 22.0, "note": "product rule at x=1 gives 22"}
+{"id": "476ff0f39a9a8cd0", "answer": 1.5, "note": "quotient rule at x=-1 gives 1.5"}
+{"id": "053ccd6f75dd061a", "answer": 108, "note": "limit is d/dx x^4 at x=3 = 4*27=108"}
+{"id": "0aadbcf185d39edf", "answer": -16.0, "note": "y0=12, slope=14 at x=2; tangent y-int=12-14*2=-16"}
+{"id": "fdbf58869826d3c7", "answer": 6.0, "note": "y'=4x+2 at x=1 = 6"}
+{"id": "b39575875cee1783", "answer": 7.143, "note": "sqrt(51)~sqrt(49)+1/(2*7)*2=7+1/7=7.143"}
+{"id": "05338f6b9b2d5a8f", "answer": 2, "note": "L'Hopital twice: -> e^{2x} -> 2 as x->0... exact limit=2"}
+{"id": "9a38676f221334e6", "answer": 0, "note": "f'=3x^2+9x=0 -> x=0,-3; f''=6x+9; at x=0 f''=9>0 local min"}
+{"id": "bacc74d272ebe933", "answer": 3, "note": "f'=3x^2-3x-18=0 -> x=-2,3; f''=6x-3; at x=3 f''=15>0 local min"}
+{"id": "9f002c6d133b4ebc", "answer": ["a", "c"], "note": "kinks of |x+1|+|x-3| at x=-1 and x=3"}
+{"id": "2ef02a69a1c0e01c", "answer": ["d"], "note": "P false (|x| counterexample); Q false (x^3 at 0 counterexample)"}
+{"id": "3895885e4367e69b", "answer": 7.0, "note": "f'=3x^2-5 at x=2 = 7"}
+{"id": "8a78e6c282021ab5", "answer": 1.29, "note": "f'=3x^2-5=0 -> x=sqrt(5/3)=1.2910"}
+{"id": "4ca8649674a32b59", "answer": ["a"], "note": "f''=6x>0 at positive critical point -> local minimum"}

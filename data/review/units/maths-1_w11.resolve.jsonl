@@ -1,0 +1,15 @@
+{"id": "28dc5adf8150fab4", "answer": ["d"], "note": "Dijkstra from A finalises A,E,D,C,B"}
+{"id": "093f2aaad9cc3c39", "answer": 15, "note": "Dijkstra shortest dist A->D = 15 (via A-C-D=5+10)"}
+{"id": "a467cd454288047b", "answer": ["c"], "note": "Bellman-Ford pass1: A0,B3,C8,D inf,E8; pass2 relax in order: C stays 8"}
+{"id": "e0b2b0b67cb0fa07", "answer": 6, "note": "Floyd-Warshall: C->A(1)->C->D? shortest C->B via C-D-B=1+5=6"}
+{"id": "e654ad053d384683", "answer": 17, "note": "Kruskal MST weight = 17 (edges B-D1,C-E3,A-E6,B-E7)"}
+{"id": "54b4d448fd7113cf", "answer": 13, "note": "Kruskal MST weight = 13 (edges C-D1,A-D3,B-D4,C-E5)"}
+{"id": "d01168bdcc86ef7a", "answer": ["d"], "note": "Prim from A adds A,D,E,B,C,F in that order"}
+{"id": "ae6af8187430ed55", "answer": ["b"], "note": "P false (Prim needs weighted undirected connected graph, not DAG); Q true (Floyd-Warshall is O(n^3))"}
+{"id": "9f610442a5ef2fb8", "answer": 11, "note": "Dijkstra from A: dist to D = 11 (via A-C-F-E-D or similar)"}
+{"id": "079e110d76fbafc9", "answer": ["c"], "note": "Dijkstra finalisation order A,C,F,E,B,D -> D finalised last"}
+{"id": "0437730f32aabe74", "answer": 17, "note": "Kruskal MST weight = 17"}
+{"id": "07cd191b97bbb5d6", "answer": 4, "note": "longest path via topological DP: 4 edges (e.g. 6-4-0-5-3)"}
+{"id": "b8f7ca74ee38b48a", "answer": 4, "note": "longest path via topological DP: 4 edges (e.g. 3-4-2-1-6 or similar)"}
+{"id": "85547bb96f9edd29", "answer": 9, "note": "reachability closure via DFS from each vertex: total ordered pairs = 9"}
+{"id": "c4fdabf22e5927c8", "answer": 5, "note": "reachability closure via DFS from each vertex: total ordered pairs = 5"}

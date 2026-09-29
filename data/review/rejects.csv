@@ -51,3 +51,13 @@ logged_at,course,week,id,archetype,reason
 2026-09-28T18:21:31,pdsa,2,2d3f2933d6b8dbc1,p2-comp-sort-c,comprehension group rejected
 2026-09-28T18:25:35,pdsa,5,f4a6bd96898a3b5a,p5-prim-order,"blind re-solve disagrees: got ['c'], computed ['a']"
 2026-09-28T18:39:40,pdsa,3,a3f4f944b1d87aef,p3-linked-list-cost,originality: 5-gram overlap 0.38
+2026-09-29T06:20:14,maths-1,7,dc0ce2838a3923b0,m1-limit-eval,markup: LaTeX command outside math: 'The limit is \\frac{1}{4} ≈ 0'
+2026-09-29T06:20:14,maths-1,7,7ab1578af2356184,m1-limit-eval,markup: LaTeX command outside math: 'The limit is \\frac{3}{2} ≈ 1'
+2026-09-29T06:20:14,maths-1,8,b39575875cee1783,m1-linear-approx,markup: LaTeX command outside math: '≈ \\frac{50}{7} = '
+2026-09-29T06:20:14,maths-1,8,1ec186cb1e99ecd8,m1-comp-cubic,comprehension child rejected
+2026-09-29T06:20:14,maths-1,8,3895885e4367e69b,m1-comp-cubic-a,comprehension group rejected
+2026-09-29T06:20:14,maths-1,8,8a78e6c282021ab5,m1-comp-cubic-b,markup: LaTeX command outside math: 'x = ±\\frac{\\sqrt{15}'
+2026-09-29T06:20:14,maths-1,8,4ca8649674a32b59,m1-comp-cubic-c,comprehension group rejected
+2026-09-29T06:20:15,maths-1,9,7462dcfe6f3acf8f,m1-antiderivative,markup: LaTeX command outside math: 'f(x) = \\frac{4 x^{3}}{'
+2026-09-29T06:20:15,maths-1,9,d8115eb9f5f89852,m1-avg-value,markup: LaTeX command outside math: 'Average = \\frac{2}{\\pi} ≈'
+2026-09-29T06:20:16,maths-1,12,68ba0f0f0b00e0cf,m1-rev-inverse,"markup: LaTeX command outside math: 'f(0) = - \\frac{3}{5}, so'"

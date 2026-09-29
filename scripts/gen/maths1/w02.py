@@ -122,7 +122,7 @@ def line_equation(rng, diff):
     good = f"${line_tex(a, b, c)}$"
     wrong = [f"${line_tex(a, -b, c)}$", f"${line_tex(b, a, c)}$" if (b, a) != (a, b) else f"${line_tex(a, b, -c)}$", f"${line_tex(a, b, c + 2 * m.denominator)}$"]
     m_ = meta(W, "straight-lines", "equation of a line", "m1-line-equation", diff, hint="Point-slope form $y - y_0 = m(x - x_0)$, then clear fractions.",
-              expl=f"y − {p[1]} = {m}(x − {p[0]}) gives {good}.")
+              expl=f"y {'−' if p[1] >= 0 else '+'} {abs(p[1])} = {m}(x {'−' if p[0] >= 0 else '+'} {abs(p[0])}) gives {good}.")
     return mcq(m_, f"Which is the equation of the line through ${pt(p)}$ with slope ${sp.latex(sp.Rational(m.numerator, m.denominator))}$?", good, wrong, rng)
 
 

@@ -90,7 +90,7 @@ def sum_product(rng, diff):
         val, what = r1 ** 2 + r2 ** 2, "\\alpha^2 + \\beta^2"
     else:
         val, what = sp.Rational(1, r1) + sp.Rational(1, r2), "\\frac{1}{\\alpha} + \\frac{1}{\\beta}"
-    m_ = meta(W, "quadratics", "sum and product of roots", "m1-sum-product", diff, trap="α² + β² = (α + β)² − 2αβ",
+    m_ = meta(W, "quadratics", "sum and product of roots", "m1-sum-product", diff, trap="α² + β² = (α + β)² − 2αβ" if ask == "sq" else "1/α + 1/β = (α + β)/(αβ)",
               hint="$\\alpha + \\beta = -b/a$, $\\alpha\\beta = c/a$.", expl=f"Roots {r1}, {r2}: value {val}.")
     return nat(m_, f"If $\\alpha, \\beta$ are the roots of ${sp.latex(f)} = 0$, find ${what}$. (Correct to 2 decimal places if needed.)",
                round(float(val), 2), tolerance=0.01 if not float(val).is_integer() else 0)
