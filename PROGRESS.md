@@ -58,9 +58,7 @@ $ cd app && npx vitest run                          -> Tests 17 passed
 $ npm run build && npx playwright test              -> 26 passed, 4 skipped
 ```
 - **Cost:** 2 sonnet blind runs (~90k tokens each), 1 tiny sonnet re-solve, 1 opus reviewer (~75k). USD not estimable in-session.
-- **NV to do:**
-  - GitHub repo -> Settings -> Secrets and variables -> Actions: add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
-  - Then Actions -> "Supabase keep-alive" -> Run workflow once, to confirm it is green.
+- **Keep-alive:** NV added the secrets `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. A manual run (workflow_dispatch, run 36532494241, 2026-09-29 06:42 UTC) succeeded: the REST query returned 200. From now on it runs on the cron.
 - **Still deferred by NV:**
   - Live write-path test (answer -> attempts row -> phone sync).
   - Python Next-button check on the live site.
