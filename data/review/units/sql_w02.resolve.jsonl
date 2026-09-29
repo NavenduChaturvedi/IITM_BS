@@ -1,0 +1,8 @@
+{"id": "d202952d600e23d5", "answer": "SELECT name FROM staff WHERE manager_id IS NULL", "note": "[('Asha',), ('Dev',), ('Gauri',), ('Isha',)]"}
+{"id": "2cc38ff7ba659780", "answer": "SELECT loan_id, book_id FROM loan WHERE return_date IS NULL", "note": "[(2, 3), (4, 6), (7, 6)]"}
+{"id": "37f0333f602324f1", "answer": "SELECT name FROM patient WHERE city IS NULL OR city <> 'Chennai'", "note": "[('Babu',), ('Dinesh',), ('Elan',)]"}
+{"id": "bc6abc237d5c68be", "answer": "SELECT name, age FROM player WHERE role IN ('batter','allrounder') AND age < 25", "note": "[('Arjun', 24), ('Divya', 22), ('Gopal', 19)]"}
+{"id": "31781548e3e6c3ac", "answer": "SELECT order_id, ROUND(amount * 1.18, 2) FROM orders WHERE payment_mode='card'", "note": "[(104, None), (106, 719.8)]"}
+{"id": "6bde1713f8b73a17", "answer": "SELECT name, COALESCE(fee, 0) AS fee FROM doctor ORDER BY COALESCE(fee, 0), name", "note": "[('Dr Khan', 0), ('Dr Sen', 600), ('Dr Rao', 800), ('Dr Iyer', 900)]"}
+{"id": "3cc3d61b1965b2d2", "answer": "SELECT name, CASE WHEN plan='gold' THEN 'premium' ELSE 'standard' END FROM member", "note": "[('Kavya', 'premium'), ('Liam', 'standard'), ('Meera', 'premium'), ('Nikhil', 'standard'), ('Oviya', 'standard')]"}
+{"id": "530a66979172eea4", "answer": "SELECT name FROM staff WHERE name LIKE '%a'", "note": "[('Asha',), ('Chitra',), ('Esha',), ('Isha',)]"}

@@ -1,6 +1,6 @@
 {
 "built": "2026-09-29",
-"count": 1380,
+"count": 1444,
 "items": [
 {
 "id": "bca192a71349f656",
@@ -19039,6 +19039,1030 @@
 "answer_verified": "independent_solve_match",
 "status": "verified",
 "file": "data/questions/python.jsonl"
+},
+{
+"id": "00bfab959230b179",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "19aba9145f4b26c6",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "2604a76994d0d09f",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "c38c22a1d886152e",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "5900cdc61e1c6108",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "314e4ab209febd7c",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "medium",
+"archetype": "sql-s1-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "fc9e6714e2f202e4",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "750901d15ede0a61",
+"subject": "sql",
+"week": 1,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-select"
+],
+"difficulty": "easy",
+"archetype": "sql-s1-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "d202952d600e23d5",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "easy",
+"archetype": "sql-s2-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "2cc38ff7ba659780",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "easy",
+"archetype": "sql-s2-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "37f0333f602324f1",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "medium",
+"archetype": "sql-s2-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "bc6abc237d5c68be",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "easy",
+"archetype": "sql-s2-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "31781548e3e6c3ac",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "medium",
+"archetype": "sql-s2-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "6bde1713f8b73a17",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "medium",
+"archetype": "sql-s2-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "3cc3d61b1965b2d2",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "medium",
+"archetype": "sql-s2-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "530a66979172eea4",
+"subject": "sql",
+"week": 2,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-nulls"
+],
+"difficulty": "easy",
+"archetype": "sql-s2-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "3cbcb27b6e4b45b4",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "easy",
+"archetype": "sql-s4-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "efddef855383a984",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "medium",
+"archetype": "sql-s4-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "3909d4dbe60940ea",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "easy",
+"archetype": "sql-s4-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "4359c0cecf4f6e25",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "hard",
+"archetype": "sql-s4-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "b2df2030e92bb219",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "medium",
+"archetype": "sql-s4-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "0887084ca1fd4d10",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "medium",
+"archetype": "sql-s4-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "ae88494458ff1bfb",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "easy",
+"archetype": "sql-s4-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "5046c92a496be511",
+"subject": "sql",
+"week": 4,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-having"
+],
+"difficulty": "medium",
+"archetype": "sql-s4-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "64bc77b0a5f97326",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "c692ed3f5b04b80a",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "c3fe41e8a7d904ae",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "45b389c5b8e14129",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "c73e0db650798bb1",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "hard",
+"archetype": "sql-s6-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "859b28a834434cda",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "4bf660b617f4581e",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "easy",
+"archetype": "sql-s6-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "a5099edbd72d5902",
+"subject": "sql",
+"week": 6,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-outer-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s6-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "3eb4e57ea50b2ab9",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "easy",
+"archetype": "sql-s8-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "ec54aaef2161d623",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "easy",
+"archetype": "sql-s8-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "9b4fd7f31f500bb8",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "medium",
+"archetype": "sql-s8-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "6c0f9e1dbc618f32",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "medium",
+"archetype": "sql-s8-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "1c41c1504bfb5cdf",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "hard",
+"archetype": "sql-s8-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "6900b4c77898f310",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "medium",
+"archetype": "sql-s8-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "b622f8786e38f0f4",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "hard",
+"archetype": "sql-s8-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "bd116fa0412b21d3",
+"subject": "sql",
+"week": 8,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-set-ops"
+],
+"difficulty": "medium",
+"archetype": "sql-s8-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "f41110bfa54be2f7",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "medium",
+"archetype": "sql-s3-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "86fdfc24832b6cfd",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "easy",
+"archetype": "sql-s3-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "313b7b97131e0ac3",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "easy",
+"archetype": "sql-s3-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "36ad944c40d607f6",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "medium",
+"archetype": "sql-s3-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "b0750399134ddcbb",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "easy",
+"archetype": "sql-s3-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "a3d732ad89b202dd",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "easy",
+"archetype": "sql-s3-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "78061953cfd90ac8",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "medium",
+"archetype": "sql-s3-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "0cf23bd1dc2fc57a",
+"subject": "sql",
+"week": 3,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-group-by"
+],
+"difficulty": "medium",
+"archetype": "sql-s3-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "9c788c7a16f1bd76",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "easy",
+"archetype": "sql-s5-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "b999bcf786cde3ae",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s5-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "545d4d90aca6d15d",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s5-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "a7986d5f2bbd8cd9",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s5-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "716ee0bb4521b4ac",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "easy",
+"archetype": "sql-s5-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "7d00e3bec22c582e",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "easy",
+"archetype": "sql-s5-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "078df583b5ae86a2",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s5-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "865e3355e70b2857",
+"subject": "sql",
+"week": 5,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-joins"
+],
+"difficulty": "medium",
+"archetype": "sql-s5-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "1dbafcad26fe9b68",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "medium",
+"archetype": "sql-s7-p1",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "65edc4325514b432",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "medium",
+"archetype": "sql-s7-p2",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "f564ba449435c1a8",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "medium",
+"archetype": "sql-s7-p3",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "6fe36fec1604e54b",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "hard",
+"archetype": "sql-s7-p4",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "292015e559ac069d",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "hard",
+"archetype": "sql-s7-p5",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "f347c5f6dd22e671",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "medium",
+"archetype": "sql-s7-p6",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "de0a339e95830d51",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "hard",
+"archetype": "sql-s7-p7",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
+},
+{
+"id": "3472e1ceb27e7f24",
+"subject": "sql",
+"week": 7,
+"kind": "sql",
+"parent_id": null,
+"topic_ids": [
+"sql-subqueries"
+],
+"difficulty": "hard",
+"archetype": "sql-s7-p8",
+"license_status": "publishable",
+"answer_verified": "computed_match",
+"status": "verified",
+"file": "data/questions/sql.jsonl"
 },
 {
 "id": "3013834aa29ac930",

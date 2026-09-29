@@ -23,6 +23,7 @@ export function privateCourses(priv: Record<string, Item[]>): Course[] {
     id: "python", name: "Programming in Python (OPPE bank, private)", level: "foundation", count: items.length, unweeked: 0,
     weeks: PY_SECTIONS.map((s, i) => ({ week: i + 1, title: s.title, count: items.filter((q) => q.week === i + 1).length })),
     topics: Object.fromEntries(PY_SECTIONS.map((s) => [s.topic, s.title])),
+    unit: "section", note: "Problems from the OPPE practice banks, graded by running your code",
   }];
 }
 

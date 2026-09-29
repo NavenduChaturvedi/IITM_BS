@@ -1,0 +1,8 @@
+{"id": "1dbafcad26fe9b68", "answer": "SELECT name FROM staff WHERE salary > (SELECT AVG(salary) FROM staff)", "note": "[('Asha',), ('Dev',), ('Gauri',)]"}
+{"id": "65edc4325514b432", "answer": "SELECT title FROM book WHERE pages > (SELECT AVG(pages) FROM book)", "note": "[('Graph Walks',), ('Night Trains',)]"}
+{"id": "f564ba449435c1a8", "answer": "SELECT DISTINCT d.name FROM doctor d JOIN visit v ON v.doctor_id = d.doctor_id WHERE v.paid IS NULL", "note": "[('Dr Iyer',)]"}
+{"id": "6fe36fec1604e54b", "answer": "SELECT p.name FROM player p JOIN score s ON s.player_id = p.player_id GROUP BY p.player_id, p.name HAVING SUM(s.runs) = (SELECT MAX(t) FROM (SELECT SUM(runs) AS t FROM score GROUP BY player_id))", "note": "[('Arjun',)]"}
+{"id": "292015e559ac069d", "answer": "SELECT order_id, amount FROM orders o WHERE amount > (SELECT AVG(amount) FROM orders x WHERE x.outlet_id = o.outlet_id)", "note": "[(101, 450), (105, 220), (106, 610)]"}
+{"id": "f347c5f6dd22e671", "answer": "SELECT DISTINCT m.name FROM member m JOIN loan l ON l.member_id = m.member_id JOIN book b ON b.book_id = l.book_id WHERE b.genre = 'maths'", "note": "[('Kavya',), ('Liam',), ('Meera',)]"}
+{"id": "de0a339e95830d51", "answer": "SELECT p.name FROM patient p JOIN visit v ON v.patient_id = p.patient_id JOIN doctor d ON d.doctor_id = v.doctor_id GROUP BY p.patient_id, p.name HAVING SUM(CASE WHEN d.speciality = 'cardiology' THEN 0 ELSE 1 END) = 0", "note": "[('Babu',), ('Chaya',)]"}
+{"id": "3472e1ceb27e7f24", "answer": "SELECT name FROM team WHERE team_id NOT IN (SELECT winner FROM match WHERE winner IS NOT NULL)", "note": "[('Deccan Owls',), ('Bay Sharks',)]"}

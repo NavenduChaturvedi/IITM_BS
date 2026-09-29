@@ -13,7 +13,7 @@ import sympy as sp
 
 from scripts.verify.common import make_id
 
-LEVEL = {"maths-1": "foundation", "maths-2": "foundation", "stats-2": "foundation", "dbms": "diploma", "mad-1": "diploma", "pdsa": "diploma", "python": "foundation"}
+LEVEL = {"maths-1": "foundation", "maths-2": "foundation", "stats-2": "foundation", "dbms": "diploma", "mad-1": "diploma", "pdsa": "diploma", "python": "foundation", "sql": "diploma"}
 TODAY = dt.date.today().isoformat()
 
 

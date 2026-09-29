@@ -24,6 +24,10 @@ KEEP = ("id", "kind", "parent_id", "order_in_parent", "stem_md", "options", "ans
         "difficulty", "week", "topic_ids", "sub_topic")
 
 
+# practice packs are not week-based courses: the app calls their units "sets" (D49)
+UNITS = {"sql": {"unit": "set", "note": "8 write-a-query problems each, graded by running your query on the sample databases"}}
+
+
 def export(out: Path, include_private: bool) -> dict:
     tax = {s["id"]: s for s in json.loads((ROOT / "taxonomy" / "taxonomy.json").read_text())["subjects"]}
     out.mkdir(parents=True, exist_ok=True)
@@ -50,7 +54,8 @@ def export(out: Path, include_private: bool) -> dict:
         used = {t for q in qs for t in q["topic_ids"]}
         topics = {t["id"]: t["name"] for w in subj.get("weeks", []) for t in w.get("topics", [])}
         topics.update({t["id"]: t["name"] for t in subj.get("unplaced_topics", [])})
-        courses.append({"id": f.stem, "name": subj.get("name", f.stem), "level": qs[0]["level"], "weeks": weeks, "unweeked": loose,
+        extra = UNITS.get(f.stem, {})
+        courses.append({**extra, "id": f.stem, "name": subj.get("name", f.stem), "level": qs[0]["level"], "weeks": weeks, "unweeked": loose,
                         "count": sum(1 for q in qs if q["kind"] != "comprehension_parent"),
                         "topics": {t: topics.get(t, t.replace("-", " ")) for t in sorted(used)}})
         (out / f"{f.stem}.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")))

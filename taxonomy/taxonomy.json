@@ -2354,6 +2354,130 @@
           "name": "Run the algorithm by hand"
         }
       ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL practice (DBMS companion)",
+      "level": "diploma",
+      "status": "draft",
+      "taxonomy_source": "derived",
+      "taxonomy_source_note": "Not an official course: a practice pack. Set titles and topics are derived.",
+      "weeks": [
+        {
+          "week": 1,
+          "title": "SELECT, WHERE, ORDER BY, DISTINCT, LIMIT",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-select",
+              "name": "filtering, sorting and limiting rows",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "NULLs, IN, LIKE, CASE and expressions",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-nulls",
+              "name": "NULL handling, IN/LIKE, CASE and computed columns",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Aggregates and GROUP BY",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-group-by",
+              "name": "COUNT, SUM, AVG, MAX with GROUP BY",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "HAVING",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-having",
+              "name": "filtering groups with HAVING (vs WHERE)",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Joins (inner and self)",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-joins",
+              "name": "inner joins across 2-3 tables and self joins",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": "Outer joins and 'never' questions",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-outer-joins",
+              "name": "LEFT JOIN, counting zeros, anti-joins",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "title": "Subqueries",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-subqueries",
+              "name": "IN / EXISTS / scalar and correlated subqueries",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": "Set operations and mixed practice",
+          "taxonomy_source": "derived",
+          "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course",
+          "topics": [
+            {
+              "id": "sql-set-ops",
+              "name": "UNION / INTERSECT / EXCEPT and multi-step queries",
+              "taxonomy_source": "derived",
+              "derived_from": "derived: SQL practice pack written for this project (D49), companion to BSCS2001 DBMS; not an IITM course"
+            }
+          ]
+        }
+      ],
+      "unplaced_topics": [],
+      "methods": []
     }
   ]
 }

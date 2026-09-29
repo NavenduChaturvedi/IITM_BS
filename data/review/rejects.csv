@@ -61,3 +61,5 @@ logged_at,course,week,id,archetype,reason
 2026-09-29T06:20:15,maths-1,9,7462dcfe6f3acf8f,m1-antiderivative,markup: LaTeX command outside math: 'f(x) = \\frac{4 x^{3}}{'
 2026-09-29T06:20:15,maths-1,9,d8115eb9f5f89852,m1-avg-value,markup: LaTeX command outside math: 'Average = \\frac{2}{\\pi} ≈'
 2026-09-29T06:20:16,maths-1,12,68ba0f0f0b00e0cf,m1-rev-inverse,"markup: LaTeX command outside math: 'f(0) = - \\frac{3}{5}, so'"
+2026-09-29T07:33:16,sql,8,14a6f43a0593ce09,sql-s8-p7,dedupe: near-duplicate of 716ee0bb4521b4ac
+2026-09-29T07:33:54,sql,8,14a6f43a0593ce09,sql-s8-p7,dedupe: near-duplicate of 716ee0bb4521b4ac

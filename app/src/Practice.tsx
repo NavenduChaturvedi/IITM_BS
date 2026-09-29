@@ -7,7 +7,7 @@ import { useItems } from "./items";
 import { Question } from "./Question";
 import { isDue } from "./srs";
 import { store, streak, today, type State } from "./store";
-import type { Course, Item, Unit } from "./types";
+import { unitName, type Course, type Item, type Unit } from "./types";
 
 type Filter = "all" | "unsolved" | "incorrect" | "flagged";
 const LEGEND: [Cell["status"] | "flagged", string][] = [["unvisited", "Not seen"], ["seen", "Seen"], ["right", "Solved"], ["wrong", "Incorrect"], ["flagged", "Bookmarked"]];
@@ -64,7 +64,7 @@ export function Practice({ course, week }: { course: Course; week: number | "all
   const last = (list?.length ?? 1) - 1;
   useKeys({ ArrowRight: () => setI((k) => Math.min(k + 1, last)), ArrowLeft: () => setI((k) => Math.max(k - 1, 0)), m: () => !wide && setMapOpen(true) });
 
-  const weekTitle = week === "all" ? "All weeks" : week === "due" ? "Due for review" : `Week ${week}`;
+  const weekTitle = week === "all" ? `All ${unitName(course).toLowerCase()}s` : week === "due" ? "Due for review" : `${unitName(course)} ${week}`;
   const crumbs = [{ href: `#/c/${course.id}`, label: course.name }, { href: location.hash, label: weekTitle }];
   if (error) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><p className="error">{error}</p></main></>;
 

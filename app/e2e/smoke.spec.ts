@@ -229,3 +229,24 @@ test("practice: bookmark the first question, then Next still moves on", async ({
   await page.getByTestId("next").click();
   await expect(page.getByText("Question 3 of")).toBeVisible();
 });
+
+test("SQL practice: sets, not weeks; a correct query is graded right in the browser", async ({ page }, info) => {
+  test.setTimeout(60_000);
+  const { readFileSync } = await import("node:fs");
+  const items = JSON.parse(readFileSync("public/data/sql.json", "utf8")) as { id: string; answer: { reference_query: string } }[];
+  await page.goto("./#/c/sql");
+  await expect(page.getByRole("heading", { name: "Sets" })).toBeVisible();
+  await expect(page.getByTestId("week-1")).toContainText("S1");
+  await page.getByTestId("week-1").click();
+  await expect(page.getByText("Question 1 of 8")).toBeVisible();
+  const card = page.locator(".qcard").first();
+  const qid = await card.getAttribute("data-qid");
+  const ref = items.find((q) => q.id === qid)!.answer.reference_query;
+  await card.getByLabel("SQL query").fill("SELECT name FROM staff");  // wrong on purpose first
+  await card.getByTestId("check").click();
+  await expect(card).toHaveClass(/wrong/);
+  await card.getByLabel("SQL query").fill(ref);
+  await card.getByTestId("check").click();
+  await expect(card).toHaveClass(/right/);
+  if (info.project.name === "desktop") await page.screenshot({ path: "test-results/sql-practice.png", fullPage: true });
+});

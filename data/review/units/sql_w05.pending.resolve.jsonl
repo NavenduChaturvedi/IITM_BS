@@ -1,0 +1,1 @@
+{"id": "078df583b5ae86a2", "answer": "SELECT o.city, SUM(r.amount) FROM outlet o JOIN orders r ON r.outlet_id=o.outlet_id GROUP BY o.city ORDER BY SUM(r.amount) DESC", "note": "3 rows: [('Chennai', 1180), ('Pune', 600), ('Kochi', 310)]"}

@@ -515,6 +515,67 @@
   }
  },
  {
+  "unit": "set",
+  "note": "8 write-a-query problems each, graded by running your query on the sample databases",
+  "id": "sql",
+  "name": "SQL practice (DBMS companion)",
+  "level": "diploma",
+  "weeks": [
+   {
+    "week": 1,
+    "title": "SELECT, WHERE, ORDER BY, DISTINCT, LIMIT",
+    "count": 8
+   },
+   {
+    "week": 2,
+    "title": "NULLs, IN, LIKE, CASE and expressions",
+    "count": 8
+   },
+   {
+    "week": 3,
+    "title": "Aggregates and GROUP BY",
+    "count": 8
+   },
+   {
+    "week": 4,
+    "title": "HAVING",
+    "count": 8
+   },
+   {
+    "week": 5,
+    "title": "Joins (inner and self)",
+    "count": 8
+   },
+   {
+    "week": 6,
+    "title": "Outer joins and 'never' questions",
+    "count": 8
+   },
+   {
+    "week": 7,
+    "title": "Subqueries",
+    "count": 8
+   },
+   {
+    "week": 8,
+    "title": "Set operations and mixed practice",
+    "count": 8
+   }
+  ],
+  "unweeked": 0,
+  "count": 64,
+  "topics": {
+   "sql-group-by": "COUNT, SUM, AVG, MAX with GROUP BY",
+   "sql-having": "filtering groups with HAVING (vs WHERE)",
+   "sql-joins": "inner joins across 2-3 tables and self joins",
+   "sql-nulls": "NULL handling, IN/LIKE, CASE and computed columns",
+   "sql-outer-joins": "LEFT JOIN, counting zeros, anti-joins",
+   "sql-select": "filtering, sorting and limiting rows",
+   "sql-set-ops": "UNION / INTERSECT / EXCEPT and multi-step queries",
+   "sql-subqueries": "IN / EXISTS / scalar and correlated subqueries"
+  }
+ },
+ {
   "id": "stats-2",
   "name": "Statistics for Data Science II",
   "level": "foundation",

@@ -32,7 +32,14 @@ export type Course = {
   unweeked: number;
   weeks: { week: number; title: string; count: number }[];
   topics: Record<string, string>;
+  /** what a "week" is called in this course: official courses have weeks, practice packs have sets, the OPPE bank has sections */
+  unit?: "week" | "set" | "section";
+  /** one line under the list of weeks/sets */
+  note?: string;
 };
+
+/** "Week" / "Set" / "Section" for a course (capitalised; lower-case with .toLowerCase()) */
+export const unitName = (c: Pick<Course, "unit">) => (c.unit === "set" ? "Set" : c.unit === "section" ? "Section" : "Week");
 
 /** One screen: a standalone question, or a comprehension parent with its children. */
 export type Unit = { parent: Item | null; items: Item[] };

@@ -1,0 +1,8 @@
+{"id": "f41110bfa54be2f7", "answer": "SELECT payment_mode, COUNT(*), SUM(amount) FROM orders GROUP BY payment_mode", "note": "[('card', 2, 610), ('cash', 2, 210), ('upi', 4, 1270)]"}
+{"id": "86fdfc24832b6cfd", "answer": "SELECT role, AVG(salary) FROM staff GROUP BY role", "note": "[('barista', 25000.0), ('cashier', 22000.0), ('manager', 50000.0), ('trainee', 15000.0)]"}
+{"id": "36ad944c40d607f6", "answer": "SELECT member_id, COUNT(*) AS n FROM loan GROUP BY member_id ORDER BY n DESC, member_id", "note": "[(1, 3), (3, 2), (2, 1), (5, 1)]"}
+{"id": "b0750399134ddcbb", "answer": "SELECT doctor_id, SUM(paid) FROM visit GROUP BY doctor_id", "note": "[(1, 2400), (2, 1200), (3, 900)]"}
+{"id": "a3d732ad89b202dd", "answer": "SELECT match_id, MAX(runs) FROM score GROUP BY match_id", "note": "[(1, 56), (2, 71), (3, 45), (4, 64)]"}
+{"id": "78061953cfd90ac8", "answer": "SELECT outlet_id, COUNT(DISTINCT payment_mode) FROM orders WHERE outlet_id IS NOT NULL GROUP BY outlet_id", "note": "[(1, 3), (2, 2), (3, 2)]"}
+{"id": "0cf23bd1dc2fc57a", "answer": "SELECT genre, COUNT(*), AVG(pages) FROM book GROUP BY genre", "note": "[('fiction', 3, 235.0), ('maths', 2, 260.0), ('poetry', 1, 120.0)]"}
+{"id": "313b7b97131e0ac3", "answer": "SELECT team_id, COUNT(*) FROM player WHERE team_id IS NOT NULL GROUP BY team_id", "note": "3 rows: [(1, 3), (2, 2), (3, 2)]"}

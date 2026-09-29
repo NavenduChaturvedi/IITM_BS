@@ -8,7 +8,7 @@ import { Practice } from "./Practice";
 import { Quiz } from "./Quiz";
 import { isDue } from "./srs";
 import { streak, today, type State } from "./store";
-import type { Course, Item } from "./types";
+import { unitName, type Course, type Item } from "./types";
 
 export default function App() {
   const route = useRoute();
@@ -116,7 +116,7 @@ function CourseCard({ c, s }: { c: Course; s: State }) {
           <Ring pct={pct} size={44} />
         </span>
         <span className="card-title">{c.name}</span>
-        <span className="card-sub">{c.count} questions · {c.weeks.length} weeks · {done} solved</span>
+        <span className="card-sub">{c.count} questions · {c.weeks.length} {unitName(c).toLowerCase()}s · {done} solved</span>
       </a>
     </li>
   );
@@ -172,11 +172,11 @@ function CourseView({ course, s }: { course: Course; s: State }) {
     <>
       <TopBar crumbs={[{ href: `#/c/${course.id}`, label: course.name }]} streak={streak(s.days)} />
       <main className="page">
-        <PageHead title={course.name} sub={`${course.level === "diploma" ? "Diploma" : "Foundation"} · ${course.count} questions · ${course.weeks.length} weeks`} />
+        <PageHead title={course.name} sub={`${course.level === "diploma" ? "Diploma" : "Foundation"} · ${course.count} questions · ${course.weeks.length} ${unitName(course).toLowerCase()}s`} />
         <div className="modes">
           <section className="card mode" aria-label="Practice">
             <strong>Practice</strong>
-            <span className="muted small">Instant feedback, hints and solutions. Pick a week below, or go through everything in order.</span>
+            <span className="muted small">Instant feedback, hints and solutions. Pick a {unitName(course).toLowerCase()} below, or go through everything in order.</span>
             <div className="mini-stats">
               <span className="status sage"><i />{totals.done} solved</span>
               <span className="status coral"><i />{totals.wrong} to retry</span>
@@ -184,7 +184,7 @@ function CourseView({ course, s }: { course: Course; s: State }) {
             </div>
             <div className="setup-row">
               <a className="btn primary" href={`#/c/${course.id}/w/due`} data-testid="review-due" aria-disabled={!totals.due}>Review {totals.due} due</a>
-              <a className="btn outline" href={`#/c/${course.id}/w/all`} data-testid="practice-all">Practise all weeks →</a>
+              <a className="btn outline" href={`#/c/${course.id}/w/all`} data-testid="practice-all">Practise all {unitName(course).toLowerCase()}s →</a>
             </div>
           </section>
           <section className="card mode quiz-setup" aria-label="Timed quiz">
@@ -192,8 +192,8 @@ function CourseView({ course, s }: { course: Course; s: State }) {
             <span className="muted small">No feedback until you submit. Then a breakdown by topic and time.</span>
             <div className="setup-row">
               <select className="field" value={scope} onChange={(e) => setScope(e.target.value)} aria-label="Quiz scope">
-                <option value="all">All weeks</option>
-                {course.weeks.map((w) => <option key={w.week} value={w.week}>Week {w.week}</option>)}
+                <option value="all">All {unitName(course).toLowerCase()}s</option>
+                {course.weeks.map((w) => <option key={w.week} value={w.week}>{unitName(course)} {w.week}</option>)}
               </select>
               <div className="seg" role="radiogroup" aria-label="Number of questions">
                 {SIZES.map((k) => (
@@ -205,14 +205,14 @@ function CourseView({ course, s }: { course: Course; s: State }) {
           </section>
         </div>
 
-        <div className="section-h"><h2>Weeks</h2><span className="muted small">15 questions each, weighted to what shows up in exams</span></div>
+        <div className="section-h"><h2>{unitName(course)}s</h2><span className="muted small">{course.note ?? "15 questions each, weighted to what shows up in exams"}</span></div>
         <ul className="weeks">
           {course.weeks.map((w) => {
             const e = byWeek.get(w.week) ?? { done: 0, wrong: 0 };
             return (
               <li key={w.week}>
                 <a className="week card lift" href={`#/c/${course.id}/w/${w.week}`} data-testid={`week-${w.week}`}>
-                  <span className="wk mono">W{w.week}</span>
+                  <span className="wk mono">{unitName(course)[0]}{w.week}</span>
                   <span className="week-title">{w.title}</span>
                   <span className="bar tiny" aria-label={`${e.done} of ${w.count} solved`}><span style={{ width: `${(100 * e.done) / w.count}%` }} /></span>
                   <span className="muted small mono">{e.done}/{w.count}</span>

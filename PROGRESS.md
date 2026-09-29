@@ -6,7 +6,7 @@
 | D0 | Prereqs (NV) | Repo private: done. data/raw has PDSA notes + Python banks only; no papers yet for maths-2, stats-2, dbms, mad-1 (see docs/READINESS.md) | |
 | D1 | Syllabus completion | DONE (21/21 complete; re-fetch blocked by network, nothing pending) | |
 | D2 | Generation harness | DONE (tests pass, 5-question demo end to end) | |
-| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). maths-1 DONE (180, CHECKPOINT D 19/20). Python: 245 private bank items (169 function D32 + 76 stdin/stdout D44) | CHECKPOINT D per course |
+| D3 | Generate per course | maths-2 DONE (165, CHECKPOINT D passed loop 2). DBMS DONE (180, CHECKPOINT D 19/20). MAD I DONE (180, CHECKPOINT D 18/20). stats-2 DONE (180, CHECKPOINT D 18/20). PDSA DONE (180, CHECKPOINT D 20/20). maths-1 DONE (180, CHECKPOINT D 19/20). sql practice pack DONE (64, CHECKPOINT D 18/20, D49). Python: 245 private bank items (169 function D32 + 76 stdin/stdout D44) | CHECKPOINT D per course |
 | D4 | Merge + readiness report | DONE: data/index.json + docs/READINESS.md, publish check PASS (`python scripts/build_index.py`) | |
 | A1 | Static practice engine (app/) | DONE: vitest 8, Playwright 7 (phone width, every question swept) | |
 | A2 | Accounts, sync, spaced repetition, private Python pack | LIVE: NV signed in on iitm-bs-five.vercel.app 2026-09-28 20:05 UTC (magic link, PKCE, pulls + private pack 200 in Supabase edge logs). Write path (answer -> row) still to confirm | |
@@ -23,6 +23,7 @@
 | maths-2 (BSMA1003) | 165 | 165 | 165 | 0 | 1,2,3,4,5,6,7,8,9,10,11 |
 | pdsa (BSCS2002) | 180 | 180 | 180 | 1 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 | python (?) | ? | 245 | 245 | 0 | - |
+| sql (DBMS companion) | 64 | 64 | 64 | 0 | 1,2,3,4,5,6,7,8 |
 | stats-2 (BSMA1004) | 180 | 180 | 180 | 0 | 1,2,3,4,5,6,7,8,9,10,11,12 |
 <!-- COUNTS:END -->
 
@@ -34,6 +35,32 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-09-29 (cont.) / SQL practice pack (D48, D49)
+- **Did:**
+  - Told NV plainly that the "SQL dojo" was a plan name and was never built: only 3 SQL items exist, in DBMS W2-W3.
+  - Built it: `scripts/gen/sql/problems.py` has 64 hand-written tasks, each with a reference query, 8 per set. The data has deliberate NULL traps, e.g. NOT IN with a NULL winner, COUNT(*) vs COUNT(col), AVG skipping NULLs.
+  - Every reference was run and checked against a hand-worked answer.
+  - A blind sonnet agent wrote its own query for all 64: 100% agreement. Two Set 8 items were near-duplicates of Set 5 ones and were replaced (each re-solved blind).
+  - App: the course shows "Sets" / "S1..S8" instead of weeks, and the private Python course shows "Sections". A new e2e test types a wrong query and then the right one on the first problem, and checks the grading in the browser.
+- **CHECKPOINT D (delegated, D22):**
+  - Opus reviewer: **18/20**. Rows: `data/review/qa_agent_sql_2026-09-29.csv`.
+  - Both rejects were stems where a LEFT JOIN answer would add a zero row ("each outlet city", "each team_id"). Both were reworded to "... that has at least one ..." and re-solved blind (agree).
+  - Also fixed: a trap note that called the NULL-winner match a draw.
+  - Left as is: explanations only state the grading rule (the app shows the reference query and the trap next to them); two traps that this data does not actually trigger.
+- **Evidence:**
+```
+$ python -m scripts.gen.unit finalize sql <1..8>    -> every set 8/8, blind agreement 100%
+$ python -m scripts.gen.counts                      -> sql (DBMS companion) | 64 | 64 | 64 | 0 | 1..8
+$ python scripts/validate_questions.py              -> sql.jsonl: 64 items, 0 errors
+$ python -m scripts.gen.recheck_originality sql     -> checked 1199 publishable items: 0 fail
+$ python scripts/export_app_data.py                 -> 1129 answerable items in 7 courses
+$ python -m pytest -q                               -> 46 passed
+$ cd app && npx vitest run                          -> 17 passed
+$ npm run build && npx playwright test              -> 29 passed, 5 skipped (new: SQL practice grading in the browser)
+```
+- **Cost:** 1 blind run (~80k tokens), 3 one-item re-solves, 1 opus reviewer (~78k).
+- **Next step:** NV's choice. The parked live tests remain (sync write path, Python I/O and SQL on the live site).
+
 ### 2026-09-29 (cont.) / A5 report-a-problem button
 - **Did:**
   - Migration `20260929120000_a5_question_reports.sql` applied to the live project: an insert-only `reports` table.

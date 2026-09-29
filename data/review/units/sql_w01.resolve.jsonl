@@ -1,0 +1,8 @@
+{"id": "00bfab959230b179", "answer": "SELECT name, salary FROM staff WHERE role='barista' AND salary IS NOT NULL ORDER BY salary DESC", "note": "[('Chitra', 26000), ('Hari', 25000), ('Bilal', 24000)]"}
+{"id": "19aba9145f4b26c6", "answer": "SELECT DISTINCT role FROM player WHERE role IS NOT NULL ORDER BY role", "note": "[('allrounder',), ('batter',), ('bowler',)]"}
+{"id": "2604a76994d0d09f", "answer": "SELECT title FROM book WHERE genre='fiction' AND pages>200", "note": "[('Monsoon Diary',), ('Night Trains',)]"}
+{"id": "c38c22a1d886152e", "answer": "SELECT name, fee FROM doctor WHERE fee IS NOT NULL ORDER BY fee DESC LIMIT 2", "note": "[('Dr Iyer', 900), ('Dr Rao', 800)]"}
+{"id": "5900cdc61e1c6108", "answer": "SELECT order_id, amount FROM orders WHERE payment_mode='upi' AND order_date>='2026-01-05'", "note": "[(105, 220), (108, 300)]"}
+{"id": "314e4ab209febd7c", "answer": "SELECT name FROM player WHERE age BETWEEN 22 AND 27 ORDER BY age, name", "note": "[('Divya',), ('Arjun',), ('Hema',), ('Bhavna',)]"}
+{"id": "fc9e6714e2f202e4", "answer": "SELECT name, joined_year FROM member ORDER BY joined_year DESC, name", "note": "[('Nikhil', 2024), ('Liam', 2023), ('Oviya', 2023), ('Kavya', 2022), ('Meera', 2021)]"}
+{"id": "750901d15ede0a61", "answer": "SELECT name FROM patient WHERE city LIKE 'C%'", "note": "[('Anu',), ('Chaya',)]"}

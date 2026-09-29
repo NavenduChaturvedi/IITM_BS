@@ -7,7 +7,7 @@ import { Md } from "./Md";
 import { useItems } from "./items";
 import { Question } from "./Question";
 import { store, streak } from "./store";
-import { emptyResponse, type Course, type Item, type Response, type Unit } from "./types";
+import { emptyResponse, unitName, type Course, type Item, type Response, type Unit } from "./types";
 
 /** Pick whole units (a comprehension group counts as its parts) until at least n questions. */
 export function pickUnits(all: Unit[], n: number, seed: number): Unit[] {
@@ -75,7 +75,7 @@ export function Quiz({ course, scope, n, seed }: { course: Course; scope: number
     window.scrollTo(0, 0);
   }
 
-  const scopeLabel = scope === "all" ? "All weeks" : `Week ${scope}`;
+  const scopeLabel = scope === "all" ? `All ${unitName(course).toLowerCase()}s` : `${unitName(course)} ${scope}`;
   const crumbs = [{ href: `#/c/${course.id}`, label: course.name }, { href: location.hash, label: results ? "Quiz results" : "Timed quiz" }];
   if (error) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><p className="error">{error}</p></main></>;
   if (!items) return <><TopBar crumbs={crumbs} streak={streak(s.days)} /><main className="page"><div className="skeleton" /></main></>;
