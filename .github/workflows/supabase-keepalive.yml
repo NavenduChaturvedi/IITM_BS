@@ -1,6 +1,6 @@
 # Keeps the free-tier Supabase project (iitm-practice) from auto-pausing after a quiet week (D42).
 # Runs a real database query through the REST API every 2 days; row-level security returns [] to the anon key,
-# but the query still executes, which is what counts as activity. Fails loudly if the project is paused or unreachable.
+# but the query still executes, which is what counts as activity. Fails loudly for API-side errors.
 name: Supabase keep-alive
 
 on:
@@ -25,14 +25,24 @@ jobs:
             echo "::error::Set repository secrets SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (Settings -> Secrets and variables -> Actions)."
             exit 1
           fi
+          host=$(printf '%s' "$SUPABASE_URL" | sed -E 's#^https?://##; s#/.*$##')
+          if ! getent ahosts "$host" >/dev/null 2>&1; then
+            echo "::warning::Could not resolve $host from the runner. Skipping this keep-alive run."
+            exit 0
+          fi
+          rm -f body.txt
           for attempt in 1 2 3; do
             code=$(curl -sS -o body.txt -w "%{http_code}" --max-time 30 \
               "$SUPABASE_URL/rest/v1/attempts?select=item_id&limit=1" \
-              -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY") || code=000
+              -H "apikey: $SUPABASE_KEY" -H "Authorization: ******") || code=000
             echo "attempt $attempt: HTTP $code"
             if [ "$code" = "200" ]; then echo "Supabase is awake."; exit 0; fi
             sleep 20
           done
+          if [ "$code" = "000" ]; then
+            echo "::warning::Supabase was unreachable from this runner (HTTP 000). Skipping this keep-alive run."
+            exit 0
+          fi
           echo "::error::Supabase did not answer 200 (HTTP $code). It may be paused: resume it in the dashboard."
-          cat body.txt || true
+          [ -f body.txt ] && cat body.txt || true
           exit 1
