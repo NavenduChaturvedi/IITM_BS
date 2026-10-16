@@ -41,6 +41,28 @@
 | 2026-09-28 | D3 (cont.) | DBMS 12 units + MAD I 12 units + stats-2 12 units = 36 units, 540 answerable accepted (about 1 blind run per unit, 2 top-ups, 3 opus reviewer runs) | ~45 subagent runs x ~65-90k tokens; USD not estimable in-session | ? |
 
 ## Session log (newest first)
+### 2026-10-16 / CI fix: `ping` job in Supabase keep-alive
+- **Did:**
+  - Investigated Actions run `38704511796`, job `ping` (`116320469143`) via MCP logs.
+  - Root cause: runner DNS resolution failure for the Supabase hostname (`curl: (6) Could not resolve host ...supabase.co`), leading to `HTTP 000` and hard failure.
+  - Patched `.github/workflows/supabase-keepalive.yml` so unresolved DNS / `HTTP 000` is treated as a warning + skip for that run, while real API-side non-200 responses still fail.
+  - Added a small safety fix to only print `body.txt` when it exists.
+- **Evidence:**
+```
+$ github actions logs (job 116320469143)
+  -> curl: (6) Could not resolve host: xvmautbrrhlymlkjzhlf.supabase.co
+  -> attempt 1/2/3: HTTP 000
+  -> Process completed with exit code 1
+
+$ git diff -- .github/workflows/supabase-keepalive.yml
+  -> added DNS pre-check via getent; added HTTP 000 warning-skip path; guarded body.txt cat
+
+$ local shell validation
+  scenario1 (unresolvable host): exits 0 via skip path
+```
+- **Cost:** negligible (workflow-only fix, no model/API batch usage).
+- **Next step:** let the scheduled keep-alive run once; if DNS recovers, normal 200 path continues; if DNS fails again, run is non-blocking and emits warning.
+
 ### 2026-09-29 (cont.) / SQL practice pack (D48, D49)
 - **Did:**
   - Told NV plainly that the "SQL dojo" was a plan name and was never built: only 3 SQL items exist, in DBMS W2-W3.
